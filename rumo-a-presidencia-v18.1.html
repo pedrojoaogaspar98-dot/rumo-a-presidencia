@@ -548,7 +548,7 @@ body.pty{padding-bottom:0;background:var(--bg)}.pty main{padding:0 20px}.pty #su
 #bn .c3{background-image:var(--mgn);background-size:cover;background-repeat:no-repeat}
 #bn .c4{background-image:linear-gradient(#24346600,#5a6fb54d 55%,#e8a0a033)}
 #bn[data-f="manha"] .c1,#bn[data-f="entardecer"] .c2,#bn[data-f="noite"] .c3,#bn[data-f="madrugada"] .c3,#bn[data-f="madrugada"] .c4{opacity:1}#bn[data-f="entardecer"] .c3{opacity:.42}
-#rel{position:absolute;top:10px;left:12px;z-index:3;padding:3px 9px;border-radius:99px;background:#0d1730cc;color:#fff;font-size:12px;font-weight:500;line-height:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}#bn.thin #rel{display:none}
+#hrl{position:absolute;top:10px;left:12px;z-index:3;padding:3px 9px;border-radius:99px;background:#0d1730cc;color:#fff;font-size:12px;font-weight:500;line-height:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}#bn.thin #hrl{display:none}
 #top[data-h]:not(:empty)::before{content:attr(data-h);position:absolute;top:4px;left:0;right:0;text-align:center;font-size:11px;font-weight:500;line-height:16px;color:#d5daf7;font-variant-numeric:tabular-nums;letter-spacing:.04em;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#bn.ceuT .ceu{transition:none}}
 /* ===== SONDAGENS: linhas tocáveis e quadro do partido ===== */
@@ -568,7 +568,7 @@ body.pty{padding-bottom:0;background:var(--bg)}.pty main{padding:0 20px}.pty #su
 <div id="spl"><div id="sb"><i></i></div><p id="sc">A carregar...</p></div>
 <main>
 <div id="top"></div>
-<div id="bn"><i class="ceu c1"></i><i class="ceu c2"></i><i class="ceu c3"></i><i class="ceu c4"></i><time id="rel" aria-label="Hora actual"></time><button class="pfb" id="pfb">Perfil</button><button class="q" id="qb" aria-label="Como jogar">?</button></div><div class="sub" id="sub"></div><div id="tira"></div><div id="mvt"></div><div id="nota"></div>
+<div id="bn"><i class="ceu c1"></i><i class="ceu c2"></i><i class="ceu c3"></i><i class="ceu c4"></i><time id="hrl" aria-label="Hora actual"></time><button class="pfb" id="pfb">Perfil</button><button class="q" id="qb" aria-label="Como jogar">?</button></div><div class="sub" id="sub"></div><div id="tira"></div><div id="mvt"></div><div id="nota"></div>
 <div id="pnl"><div class="gv"><div class="pp" id="pp"></div></div><div id="pn"></div></div>
 <div id="dt"></div>
 <div id="mi"></div>
@@ -2361,7 +2361,7 @@ start();
 /* ===== HORA REAL (imersão): lê o relógio do aparelho e muda só o aspecto. Não entra nas regras nem nos jogos guardados ===== */
 const horaFase=h=>h<6?"madrugada":h<12?"manha":h<17?"tarde":h<19?"entardecer":"noite";
 let horaTm=0;
-function horaReal(){const d=new Date(),h=d.getHours(),t=String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),r=$("rel"),f=horaFase(h);if(r.textContent!=t){r.textContent=t;$("top").dataset.h=t}if($("bn").dataset.f!=f)$("bn").dataset.f=f;clearTimeout(horaTm);horaTm=setTimeout(horaReal,60050-(d.getSeconds()*1000+d.getMilliseconds()))}
+function horaReal(){const d=new Date(),h=d.getHours(),t=String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),r=$("hrl"),f=horaFase(h);if(r.textContent!=t){r.textContent=t;$("top").dataset.h=t}if($("bn").dataset.f!=f)$("bn").dataset.f=f;clearTimeout(horaTm);horaTm=setTimeout(horaReal,60050-(d.getSeconds()*1000+d.getMilliseconds()))}
 horaReal();setTimeout(()=>$("bn").classList.add("ceuT"),300);document.addEventListener("visibilitychange",()=>{if(!document.hidden)horaReal()});addEventListener("pageshow",horaReal);
 /* sondagens: a linha inteira do partido abre o quadro */
 $("gen").addEventListener("click",x=>{const l=x.target.closest("[data-pk]");if(l)quadroAbre(l.dataset.pk,l)});
