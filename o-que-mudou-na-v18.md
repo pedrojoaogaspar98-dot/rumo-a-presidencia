@@ -61,7 +61,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Uma visita aos municípios também conta: dá 5 dias de prazo. A visita à cidade continua a dar 10.
 
 ## Leitura política em vez de números (em teste)
-- "Relatórios das equipas locais" dizem por palavras onde se perde terreno. Saem os prazos, a proteção e a lista das 21 províncias.
+- "Relatórios das equipas locais" dizem por palavras onde se perde terreno. Os botões têm só a província e o relatório, ao centro. Saem os prazos, a proteção e a lista das 21 províncias.
 - As percentagens dos rivais por província saem de todo o lado. Fica a do teu partido, com o lugar em que estás.
 - A legitimidade e as margens das reclamações passam a palavras, sempre com o nome dos dois partidos.
 - Ecrã novo no início da campanha, com os partidos pelo nome completo.
