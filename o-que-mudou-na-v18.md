@@ -46,6 +46,18 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 ## Campanha
 - As respostas e as sugestões de visita aparecem por ordem ao acaso. Os efeitos não mudaram.
 
+## Cores dos partidos
+- Paleta única: preto, vermelho, amarelo, verde e azul. O azul é novo na criação do partido.
+- O jogador escolhe uma cor e os rivais ficam com as outras quatro, sem repetir: FNR preto, UDA azul, MRA amarelo, BPA vermelho. O rival que perder a cor para o jogador fica com o verde.
+- O amarelo aparece em dourado escuro nas bolinhas e barras, com contorno no mapa.
+- Jogos guardados mantêm a cor do jogador; os rivais passam para a paleta nova.
+- A legenda do mapa sai da campanha e fica só na noite eleitoral. Tocar numa bolinha mostra o nome do partido.
+
+## Quadro das sondagens
+- Tocar num partido ou nos indecisos abre um quadro com sondagem, variação, tendência, províncias fortes e fracas e leitura.
+- Nos rivais, a relação com o jogador usa a mesma conta da negociação da segunda volta.
+- É só informação, tirada da sondagem publicada. Tocar em qualquer lugar fecha.
+
 ## Hora real (só imersão)
 - Relógio de 24 h no topo, com a hora do aparelho do jogador. Atualiza a cada minuto.
 - A imagem do topo muda com a hora: madrugada (0h–5h59), manhã (6h–11h59), tarde (12h–16h59), entardecer (17h–18h59) e noite (19h–23h59).

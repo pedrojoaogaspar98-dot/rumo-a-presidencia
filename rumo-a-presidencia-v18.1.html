@@ -551,6 +551,17 @@ body.pty{padding-bottom:0;background:var(--bg)}.pty main{padding:0 20px}.pty #su
 #rel{position:absolute;top:10px;left:12px;z-index:3;padding:3px 9px;border-radius:99px;background:#0d1730cc;color:#fff;font-size:12px;font-weight:500;line-height:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}#bn.thin #rel{display:none}
 #top[data-h]:not(:empty)::before{content:attr(data-h);position:absolute;top:4px;left:0;right:0;text-align:center;font-size:11px;font-weight:500;line-height:16px;color:#d5daf7;font-variant-numeric:tabular-nums;letter-spacing:.04em;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#bn.ceuT .ceu{transition:none}}
+/* ===== SONDAGENS: linhas tocáveis e quadro do partido ===== */
+.pr2 .pt{color:var(--tx)}.ptq2{cursor:pointer;-webkit-tap-highlight-color:#14295a14;border-radius:8px}.ptq2:focus-visible{outline:2px solid #14295a;outline-offset:3px}.chv{font-style:normal;font-weight:400;color:#7a859e;margin-left:8px}
+#map{position:relative}.btip{position:absolute;z-index:4;pointer-events:none;white-space:nowrap;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:3px 10px;font-size:12px;line-height:18px;box-shadow:0 2px 8px #0b143033}
+#qdr{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:12px;background:#0009;outline:0;cursor:pointer;touch-action:none;animation:fbo .15s}
+#qdr .qc{width:100%;max-width:360px;background:#fff;color:var(--tx);border-radius:18px;padding:16px 16px 10px;font-size:13px;line-height:1.4;box-shadow:0 12px 40px #0006}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.qh b{font-size:16px;line-height:1.25;flex:1;min-width:0;overflow-wrap:anywhere}.qh em{font-style:normal;font-size:12px;color:var(--mut);flex:0 0 100%;padding-left:20px}.qs{width:12px;height:12px;border-radius:3px;flex:none}
+.qv{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}.qv b{font-size:26px;line-height:1.1}.qv span{color:var(--mut)}
+.ql{border-top:1px solid var(--bd);padding:7px 0}.ql>span{display:block;font-size:11px;color:var(--mut)}.ql p{margin:1px 0 0}.qp{font-style:normal;white-space:nowrap}.qp:not(:last-child)::after{content:" ·"}
+.qt{display:flex;align-items:flex-end;gap:4px;height:24px;margin-top:3px}.qt i{width:11px;border-radius:2px 2px 0 0}.qt em{font-style:normal;color:var(--mut);margin-left:8px;line-height:16px}
+.qf{text-align:center;font-size:11px;color:var(--mut);padding-top:6px;border-top:1px solid var(--bd)}
+@media(prefers-reduced-motion:reduce){#qdr{animation:none}}
 </style>
 </head>
 <body>
@@ -723,7 +734,7 @@ function shr(fin){const fl=inteiros(mediaP(q=>shrP(q,fin)),100);return{S:fl.slic
 function publica(ini){const g=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.3,R={};P.forEach(p=>R[p[0]]=shrP(p[0]));const r0=mediaP(q=>R[q]);let z=1,O,n;const N=[0,1,2,3,4,5].map(g),Q={};P.forEach(p=>Q[p[0]]=N.map(g));
 for(let t=0;t<30;t++,z*=t>28?0:.8){O={};P.forEach(p=>{const q=p[0],v=R[q].map((x,j)=>x*Math.max(.3,1+z*(.11*N[j]+.09*Q[q][j]))),s=v.reduce((a,b)=>a+b,0);O[q]=v.map(x=>100*x/s)});n=mediaP(q=>O[q]);
 if(n.every((x,j)=>Math.abs(x-r0[j])<=MOE-.5)&&P.every(p=>O[p[0]].every((x,j)=>Math.abs(x-R[p[0]][j])<=MOEP-.5))&&(!ini||iniOk(inteiros(n,100))))break}
-const rj={};SKS.forEach(k=>rj[k]=Math.round(cl(REJ[k]+rf(-2,2),1,95)));POLL={d:DIA_ACTUAL(),p:O,rj,n:inteiros(n,100)}}
+const rj={};SKS.forEach(k=>rj[k]=Math.round(cl(REJ[k]+rf(-2,2),1,95)));const H=EL.hp||(EL.hp=[]);POLL={d:DIA_ACTUAL(),p:O,rj,n:inteiros(n,100),a:H.length?POLL.p:null};H.push(POLL.n)}
 const iniOk=f=>f[0]>=8&&f[0]<=12&&f[5]>=35&&f[5]<=40&&f.slice(1,5).every(x=>x>=12&&x<=18);
 /* o que se pode ver de uma província: sondagem publicada na campanha, votos contados na noite eleitoral, nada no silêncio */
 function verP(q){if(EL.ph=="camp")return POLL?POLL.p[q]:shrP(q);const r=EL.res;if(r&&EL.cont&&EL.cont.includes(q)){const v=r.P[q].v,s=v.reduce((a,b)=>a+b,0);return v.map(x=>100*x/s).concat([0])}return null}
@@ -748,7 +759,25 @@ const vote=()=>shares()[0];
 const psh=(q,k)=>shrP(q)[SKS.indexOf(k)]/100;
 const sync=()=>P.forEach(p=>{pv[p[0]]=Math.round(100*psh(p[0],"me"))});
 const pesq=()=>{const n=POLL.n,o=ACT.slice().sort((x,y)=>n[SKS.indexOf(y)]-n[SKS.indexOf(x)]||SKS.indexOf(x)-SKS.indexOf(y)),v=k=>n[SKS.indexOf(k)],tg=v(o[0])-v(o[1])<=MOE?"empate técnico":o[0]=="me"?"tu lideras":"lidera";
-return'<div class="tag" style="margin:12px 0 0">Sondagem do dia '+POLL.d+" · margem de erro ±"+MOE+' pontos</div>'+o.map((k,j)=>'<div class="pr2"'+(k=="me"?' style="background:#fbf3df;border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px"':"")+'><div class="pt"><span>'+dot(pcol(k))+(k=="me"?'<b style="font-size:14px">'+elNm(k)+"</b>":elNm(k))+"<em>Rejeição "+POLL.rj[k]+"%"+(j==0?" · "+tg:"")+"</em></span><b>"+v(k)+'%</b></div><div class="bar"><i style="width:'+Math.min(100,v(k)*(ACT.length>2?2:1.5))+"%;background:"+pcol(k)+'"></i></div></div>').join("")+'<div class="pr2"><div class="pt"><span>'+dot(pcol("ind"))+"Indecisos</span><b>"+n[5]+'%</b></div><div class="bar"><i style="width:'+Math.min(100,n[5]*(ACT.length>2?2:1.5))+"%;background:"+pcol("ind")+'"></i></div></div><div class="tag" style="margin-top:12px">Intenção de voto, não são votos. Ganha quem passar de 50% dos votos válidos.</div>'};
+return'<div class="tag" style="margin:12px 0 0">Sondagem do dia '+POLL.d+" · margem de erro ±"+MOE+' pontos</div>'+o.map((k,j)=>'<div class="pr2 ptq2" role="button" tabindex="0" aria-haspopup="dialog" data-pk="'+k+'"'+(k=="me"?' style="background:#fbf3df;border-radius:8px;padding:6px 8px;margin-left:-8px;margin-right:-8px"':"")+'><div class="pt"><span>'+dot(pcol(k))+(k=="me"?'<b style="font-size:14px">'+elNm(k)+"</b>":elNm(k))+"<em>Rejeição "+POLL.rj[k]+"%"+(j==0?" · "+tg:"")+"</em></span><b>"+v(k)+'%<i class="chv">›</i></b></div><div class="bar"><i style="width:'+Math.min(100,v(k)*(ACT.length>2?2:1.5))+"%;background:"+pcol(k)+'"></i></div></div>').join("")+'<div class="pr2 ptq2" role="button" tabindex="0" aria-haspopup="dialog" data-pk="ind"><div class="pt"><span>'+dot(pcol("ind"))+"Indecisos</span><b>"+n[5]+'%<i class="chv">›</i></b></div><div class="bar"><i style="width:'+Math.min(100,n[5]*(ACT.length>2?2:1.5))+"%;background:"+pcol("ind")+'"></i></div></div><div class="tag" style="margin-top:12px">Intenção de voto, não são votos. Ganha quem passar de 50% dos votos válidos.</div>'};
+/* ---- quadro de um partido: só lê a sondagem publicada, nunca o apoio real nem o estado do jogo ---- */
+function quadro(k){const j=k=="ind"?5:SKS.indexOf(k),n=POLL.n,H=EL.hp||[],v=n[j],an=H.length>1?H[H.length-2]:null,df=an?v-an[j]:0,
+va=an?(df>0?"▲ "+df+" desde a última sondagem":df<0?"▼ "+-df+" desde a última sondagem":"= igual à última sondagem"):"primeira sondagem",
+L=P.map(p=>{const x=pct5(p5(p[0])).find(z=>z.k==k);return{q:p[0],v:x?x.v:0,r:POLL.p[p[0]][j],u:p[3].includes("u")}}).sort((a,b)=>b.v-a.v||b.r-a.r),
+li=(t,A)=>'<div class="ql"><span>'+t+'</span><p>'+A.map(x=>'<i class="qp">'+x.q+" "+x.v+"%</i>").join(" ")+"</p></div>",tx=(t,s)=>'<div class="ql"><span>'+t+"</span><p>"+s[0].toUpperCase()+s.slice(1)+"</p></div>",
+cab=(nm,es,ex)=>'<div class="qh"><i class="qs" style="background:'+pcol(k)+'"></i><b id="qn">'+nm+"</b>"+(es?"<em>"+es+"</em>":"")+'</div><div class="qv"><b>'+v+"%</b><span>"+va+(ex||"")+"</span></div>";
+let h;if(k=="ind"){const f=TOTAL_DIAS-DIA_ACTUAL(),db=FXE.find(e=>/^(deb|d2)$/.test(e.id)&&!cdone[e.id]);h=cab("Indecisos","")+li("Concentrados em",L.slice(0,3))+tx("Leitura",f<=7?"estão a decidir-se agora, na última semana.":db?"esperam pelo debate para decidir.":"a maioria só decide na última semana.")}
+else{const pos=ACT.filter(x=>n[SKS.indexOf(x)]>v).length+1,T=H.slice(-6).map(x=>x[j]),mx=Math.max(...T),mn=Math.min(...T);
+let le="ainda sem comparação: é a primeira sondagem.";if(POLL.a){const g=u=>{let a=0,w=0;P.forEach(p=>{if(p[3].includes("u")==u){a+=wt(p)*(POLL.p[p[0]][j]-POLL.a[p[0]][j]);w+=wt(p)}});a/=w;return a>.7?"a crescer":a<-.7?"a perder":"estável"},c=g(true),i=g(false);le=c==i?c+" nas cidades e no interior.":c+" nas cidades, "+i+" no interior."}
+h=cab(elNm(k),k=="me"?ID[sty][0]:advK(k).est," · "+ORD(pos)+" lugar")+(T.length>1?'<div class="ql"><span>Tendência</span><div class="qt" role="img" aria-label="Últimas sondagens: '+T.join("%, ")+'%">'+T.map(x=>'<i style="height:'+(6+16*(x-mn)/Math.max(6,mx-mn)).toFixed(0)+"px;background:"+pcol(k)+'"></i>').join("")+"<em>"+T[0]+"% → "+v+"%</em></div></div>":"")+li("Forte em",L.slice(0,3))+li("Fraco em",L.slice(-3).reverse())+tx("Leitura",le);
+if(k!="me"){let t;if(EL.f==2)t="é o teu adversário nesta segunda volta.";else{const riv=ACT.filter(x=>x!="me"&&x!=k).sort((a,b)=>n[SKS.indexOf(b)]-n[SKS.indexOf(a)])[0],d=dispo(k,riv,POLL.rj[riv],POLL.rj.me,n[0]>n[SKS.indexOf(riv)]);t=["próximo de ti","a meio caminho","distante de ti"][dispoN(d)]+(advK(k).part==riv?", aliado natural do "+advK(riv).sg:"")+". Apoio numa segunda volta contra o "+advK(riv).sg+": disposição "+dispoT(d)+"."}h+=tx("Relação contigo",t)}}
+return h}
+function quadroAbre(k,de){if($("qdr")||mode!="camp"||EL.ph!="camp"||!POLL)return;const o=document.createElement("div");o.id="qdr";o.tabIndex=-1;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","qn");o.innerHTML='<div class="qc">'+quadro(k)+'<div class="qf">toca para fechar</div></div>';document.body.appendChild(o);
+/* se não couber, corta nas províncias: primeiro a 3.ª de cada linha, depois a 2.ª */
+const c=o.firstChild;for(let z=2;z>0&&c.offsetHeight>innerHeight-24;z--)c.querySelectorAll(".ql p").forEach(p=>{const q=p.querySelectorAll(".qp")[z];if(q)q.remove()});
+const f=()=>{o.remove();document.removeEventListener("keydown",t);if(de&&de.isConnected)de.focus({preventScroll:true})},t=x=>{if(["Escape","Enter"," "].includes(x.key)){x.preventDefault();f()}else if(x.key=="Tab")x.preventDefault()};o.onclick=x=>{x.stopPropagation();f()};document.addEventListener("keydown",t);o.focus({preventScroll:true})}
+/* tocar numa bolinha mostra o nome do partido */
+function bolaNome(ev){if(!ev||!ev.clientX)return;let b=null,m=9;$("map").querySelectorAll("[data-b]").forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-ev.clientX,r.top+r.height/2-ev.clientY);if(d<m){m=d;b=c}});if(!b)return;const k=b.dataset.b,r=b.getBoundingClientRect(),M=$("map").getBoundingClientRect(),t=document.createElement("div");t.className="btip";t.innerHTML=dot(pcol(k))+elNm(k);$("map").appendChild(t);t.style.top=Math.max(0,r.top-M.top-32)+"px";t.style.left=Math.max(0,Math.min(M.width-t.offsetWidth,r.left-M.left-t.offsetWidth/2))+"px";setTimeout(()=>t.remove(),2200)}
 function rivais(){ADA().forEach(a=>{if(!dif&&Math.random()>.5)return;const mun=a.k=="fnr"||a.k=="bpa",c=P.map(p=>[(mun?terM(a,p)*(1-FSD(p)):terr(a,p)*FSD(p))*wt(p)*(.5+Math.random()),p]).sort((x,y)=>y[0]-x[0])[0][1];smv(mun?SM:SU,a.k,c[0],(dif?CT.RVD:CT.RVN)*a.bc);cflag.rvl=a.cand+" ("+a.sg+") fez comício em "+c[0]+".";cflag.rcnt[c[0]]=(cflag.rcnt[c[0]]||0)+1;cflag.rlast[c[0]]=cd});
 if(dif&&Math.random()<CT.AP){P.forEach(p=>{smv(SU,"me",p[0],-CT.AD);smv(SM,"me",p[0],-CT.AD)});cflag.atr=(cflag.atr||0)+1}sync();return""}
 const esc=x=>x.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -780,7 +809,7 @@ $("tk").textContent="🛢️ US$ "+ec.o+"/barril · 📊 Inflação "+f2(ec.i)+"
 const camp=mode=="camp";document.querySelectorAll(".gv").forEach(e=>e.style.display=camp?"none":"");const a=camp?0:appr();
 $("phd").innerHTML=camp?"":hdr("Províncias","Apoio ao governo em cada província.","PAINEL TERRITORIAL");$("gen").classList.toggle("ngw",!camp);$("gen").innerHTML=camp?(EL.ph=="camp"?pesq():""):ng([["APROVAÇÃO",a+"%","","Apoio ao governo","vot"],["OPOSIÇÃO",(100-a)+"%","","Votos contra o governo","pul"]]);
 $("pp").innerHTML=G.map(g=>{const h=hum(g),x=E5(h);return '<div class="pr"><div class="ic">'+ico(PIC[g[0]])+'</div><div class="pn">'+g[0]+bar2(h)+'</div><div class="sw" style="color:'+x[1]+'">'+eT(h)+"</div></div>"}).join("");
-$("map").innerHTML=mapSvg(camp)+(camp?mapLg():"");$("map").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{sel=+b.dataset.p;hud()});
+$("map").innerHTML=mapSvg(camp)+(camp?mapLg():"");$("map").querySelectorAll("[data-p]").forEach(b=>b.onclick=ev=>{sel=+b.dataset.p;hud();if(camp)bolaNome(ev)});
 const p=P[sel];
 $("pi").innerHTML=p&&camp?provBox(p[0]):p?"<b>"+p[0]+"</b>"+(camp?"":" · Apoio: "+eT(pv[p[0]]))+" · "+[...p[3]].map(t=>TL[t]).join(", ")+"<br>"+(camp?"":(visN()>=LIM.vis?'<div class="tag">Já fizeste '+LIM.vis+" deslocações este mês.</div>":"<button id=\"vs\">Visitar · "+fm(visCusto())+" · apoio +"+visGanho(p[0])+"</button>")):"";
 if($("vs"))$("vs").onclick=()=>{if(camp){SU.me[p[0]]=cl(SU.me[p[0]]+PA[4],5,95);sync()}else visitaP(p[0]);vis=true;hud()};
@@ -859,22 +888,22 @@ const tmx=(p,o,d)=>{let m=d;for(const t of p[3])if(o[t]>m)m=o[t];return m};
 let SM={},cvm={};
 const FSD=p=>p[0]=="Luanda"?.92:p[3].includes("u")?.4:.22;
 const ADVR=[
-{k:"fnr",sg:"FNR",nome:"Frente Nacional Republicana",cand:"Eduardo Matondo",cor:"#7a4fb5",bc:1.2,b:1.5,part:"bpa",
+{k:"fnr",sg:"FNR",nome:"Frente Nacional Republicana",cand:"Eduardo Matondo",est:"Social e do interior",cor:0,bc:1.2,b:1.5,part:"bpa",
  ter:p=>tmx(p,{r:1,f:.5},.1),terM:p=>p[3].includes("r")?1:.5,ini:p=>tmx(p,{r:10,f:2},-6)+(p[3].includes("p")?-3:0),
  sens:{sub:.8,comb:.7,loc:.5,ord:.3,est:.2,jov:-.3,ref:-.4,emp:-.5,cor:-.2},
  why:"O interior sente-se esquecido e ninguém lá fez campanha.",
  fac:{g:"Os jovens da Frente Nacional Republicana estão zangados",d:"Jovens da Frente Nacional Republicana queixam-se de não ter voz na direção do partido. Podes aproximar-te deles.",tg:["u"],gr:"jovens da Frente Nacional Republicana"}},
-{k:"uda",sg:"UDA",nome:"União Democrática de Angola",cand:"Helena Kassoma",cor:"#2a6fb0",bc:1.1,b:.5,part:"mra",
+{k:"uda",sg:"UDA",nome:"União Democrática de Angola",cand:"Helena Kassoma",est:"Reformista e urbano",cor:4,bc:1.1,b:.5,part:"mra",
  ter:p=>tmx(p,{u:1},.1),terM:p=>.15,ini:p=>tmx(p,{u:10},-8)+(p[3].includes("p")?-2:0),
  sens:{jov:.9,ref:.7,cor:.6,comb:.4,sub:0,est:-.3,loc:-.2,ord:-.4,emp:.1},
  why:"As cidades esperam por ti e os jovens urbanos sentem-se ignorados.",
  fac:{g:"A ala sindical da União Democrática de Angola ameaça romper",d:"Sindicalistas da União Democrática de Angola estão descontentes com a direção. Há votos à espera de casa nova.",tg:["u","p"],gr:"sindicalistas da União Democrática de Angola"}},
-{k:"mra",sg:"MRA",nome:"Movimento Reformista de Angola",cand:"Rui Mbanza",cor:"#e0559b",bc:.85,b:-.5,part:"uda",
+{k:"mra",sg:"MRA",nome:"Movimento Reformista de Angola",cand:"Rui Mbanza",est:"De mercado e estabilidade",cor:2,bc:.85,b:-.5,part:"uda",
  ter:p=>tmx(p,{p:1,u:.7,d:.7},.1),terM:p=>.2,ini:p=>tmx(p,{p:8,u:4,d:4},-6),
  sens:{est:.9,emp:.8,ref:.4,ord:.4,jov:0,loc:-.3,comb:-.3,sub:-.6},
  why:"Ninguém falou de economia a empresários e classe média.",
  fac:{g:"Empresários do Movimento Reformista de Angola queixam-se da direção",d:"Empresários do Movimento Reformista de Angola acham que o partido os ignora. Podes dar-lhes ouvidos.",tg:["p","u"],gr:"empresários do Movimento Reformista de Angola"}},
-{k:"bpa",sg:"BPA",nome:"Bloco Popular de Angola",cand:"Teresa Capalo",cor:"#a8642a",bc:1.3,b:-2,part:"fnr",
+{k:"bpa",sg:"BPA",nome:"Bloco Popular de Angola",cand:"Teresa Capalo",est:"Popular e dos municípios",cor:1,bc:1.3,b:-2,part:"fnr",
  ter:p=>POPW[p[0]]<=1.1?.7:.1,terM:p=>1,ini:p=>POPW[p[0]]<=1.1?4:-6,
  sens:{loc:.9,comb:.5,sub:.4,ord:.2,ref:.1,est:0,jov:-.2,emp:-.4},
  why:"o poder local sente-se abandonado e os municípios ficaram sem visita.",
@@ -996,8 +1025,14 @@ const PWM=P.reduce((x,p)=>x+wt(p)*[...p[3]].reduce((y,t)=>y+(PA[2][t]||0),0),0)/
 P.forEach(q=>{let d=(PA[2].a||0)+(dif?CT.BD:CT.BN),tg=0;for(const t of q[3])tg+=PA[2][t]||0;SU.me[q[0]]=cl(45+d+tg*CT.PW-PWM,5,95);SM.me[q[0]]=cl(45+d*.6+(tg*CT.PW-PWM)*.4-3,5,95);ADVR.forEach(a=>{const fd=dif&&a.k=="fnr"?CT.FD:0,rg=REGB(a.k,q[0])-RM_[a.k],sm={fnr:a.ini(q)*.6+4,uda:a.ini(q)*.3-6,mra:a.ini(q)*.3-6,bpa:8+(POPW[q[0]]<=1.1?3:0)}[a.k];SU[a.k][q[0]]=cl(45+a.b+a.ini(q)*CT.IW+fd+rg,5,95);SM[a.k][q[0]]=cl(45+a.b+sm*CT.IW+fd+rg*.5,5,95)})});
 cd=1;cvis={};cdone={};cflag={Q:FAR[rnd(0,FAR.length-1)],risk:0,atr:0,ign:{},nq:[],facN:0,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));CN={fx:0,cn:0,mn:0};PROM=[];EXP=30;ALI=10;ALD={};ALQ=cflag.Q;AM=W[P.find(x=>x[0]==ALQ)[3][0]].slice(0,2);ALK=0;FISC=1;cpl=0;lastMn="";cbuild();arranque();sync();chist();publica(1);clog=cnote("A CNE abre a campanha oficial. Tens 30 dias.");cnext()}
 /* ===== MAPA POR PROVÍNCIA, RESULTADO SEM REPETIÇÃO, ECRÃ DO DIA CURTO ===== */
-/* cor única de cada partido: mapa, legenda e barras usam sempre pcol */
-const pcol=k=>k=="me"?PA[5]:k=="ind"?"#b6bfd0":advK(k).cor;
+/* PALETA ÚNICA: [nome, cor do botão, tom usado em bolinhas e barras, contorno no mapa]. O amarelo escurece para se ver sobre branco.
+   O jogador escolhe uma cor. Cada rival tem a sua preferida (cor, em ADVR) e quem a perder para o jogador fica com a que sobra (o verde).
+   Deriva só da cor do jogador: é sempre igual na mesma partida e não precisa de ser guardada. */
+const PCOL=[["Preto","#1b1b1b","#1b1b1b","#fff"],["Vermelho","#d32f2f","#d32f2f","#fff"],["Amarelo","#f2b705","#bd8600","#5e4300"],["Verde","#1fa463","#1fa463","#fff"],["Azul","#1f66d6","#1f66d6","#fff"]];
+/* cor do jogador na paleta; uma cor antiga fora dela conta como a mais parecida, para nenhum rival a repetir */
+const corMe=()=>{const h=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16)),c=PA&&/^#[0-9a-f]{6}$/i.test(PA[5]||"")?h(PA[5]):h(PCOL[0][1]);let b=0,m=1e9;PCOL.forEach((p,j)=>{const d=h(p[1]).reduce((a,v,z)=>a+(v-c[z])**2,0);if(d<m){m=d;b=j}});return b};
+const corDe=k=>{const m=corMe();if(k=="me")return m;const c=advK(k).cor;return c==m?3:c};
+const pcol=k=>{if(k=="ind")return"#b6bfd0";const j=corDe(k);return k=="me"&&PA&&PA[5]&&PA[5].toLowerCase()!=PCOL[j][1]&&/^#[0-9a-f]{6}$/i.test(PA[5])?PA[5]:PCOL[j][2]},pbor=k=>PCOL[corDe(k)][3];
 const pnm2=k=>k=="ind"?"Indecisos":k=="me"?esc(PA[0]):advK(k).sg;
 const ORD=n=>n+".º";
 function p5(q){const v=verP(q)||[0,0,0,0,0,0];return ACT.map(k=>({k,v:v[SKS.indexOf(k)]})).sort((a,b)=>b.v-a.v||(a.k=="me"?1:-1))}
@@ -1021,14 +1056,14 @@ const O=[];while(O.length<N&&C.length){const b=C.reduce((a,c)=>c[2]>a[2]?c:a);O.
 return PTS[q]={R,O}}
 /* cada lugar vai para quem está mais longe da sua parte: as cores ficam misturadas */
 function bolasDe(p){const B=bolas(p),N=B.O.length,c=inteiros(verP(p[0])||[0,0,0,0,0,100],N),d=c.map(()=>0);return{R:B.R,c,L:B.O.map((o,k)=>{let j=-1,m=-1e9;c.forEach((x,z)=>{const g=x*(k+1)/N-d[z];if(d[z]<x&&g>m+1e-9){m=g;j=z}});d[j]++;return[o[0],o[1],SKS[j]||"ind"]})}}
-const bolasSvg=()=>'<g style="pointer-events:none" stroke="#fff" stroke-width=".5">'+P.map(p=>{const B=bolasDe(p);return B.L.filter(o=>o[2]!="ind").map(o=>'<circle cx="'+o[0].toFixed(1)+'" cy="'+o[1].toFixed(1)+'" r="'+B.R+'" fill="'+pcol(o[2])+'"/>').join("")}).join("")+"</g>";
+const bolasSvg=()=>'<g style="pointer-events:none" stroke-width=".5">'+P.map(p=>{const B=bolasDe(p);return B.L.filter(o=>o[2]!="ind").map(o=>'<circle cx="'+o[0].toFixed(1)+'" cy="'+o[1].toFixed(1)+'" r="'+B.R+'" fill="'+pcol(o[2])+'" stroke="'+pbor(o[2])+'" data-b="'+o[2]+'"/>').join("")}).join("")+"</g>";
 function mapSvg(camp){
 const pth=(p,k,s)=>'<path data-p="'+k+'" d="'+MAPD.p[p[0]]+'" fill="'+(camp?NEUTRO:SC(pv[p[0]]))+'" stroke="'+(s?"#14295a":camp?"#a9b4c9":"#fff")+'" stroke-width="'+(s?2.6:camp?.8:1)+'" stroke-linejoin="round" style="cursor:pointer"/>';
 let h='<svg viewBox="0 0 '+MAPD.w+" "+MAPD.h+'" role="img" aria-label="Mapa de Angola com as províncias">';
 P.forEach((p,k)=>{if(k!==sel)h+=pth(p,k,0)});if(sel!=null)h+=pth(P[sel],sel,1);if(camp)h+=bolasSvg();
 P.forEach(p=>{const l=MAPD.l[p[0]];if(!l)return;h+='<text x="'+l[0]+'" y="'+l[1]+'" text-anchor="middle" font-size="'+l[2]+'" font-weight="700" '+(camp?'fill="#1b2440" stroke="#fff" stroke-width="1.8"':'fill="#fff" stroke="#1b2440" stroke-width=".6"')+' paint-order="stroke" style="pointer-events:none" font-family="Inter,system-ui,sans-serif">'+p[0]+"</text>"});
 return h+"</svg>"}
-const mapLg=()=>'<div class="lg mlg">'+ACT.map(k=>"<span>"+dot(pcol(k))+'<em class="mp">'+pnm2(k)+"</em></span>").join("")+'</div><div class="lg">Mais bolinhas da mesma cor, mais força nessa província. Toca numa província para ver os partidos.</div>';
+const mapLg=()=>EL.ph=="camp"?'<div class="lg">Toca numa província para ver os partidos.</div>':'<div class="lg mlg">'+ACT.map(k=>"<span>"+dot(pcol(k))+'<em class="mp">'+pnm2(k)+"</em></span>").join("")+'</div><div class="lg">Toca numa província para ver os partidos.</div>';
 const DICA='<div class="news">💡 Dica: Luanda pesa muito, mas não chega sozinha. E o que se promete na campanha paga-se no mandato.</div>';
 /* ===== ELEIÇÃO: reflexão → votação → noite eleitoral → reclamações → (segunda volta) → proclamação =====
    EL.f volta · EL.ph fase (camp, refl, voto, noite, recl, neg, fim) · EL.res votos contados · EL.leg ajustes de legitimidade dos eventos
@@ -1136,17 +1171,19 @@ function elSegue(){const m=elMaj();if(m||EL.f==2)return elProcl(m||elRank()[0].k
 EL.ph="neg";const v=r.find(x=>x.k!="me"&&(x.k==r[0].k||x.k==r[1].k));elTela("Resultado final","<h2>Há segunda volta</h2>"+rowsH(r)+"<p>Ninguém passou dos 50%. Avançam <b>"+elNm(r[0].k)+"</b> e <b>"+elNm(r[1].k)+"</b>. Tens de negociar os apoios de quem ficou de fora.</p>",[["Negociar apoios",()=>elNeg(r,v.k),"pri"]])}
 
 /* ---- entre voltas: apoios dos eliminados, com as decisões da campanha ---- */
+/* disposição de um partido para apoiar o jogador contra riv: a mesma conta na negociação e no quadro das sondagens */
+const dispo=(k,riv,rr,rm,fr)=>.4+(rr-rm)/100-(advK(k).part==riv?.15:0)+(fr?.08:0),dispoN=p=>p>.5?0:p>.35?1:2,dispoT=p=>["alta","média","baixa"][dispoN(p)];
 const POLN={fnr:["investimento no interior","ag"],uda:["emprego para os jovens","ed"],mra:["reforma dos impostos","ec"],bpa:["mais poder aos municípios","as"]};
 function elNeg(r,riv){EL.riv=riv;EL.base=r;EL.sup={};const me=r.find(x=>x.k=="me"),rv=r.find(x=>x.k==riv);
-EL.neg=r.filter(x=>x.k!="me"&&x.k!=riv).map(x=>{const A=advK(x.k),p=.4+(REJ[riv]-REJ.me)/100-(A.part==riv?.15:0)+(me.n>rv.n?.08:0),perde=()=>{if(Math.random()<.55){EL.sup[x.k]="r";return A.sg+" vai apoiar "+advK(riv).sg+"."}EL.sup[x.k]="";return A.sg+" dá liberdade de voto."},tenta=(q,ok,t)=>()=>{if(Math.random()<q){EL.sup[x.k]="me";ok();return t}return"Recusaram. "+perde()};
-return{id:"neg"+x.k,cond:1,t:"Apoio de "+A.sg,d:A.nome+" teve "+pD(x.v)+"% e os votos vão decidir. Disponibilidade para negociar: "+(p>.5?"alta":p>.35?"média":"baixa")+".",o:[
+EL.neg=r.filter(x=>x.k!="me"&&x.k!=riv).map(x=>{const A=advK(x.k),p=dispo(x.k,riv,REJ[riv],REJ.me,me.n>rv.n),perde=()=>{if(Math.random()<.55){EL.sup[x.k]="r";return A.sg+" vai apoiar "+advK(riv).sg+"."}EL.sup[x.k]="";return A.sg+" dá liberdade de voto."},tenta=(q,ok,t)=>()=>{if(Math.random()<q){EL.sup[x.k]="me";ok();return t}return"Recusaram. "+perde()};
+return{id:"neg"+x.k,cond:1,t:"Apoio de "+A.sg,d:A.nome+" teve "+pD(x.v)+"% e os votos vão decidir. Disponibilidade para negociar: "+dispoT(p)+".",o:[
 ["Oferecer cargos no governo",{},"Reunião com "+A.cand+".",{fn:tenta(p+.35,()=>{EL.cargos.push(x.k);ALI=cl(ALI+12,0,100)},"Acordo: "+A.sg+" apoia-te em troca de cargos.")}],
 ["Compromisso: "+POLN[x.k][0],{},"Reunião com "+A.cand+".",{fn:tenta(p+.18,()=>{EL.pol.push(x.k);PROM.push({id:"v2"+x.k,n:"compromisso de "+POLN[x.k][0],st:0});EXP=cl(EXP+6,0,100)},"Acordo: "+A.sg+" apoia-te com o compromisso assinado.")}],
 ["Não negociar",{},"Seguiste sozinho.",{fn:perde}]]}});cnext()}
 /* segunda volta: o apoio real parte dos votos contados, mais os dos eliminados conforme acordos e rejeição */
 function elVolta2(){const riv=EL.riv,b=EL.res.P,jm=0,jr=SKS.indexOf(riv);const SA={},SB={};P.forEach(p=>{const q=p[0],v=b[q].v;let a=v[jm],c=v[jr];SKS.forEach((k,j)=>{if(k=="me"||k==riv)return;const s=EL.sup[k],x=cl((s=="me"?CT.TA:s=="r"?CT.TR-.16:CT.TR)-(dif?CT.TD:0)+(REJ[riv]-REJ.me)*.004-(advK(k).part==riv&&s!="me"?.05:0),.08,.92);a+=v[j]*.8*x;c+=v[j]*.8*(1-x)});SA[q]=cl(100*a/(a+c),5,95);SB[q]=100-SA[q]});
 EL.r1={r:EL.base,p:POLL};ACT=["me",riv];SKS.forEach(k=>{if(!ACT.includes(k))return;const o=k=="me"?SA:SB;P.forEach(p=>{SU[k][p[0]]=o[p[0]];SM[k][p[0]]=o[p[0]]});FOR[k]=1});
-Object.assign(EL,{f:2,rr:rf(1-(dif?CT.RVH:CT.RV),1+(dif?CT.RVH:CT.RV)),ph:"camp",u0:rf(15,19),u1:rf(3,4.5),res:null,cont:null,selo:0,risco:0,recus:0,imp:0,exp:"",atrT:Math.min(EL.atrT||0,2)});TOTAL_DIAS=14;cd=1;cvis={};cvm={};const f0=cflag;cdone={};cflag={Q:f0.Q,risk:Math.min(f0.risk||0,1),atr:0,ign:{},nq:[],facN:9,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));sel=null;
+Object.assign(EL,{f:2,hp:[],rr:rf(1-(dif?CT.RVH:CT.RV),1+(dif?CT.RVH:CT.RV)),ph:"camp",u0:rf(15,19),u1:rf(3,4.5),res:null,cont:null,selo:0,risco:0,recus:0,imp:0,exp:"",atrT:Math.min(EL.atrT||0,2)});TOTAL_DIAS=14;cd=1;cvis={};cvm={};const f0=cflag;cdone={};cflag={Q:f0.Q,risk:Math.min(f0.risk||0,1),atr:0,ign:{},nq:[],facN:9,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));sel=null;
 cbuild();const fim=FXE.find(e=>e.id=="fim");FXE=[{id:"d2",day:4,t:"Debate a dois",d:"Frente a frente com "+advK(riv).cand+". O país inteiro está a ver.",o:[
 ["Atacar o adversário",{u:3,r:1,a:-2},"Debate quente. Os teus vibram, os indecisos torcem o nariz.",{atr:1,rv:3,th:"ord"}],["Falar aos que perderam na primeira volta",{a:3},"Estendeste a mão a quem votou noutros.",{th:"loc"}],["Mostrar a equipa e as contas",{a:2,u:2,r:-1},"Imagem de governo pronto a trabalhar.",{e:-4,th:"est"}]]},
 {id:"c2",day:8,t:"Uma última aposta",d:"Falta uma semana e os indecisos começam a decidir.",o:[["Porta a porta nos bairros",{u:3,r:2},"Conversas curtas, muitas mãos apertadas.",{days:1,th:"loc"}],["Campanha forte na rádio",{r:4,a:1},"A tua voz chega longe.",{th:"loc"}],["Apelar ao voto útil",{a:2},"Muitos eleitores ouviram o apelo.",{th:"est"}]]},{...fim,day:13}];
@@ -2155,7 +2192,7 @@ if(mode!="gov"||!MN)return"";
 const o=M.map(m=>[m,s[m[0]]]).sort((a,b)=>b[1]-a[1]),l=M.slice().sort((a,b)=>MN[a[0]].l-MN[b[0]].l)[0];
 return '<div class="news">📊 Resumo do governo<br>Aprovação '+appr()+"% · Oposição "+op+" · Disponível "+fm(tes)+(typeof VOTF!="undefined"&&VOTF!=null?"<br>Votos nas urnas "+VOTF+"%":"")+"<br>Melhor pasta: "+o[0][0][1]+" ("+o[0][1]+") · Pior: "+o[M.length-1][0][1]+" ("+o[M.length-1][1]+")</div>"}
 setTimeout(()=>{const e=$("spl");e.classList.add("out");setTimeout(()=>e.remove(),700)},1600);
-const PCOL=[["Preto","#1b1b1b"],["Vermelho","#d32f2f"],["Amarelo","#f2b705"],["Verde","#1fa463"]];let pcs=0,pnm="";
+let pcs=0,pnm="";
 const dot=c=>'<i class="dt" style="background:'+(c||"#14295a")+'"></i>';
 const LC=m=>m<=-12?"#e5483f":m<-3?"#f08a24":m<=3?"#9aa3b5":m<12?"#1fa463":"#f2b705";
 const LEG=[["#1fa463","Tu lideras"],["#e5483f","Oposição lidera"],["#9aa3b5","Empate"]];
@@ -2326,6 +2363,9 @@ const horaFase=h=>h<6?"madrugada":h<12?"manha":h<17?"tarde":h<19?"entardecer":"n
 let horaTm=0;
 function horaReal(){const d=new Date(),h=d.getHours(),t=String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),r=$("rel"),f=horaFase(h);if(r.textContent!=t){r.textContent=t;$("top").dataset.h=t}if($("bn").dataset.f!=f)$("bn").dataset.f=f;clearTimeout(horaTm);horaTm=setTimeout(horaReal,60050-(d.getSeconds()*1000+d.getMilliseconds()))}
 horaReal();setTimeout(()=>$("bn").classList.add("ceuT"),300);document.addEventListener("visibilitychange",()=>{if(!document.hidden)horaReal()});addEventListener("pageshow",horaReal);
+/* sondagens: a linha inteira do partido abre o quadro */
+$("gen").addEventListener("click",x=>{const l=x.target.closest("[data-pk]");if(l)quadroAbre(l.dataset.pk,l)});
+$("gen").addEventListener("keydown",x=>{const l=x.target.closest("[data-pk]");if(l&&(x.key=="Enter"||x.key==" ")){x.preventDefault();x.stopPropagation();quadroAbre(l.dataset.pk,l)}});
 </script>
 </body>
 </html>
