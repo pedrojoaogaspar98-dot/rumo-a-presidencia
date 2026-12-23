@@ -21,8 +21,11 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Implementadas na branch** |
 | Voto útil condicional na 1.ª volta | **Experiência, implementada na branch**, não é regra final. O dono quer senti-lo a jogar |
 | Correções dos estilos e fim do limite próprio de cada rival | **Implementadas na branch** |
-| Aviso com três prioridades, resumo e lista das 21 províncias | **Implementado na branch**, com 5 dias de antecedência |
-| Alvo da boa campanha | **Aplica-se a quem segue o aviso.** Hoje esse jogador ganha 96% em Normal e 58% em Difícil, acima do alvo. Só se recalibra depois do teste humano |
+| Mecânica invisível, consequência visível | **Decidido e implementado na branch**. O dono parou o primeiro teste por ver a aritmética do motor. Regras na secção 4, Apresentação |
+| Aviso com três prioridades | **Implementado na branch** como "Relatórios das equipas locais", sem prazos. O resumo e a lista das 21 províncias saíram |
+| Prazos iniciais escalonados | **Implementados na branch**. O Difícil ficou mais fácil (secção 3). Sem nova calibração |
+| Nomes de pessoas | **Proibidos no jogo**. Só cargos, ministérios, partidos e instituições. O autor fica nos créditos |
+| Alvo da boa campanha | **Aplica-se a quem segue o aviso.** Hoje esse jogador ganha 96% em Normal e 67% em Difícil, acima do alvo. Só se recalibra depois do teste humano |
 | Normal atento em 98% | **Aceite** |
 | Junção à `main` | **Não autorizada** |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
@@ -47,6 +50,7 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
+| o mais recente da branch | Só na branch: camada de apresentação, prazos escalonados e teste `largura` |
 | `f39326d` | Só na branch: sistema reativo dos rivais, avisos, voto útil, estilos e testes novos |
 | `7a5ab66` | Só na branch: prazo do evento "Província a deslizar" |
 | `d0c9cd1` | Só na branch: pesos do Censo 2024 |
@@ -90,18 +94,20 @@ Definidos pelo dono a 23 de dezembro de 2026. Não se mudam para justificar resu
 - **Jogador atento:** responde bem e visita onde a sondagem mostra o rival forte e o prazo protegido a acabar.
 - **Em Difícil, as escolhas têm de explicar mais do resultado do que qualquer fator aleatório individual.**
 
-### Medido no jogo da branch (334 eleições por valor, margem de ±6 pontos)
+### Medido no jogo da branch (1000 eleições por valor, margem de ±4 pontos)
+
+Entre parênteses, antes de escalonar os prazos iniciais, com a mesma amostra.
 
 | Modo | Estilo | Ao acaso | Boa campanha | Atento | Primeira volta, boa campanha |
 | --- | --- | --- | --- | --- | --- |
-| Normal | Reformista | 1% | 95% | 97% | 19% |
-| Normal | Popular | 1% | 95% | 99% | 26% |
-| Normal | Soberanista | 0% | 94% | 96% | 22% |
-| Difícil | Reformista | 0% | 56% | 63% | 0% |
-| Difícil | Popular | 0% | 60% | 72% | 0% |
-| Difícil | Soberanista | 0% | 57% | 71% | 0% |
+| Normal | Reformista | 0% (0) | 95% (93) | 97% (95) | 16% (16) |
+| Normal | Popular | 1% (1) | 97% (95) | 99% (98) | 26% (23) |
+| Normal | Soberanista | 1% (1) | 96% (94) | 97% (98) | 22% (21) |
+| Difícil | Reformista | 0% (0) | 63% (52) | 69% (64) | 0% (0) |
+| Difícil | Popular | 0% (0) | 70% (60) | 82% (77) | 0% (0) |
+| Difícil | Soberanista | 0% (0) | 68% (53) | 74% (67) | 0% (0) |
 
-**Fora dos alvos, e assim fica até ao teste humano:** a boa campanha (alvo 80% a 90% e 30% a 40%) e a sua vitória à primeira volta em Normal (alvo 2% a 5%). `testes/dificuldade.js` marca-as com `*`.
+**Fora dos alvos, e assim fica até ao teste humano:** a boa campanha (alvo 80% a 90% e 30% a 40%) e a sua vitória à primeira volta em Normal (alvo 2% a 5%), e o Popular atento em Difícil (alvo 60% a 75%). `testes/dificuldade.js` marca-as com `*`.
 
 A `main` ainda tem o sistema antigo: Normal 20% ao acaso e 78% com boa campanha, Difícil 3% e 35%.
 
@@ -133,6 +139,16 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Quem fica fora dos dois primeiros perde o jogo.** Não há papel de oposição para o jogador.
 - **A recontagem muda até 0,6% dos votos.** Decide resultados apertados sem virar os claros.
 - **Legitimidade:** parte de 35, soma ou tira um terço de credibilidade × impacto de cada observador e dá 8 de bónus com os quatro grupos. No mandato, 55 é neutro. O efeito na oposição está limitado a −10 e +20, porque sem limite a oposição podia começar em zero.
+
+### Apresentação
+- **Mecânica invisível, consequência visível.** O jogador decide com leitura política, não com a aritmética do motor.
+- **Nunca se mostra:** proteção, dias de prazo, força, tetos, legitimidade em número, nem percentagens dos rivais por província (campanha, noite eleitoral e janelas).
+- **Pode mostrar-se:** sondagem e contagem nacionais, a percentagem do próprio jogador em cada província e o lugar em que está.
+- **Quando se fala de uma margem, dizem-se os dois partidos.**
+- **`equipa(q)`** traduz o prazo interno numa frase da equipa local. `avisos()` escolhe as três prioridades com a mesma conta de antes.
+- **Vantagem no mapa por palavras** (`VANT`): muito curta, curta, clara, larga. Os degraus são os mesmos.
+- **Partidos por extenso nas frases** (`oP`, `doP`); a sigla fica para tabelas, legenda e a linha "Relação". `emQ` e `deQ` dão a preposição certa de cada província.
+- **Um só relógio:** a data e "Faltam X dias para as eleições". Vota-se no dia seguinte ao último da campanha (`DIA_CAL`).
 
 ### Hora real
 - **Só visual.** Não entra nas regras nem nos jogos guardados.
@@ -168,9 +184,10 @@ Porquê: na auditoria, o crescimento sorteado do rival na segunda volta (`EL.rr`
 
 Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 0,7 a 1,4) e visitas da segunda volta a 10% do ganho local, em vez de 5%. 
 
-**Como funciona no código:** `negligencia`, `rivais` (comícios) e `ctema` (respostas) fazem pedidos; `cresce` é o único sítio que os aplica e guarda os tetos em `EL.rs`. `util` é o voto útil. `avisos`, `protL` e `protAbre` são os avisos e a lista.
+**Como funciona no código:** `negligencia`, `rivais` (comícios) e `ctema` (respostas) fazem pedidos; `cresce` é o único sítio que os aplica e guarda os tetos em `EL.rs`. `util` é o voto útil. `avisos` e `protL` escolhem as prioridades. `prazos0` escalona os prazos iniciais.
 
 - **Negligência:** por dia, província e camada, `G × negligência × F` pontos. Saem do jogador e repartem-se pelos rivais conforme a parte de cada um na província no início da volta. `F` = mínimo entre 1,5 e `n.º de partidos × soma(parte²) ÷ soma(parte)`, só com rivais. Abranda a partir de metade de cada teto.
+- **Prazos iniciais escalonados** (`EL.rs.d0`): sem visita, a primeira proteção acaba entre os dias 6 e 18 (metade do desvio na 2.ª volta), em vez de no mesmo dia nas 21. Trios de população parecida somam cerca de zero, por isso a média continua em 12 e 7. A ordem muda de partida para partida.
 - **Comícios:** 1,5 pontos na camada, com saturação 100/42/21/8%. Só onde o prazo acabou.
 - **Respostas:** 70% da força de hoje, em todas as províncias, mesmo nas protegidas.
 - **Tetos:** nacional e provincial, partilhados pelas três fontes e por todos os rivais. Sem limite próprio por rival.
@@ -186,7 +203,7 @@ Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 
 | Prazo protegido | 12 dias | 7 dias |
 | Subida até ao máximo | 7 dias | 3 dias |
 
-O jogo dá os mesmos números que a cópia validada, dia a dia, em 120 campanhas com as mesmas sementes. Única diferença deliberada: a força dos rivais regista-se no início da volta, antes da primeira resposta (milésimas de ponto).
+Antes de escalonar os prazos iniciais, o jogo dava os mesmos números que a cópia validada, dia a dia, em 120 campanhas com as mesmas sementes. Única diferença deliberada: a força dos rivais regista-se no início da volta, antes da primeira resposta (milésimas de ponto).
 
 Validação na cópia, 1000 eleições por grupo. Aqui a boa campanha ainda não seguia os avisos:
 
@@ -296,6 +313,9 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **Dois prazos parecidos:** o evento "Província a deslizar" conta 10 dias (5 nos municípios) e a proteção conta 12. O evento pode aparecer numa província que ainda tem 1 ou 2 dias de proteção. Não se mexeu para não alterar a calibração.
 - **O aviso mostra só um rival:** o mais forte no país, ou o da segunda volta. No mapa, essa província pode ter outro líder.
 - **Uma resposta no mesmo dia muda o apoio real depois de a sondagem sair.** A margem de erro só se testa no momento da publicação.
+
+- **Largura no telemóvel:** `scrollWidth <= innerWidth` engana em emulação móvel, porque a página afasta e `innerWidth` cresce com ela. Comparar com a largura do aparelho, como faz `largura.js`.
+- **Nome do partido:** até 24 letras, escolhido pelo jogador. Nunca `nowrap` com reticências; deixar partir a linha.
 
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.

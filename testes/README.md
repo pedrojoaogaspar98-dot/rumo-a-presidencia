@@ -32,14 +32,14 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | --- | --- |
 | `regressao.js` | Corre todos os testes abaixo, três de cada vez |
 | `dificuldade.js` | Percentagem de vitórias, por modo e estilo: ao acaso, boa campanha a seguir os avisos, e atento |
-| `rivais.js` | Proteção, tetos partilhados, avisos, voto útil e igualdade de partida dos estilos |
+| `rivais.js` | Proteção, prazos iniciais escalonados, tetos partilhados, relatórios sem números, voto útil e igualdade de partida dos estilos |
 | `sintaxe.js` | O JavaScript do jogo compila |
 | `populacao.js` | Pesos das províncias iguais ao Censo 2024, nas médias e nos eleitores |
 | `visitas.js` | Prazo do evento "Província a deslizar": 10 dias pela cidade, 5 pelos municípios |
 | `eleicao.js a`, `b`, `c` | Uma eleição completa: vitória à primeira volta, à segunda e resultado apertado |
 | `campanha-ao-acaso.js alto`, `baixo` | 40 eleições com cliques ao acaso, sem erros nem becos sem saída |
 | `sondagens.js` | 1500 sondagens dentro da margem de erro |
-| `mapa.js` | Cor, líder, vantagem e janela de cada província batem com a sondagem |
+| `mapa.js` | Cor, líder, vantagem e janela de cada província batem com a sondagem, sem percentagens dos rivais |
 | `observadores.js` | Legitimidade conforme os observadores convidados |
 | `mandato.js` | 16 meses de mandato sem parar nem dar erros |
 | `discursos.js` | Cada discurso abre só nas suas datas |
@@ -47,6 +47,7 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | `gravacoes.js` | Jogos guardados antigos, cores na noite eleitoral e na segunda volta, "relação contigo" |
 | `hora.js` | Relógio e céu conforme a hora |
 | `cores.js 390 844` | As 5 cores sem repetições e as janelas da sondagem, nesse tamanho de ecrã |
+| `largura.js 360 560` | Nada cortado nem fora do ecrã, da criação do partido ao mandato, e nenhum texto da campanha mostra a mecânica. Terceiro valor: escala da letra |
 | `lib.js` | Funções comuns. Não se corre |
 
 ## Opções

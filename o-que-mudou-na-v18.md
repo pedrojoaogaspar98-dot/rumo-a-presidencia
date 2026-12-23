@@ -60,18 +60,28 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 ## Província a deslizar
 - Uma visita aos municípios também conta: dá 5 dias de prazo. A visita à cidade continua a dar 10.
 
+## Leitura política em vez de números (em teste)
+- "Relatórios das equipas locais" dizem por palavras onde se perde terreno. Saem os prazos, a proteção e a lista das 21 províncias.
+- As percentagens dos rivais por província saem de todo o lado. Fica a do teu partido, com o lugar em que estás.
+- A legitimidade e as margens das reclamações passam a palavras, sempre com o nome dos dois partidos.
+- Ecrã novo no início da campanha, com os partidos pelo nome completo.
+- Deixa de haver nomes de pessoas: só cargos, partidos e instituições.
+- O topo mostra só a data e os dias que faltam para as eleições.
+- O nome do teu partido aparece sempre inteiro. Nada sai do ecrã no telemóvel, mesmo com letra maior.
+
 ## Rivais na campanha (em teste)
 - Uma visita à cidade ou aos municípios protege a província: 12 dias na 1.ª volta, 7 na 2.ª. Sem proteção, os rivais crescem lá e fazem comícios.
 - As respostas que convêm a um rival também o fazem crescer, em todo o país.
 - Há um limite ao que os rivais podem ganhar numa volta, por província e no país.
-- **Avisos das sondagens:** as três visitas mais urgentes, o resumo e "Ver prazos", com as 21 províncias.
+- **Relatórios das equipas locais:** as três visitas mais urgentes.
+- As províncias deixam de ficar expostas todas no mesmo dia.
 - **Voto útil (experiência):** nos últimos 7 dias da 1.ª volta, quem lidera a sondagem por mais de 9 pontos recebe votos dos partidos pequenos.
 - A sorte escondida da campanha pesa menos. As visitas da 2.ª volta contam o dobro do que contavam.
 - "Programa à medida do partido" vale o mesmo nos três estilos. Antes prejudicava o Soberanista.
 
 ## Mapa da campanha e da noite eleitoral
-- Cada província tem a cor de quem lidera nela, mais forte quanto maior a vantagem: 1–2, 3–5, 6–10 e 11 ou mais pontos. Cinzento claro é empate ou por apurar.
-- Tocar numa província abre uma janela pequena com o partido da frente, a percentagem e a vantagem em pontos. Tocar em qualquer lugar fecha.
+- Cada província tem a cor de quem lidera nela, mais forte quanto maior a vantagem: muito curta, curta, clara ou larga. Cinzento claro é empate ou por apurar.
+- Tocar numa província abre uma janela pequena com o partido da frente, o resultado do teu partido e o que diz a equipa local. Tocar em qualquer lugar fecha.
 - As bolinhas saíram: não representavam bem a força nacional de cada partido.
 - A legenda com cores e nomes está sempre por baixo do mapa.
 

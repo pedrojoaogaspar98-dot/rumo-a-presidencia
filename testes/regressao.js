@@ -2,6 +2,7 @@
 const { spawn } = require('child_process'), path = require('path');
 const T = [['sintaxe'], ['populacao'], ['visitas'], ['rivais'], ['eleicao', 'a'], ['eleicao', 'b'], ['eleicao', 'c'], ['campanha-ao-acaso', 'alto'], ['campanha-ao-acaso', 'baixo'],
   ['sondagens'], ['mapa'], ['observadores'], ['mandato'], ['discursos'], ['ecras'], ['gravacoes'], ['hora'],
+  ['largura', '360', '560'], ['largura', '393', '660', '1.3'], ['largura', '320', '460'],
   ['cores', '390', '844'], ['cores', '320', '568'], ['cores', '320', '480']];
 const so = process.argv.slice(2), fila = T.filter(t => !so.length || so.includes(t[0]));
 if (!fila.length) { console.error('Testes: ' + [...new Set(T.map(t => t[0]))].join(', ')); process.exit(2); }

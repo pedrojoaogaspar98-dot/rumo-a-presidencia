@@ -9,7 +9,7 @@ if(cd>=TOTAL_DIAS-1&&EL.ph=="camp"){const t=EL.f==1?ALVO[g%3]:50+(g%4-1.5)*1.2,s
 const t=box.querySelector("h2")&&box.querySelector("h2").textContent;if(["voto","recl"].includes(EL.ph))ev[t]=(ev[t]||0)+1;
 if(/undefined|NaN|null/.test(box.innerText))B("texto "+box.innerText.match(/.{20}(undefined|NaN|null).{10}/));
 if($("obk")){[...box.querySelectorAll("[data-ob]")].sort(()=>Math.random()-.5).slice(0,rnd(0,10)).forEach(x=>x.click());if(EL.obs.length>8)B(">8");$("obk").click();continue}
-const A=[...box.querySelectorAll("button")].filter(x=>!x.dataset.vsd&&!x.dataset.avl&&!x.disabled&&x.id!="va"&&x.id!="vb2");if(!A.length){B("sem botão "+EL.ph);break}const c=A[rnd(0,A.length-1)];if(["voto","recl","neg"].includes(EL.ph))op[c.textContent.slice(0,30)]=(op[c.textContent.slice(0,30)]||0)+1;
+const A=[...box.querySelectorAll("button")].filter(x=>!x.dataset.vsd&&!x.disabled&&x.id!="va"&&x.id!="vb2");if(!A.length){B("sem botão "+EL.ph);break}const c=A[rnd(0,A.length-1)];if(["voto","recl","neg"].includes(EL.ph))op[c.textContent.slice(0,30)]=(op[c.textContent.slice(0,30)]||0)+1;
 if(EL.ph=="fim"){const w=EL.gan=="me";if(w!=(elMaj()=="me"))B("vencedor sem maioria");if(EL.f==2&&EL.base[0].n*2>EL.base.reduce((a,x)=>a+x.n,0))B("2v indevida");const k=EL.f+(w?"ganha":EL.gan?"perde":"fora");fim[k]=(fim[k]||0)+1;if(!w)break;const l=LGT;hud=()=>{};c.click();const z=[...box.querySelectorAll("button")][0];const e0=cl((dif?30:20)+legOp());if(op_()!=e0)B("op posse");if(LGT!=l)B("legit");break}
 c.click()}if(n>=400)B("loop "+EL.ph);gs="";}
 function op_(){return window.eval("op")}

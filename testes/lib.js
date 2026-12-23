@@ -51,7 +51,7 @@ const ateMandato = async p => {
     if (await p.evaluate(() => mode + '/' + gs) == 'gov/tabs') return true;
     await p.evaluate(() => {
       if ($('obk')) { $('obk').click(); return; }
-      const b = [...document.querySelectorAll('#box button')].filter(x => !x.dataset.vsd && !x.dataset.avl && x.id != 'va' && !x.disabled);
+      const b = [...document.querySelectorAll('#box button')].filter(x => !x.dataset.vsd && x.id != 'va' && !x.disabled);
       if (!b.length) throw Error('sem botão: ' + box.innerText.slice(0, 200));
       b[0].click();
     });

@@ -21,7 +21,7 @@ if(st.ph=='noite'&&process.env.CAPTURAS&&!seen.nmeio){await p.waitForTimeout(520
 await p.evaluate(()=>{if($("obk")){const L=["Portugal","EUA","Botswana","Noruega","Brasil","União Europeia","Quénia","Japão"];L.forEach(n=>box.querySelector('[data-ob="'+n+'"]').click());return}
 });
 if(st.obs){await shot('obsel');await p.evaluate(()=>$("obk").click());continue}
-await p.evaluate(()=>{const b=[...document.querySelectorAll('#box button')].filter(x=>!x.dataset.vsd&&!x.dataset.avl&&x.id!='va'&&!x.disabled);if(!b.length)throw Error('sem botão '+EL.ph+box.innerText.slice(0,200));b[0].click()});await p.waitForTimeout(10)}
+await p.evaluate(()=>{const b=[...document.querySelectorAll('#box button')].filter(x=>!x.dataset.vsd&&x.id!='va'&&!x.disabled);if(!b.length)throw Error('sem botão '+EL.ph+box.innerText.slice(0,200));b[0].click()});await p.waitForTimeout(10)}
 const r=await p.evaluate(()=>{const x={mode,gs,LGT,op,pv:appr(),tes,mv:mv&&mv.t,ph:__ph,bad:__bad,res:elRank().map(x=>x.k+" "+x.v),r1:EL.base&&EL.base.map(x=>x.k+" "+x.v),sup:EL.sup,log:EL.log,cont:EL.cont2,rel:EL.rel.map(r=>r.n+(r.ok?"+":"-")).join(" "),lg:MLOG.map(x=>x.t).filter(x=>/Legitimidade/.test(x))};if(mode=="gov"){save();const a=JSON.stringify([LGT,op,pv]);LGT=null;load();x.sl=JSON.stringify([LGT,op,pv])==a}return x});
 await shot('gov');await b.close();
 r.bad.forEach(x=>L.ok(0,x));errs.forEach(x=>L.ok(0,x));L.ok(r.gs=='end'||r.mode=='gov','não chegou ao fim: '+r.mode+'/'+r.gs);
