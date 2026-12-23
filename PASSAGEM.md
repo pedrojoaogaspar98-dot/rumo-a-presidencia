@@ -9,7 +9,7 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 - Está completo e jogável do início ao fim: criar partido, campanha, eleição (uma ou duas voltas), posse e mandato de 48 meses.
 - A última regressão passou sem erros. Falta o teste do dono do jogo num telemóvel a sério: tudo foi testado em Chromium sem ecrã, com tamanhos de telemóvel.
 
-O que foi feito nesta branch:
+O que foi feito até aqui:
 
 | Tema | Resumo |
 | --- | --- |
@@ -21,11 +21,14 @@ O que foi feito nesta branch:
 
 ## 2. Branch e commits
 
-- Branch de trabalho: `claude/blissful-galileo-pa87jk`.
-- A `main` está em `f624ae3` e não tem nada disto. Não foi feito merge nem aberto PR, a pedido do dono.
+- A referência é a `main`. Todo o trabalho descrito aqui foi feito numa branch à parte e juntou-se à `main` a 23 de dezembro de 2026, sem PR.
+- Antes disso, a `main` estava em `f624ae3`.
 
 | Commit | O que traz |
 | --- | --- |
+| `3089bb8` | Testes e medição da dificuldade em `testes/` |
+| `ae20ddd` | Corrige o relatório do mês, desfigurado pelo relógio |
+| `d5a8fde` | Este documento |
 | `f3c5c1c` | Paleta única de cores e quadro das sondagens |
 | `3222d5c` | Hora real e céu conforme a hora do dia |
 | `f22077e` | Equilíbrio dos estilos, Difícil e primeira volta |
@@ -35,8 +38,6 @@ O que foi feito nesta branch:
 | `cca858d` | Lote C: mapa de bolinhas e sondagem com uma só conta |
 | `e3a1289` | Lote B |
 | `87280dc` | Lote A |
-
-O commit que cria este documento vem a seguir a `f3c5c1c`.
 
 ## 3. Calibração da eleição
 
@@ -150,7 +151,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 **Do dono do jogo**
 1. Testar num telemóvel a sério: campanha, noite eleitoral, segunda volta, quadro das sondagens e relógio.
-2. Decidir se a branch passa para a `main`.
+2. Dizer o que quer na governação, que é o próximo tema.
 
 **Sugestões, ainda não pedidas**
 - Dar margem ao Reformista no Difícil (39%, teto de 40%) e ao Soberanista à primeira volta (5,0%, mínimo de 5%).
