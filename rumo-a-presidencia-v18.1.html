@@ -717,13 +717,13 @@ const iniOk=f=>f[0]>=8&&f[0]<=12&&f[5]>=35&&f[5]<=40&&f.slice(1,5).every(x=>x>=1
 /* o que se pode ver de uma província: sondagem publicada na campanha, votos contados na noite eleitoral, nada no silêncio */
 function verP(q){if(EL.ph=="camp")return POLL?POLL.p[q]:shrP(q);const r=EL.res;if(r&&EL.cont&&EL.cont.includes(q)){const v=r.P[q].v,s=v.reduce((a,b)=>a+b,0);return v.map(x=>100*x/s).concat([0])}return null}
 /* arranque: indecisos 35–40, jogador 8–12, os outros 12–18 conforme a força regional */
-function arranque(){LGT=null;LGX=0;EL={f:1,ph:"camp",u0:rf(35.6,37.4),u1:rf(6,9),leg:0,obs:[],mo:Math.exp((Math.random()+Math.random()+Math.random()-1.5)*CT.MO),log:[],cargos:[],pol:[],custo:0,op:0};ACT=SKS.slice();TOTAL_DIAS=30;SKS.forEach(k=>{FOR[k]=1;REJ[k]=k=="me"?rf(14,20):rf(28,38)});
+function arranque(){LGT=null;LGX=0;EL={f:1,ph:"camp",u0:rf(35.6,37.4),u1:rf(6,9),leg:0,obs:[],mo:Math.exp((Math.random()+Math.random()+Math.random()-1.5)*CT.MO*(dif?.6:1)),log:[],cargos:[],pol:[],custo:0,op:0};ACT=SKS.slice();TOTAL_DIAS=30;SKS.forEach(k=>{FOR[k]=1;REJ[k]=k=="me"?rf(14,20):rf(28,38)});
 INP={};P.forEach(p=>INP[p[0]]=rf(.88,1.12));{let a=0,w=0;P.forEach(p=>{a+=wt(p)*INP[p[0]];w+=wt(p)});P.forEach(p=>INP[p[0]]*=w/a)}
 const n0=mediaP(q=>shrP(q)),me=dif?rf(8.6,10):rf(9.6,11.4),rest=100-EL.u0-me,o=n0.slice(1,5),mn=Math.min(...o),e=o.map(x=>.25+(x-mn)),se=e.reduce((a,b)=>a+b,0),alvo=[me].concat(e.map(x=>12.6+(rest-50.4)*x/se));
 for(let t=0;t<40;t++){const n=mediaP(q=>shrP(q));SKS.forEach((k,j)=>FOR[k]*=alvo[j]/n[j])}}
 /* cada dia: quem lidera ganha algum voto útil e mais rejeição; o segundo recebe o voto anti-líder; o último, alguma simpatia */
 function vaga(d){if(!POLL)return;const du=Math.max(0,IND(d-1)-IND(d)),o=ACT.slice().sort((a,b)=>POLL.n[SKS.indexOf(b)]-POLL.n[SKS.indexOf(a)]);
-FOR[o[0]]*=1+CT.VU*du;if(o.length>2){FOR[o[1]]*=1+CT.VU*.75*du;FOR[o[o.length-1]]*=1+.0015*du}else{FOR[o[1]]*=1+CT.VU*.9*du;FOR[EL.riv]*=1+(dif?CT.RH:CT.RN)}
+FOR[o[0]]*=1+CT.VU*du;if(o.length>2){FOR[o[1]]*=1+CT.VU*.75*du;FOR[o[o.length-1]]*=1+.0015*du}else{FOR[o[1]]*=1+CT.VU*.9*du;FOR[EL.riv]*=1+(dif?CT.RH:CT.RN*EL.rr)}
 REJ[o[0]]=cl(REJ[o[0]]+.28,5,80);ACT.forEach(k=>{FOR[k]*=1-(REJ[k]-30)*.00015*du;if(k!="me")REJ[k]=cl(REJ[k]+rf(-.25,.3),5,80)})}
 /* um partido novo cresce com notoriedade: visitas e boas respostas. g em escala logarítmica */
 const NV=()=>(EL.f==2?.35:1)*(dif?CT.NH:1)*EL.mo,fama=g=>{FOR.me*=Math.exp(g)};
@@ -840,7 +840,7 @@ $("go").onclick=()=>{if($("go").disabled)return;const d=ID[sty];pnm=($("pn2").va
 /* ===== CAMPANHA ELEITORAL: 30 dias, eventos, visitas, promessas ===== */
 const POPW={Luanda:8,"Icolo e Bengo":.5,Bengo:.5,Cabinda:.8,Zaire:.7,"Uíge":1.7,"Cuanza Norte":.5,Malanje:1.1,"Lunda Norte":1,"Lunda Sul":.6,Moxico:.7,"Moxico Leste":.5,"Cuanza Sul":2.3,"Bié":1.8,Huambo:2.6,Benguela:2.3,"Huíla":2.7,Namibe:.5,Cunene:1.1,Cubango:.8,Cuando:.4};
 const NEAR=["Luanda","Icolo e Bengo","Bengo","Cuanza Norte","Cuanza Sul"],FAR=["Huambo","Huíla","Bié","Uíge","Malanje","Benguela","Cunene","Lunda Norte"];
-const CT={VG:103.77,EM:0.67,EN:1.34,DRN:.26,DRD:.41,RVN:2.48,RVD:1.07,BN:21.89,BD:14.03,AP:.2,AD:.46,RDD:.05,GR:6,GM:1.75,GDM:1.3,D2:0.42,MF:.7,VM:123.9,GC:28,ST:.35,SN:4,FS:7,RW:2.4,IW:.3,PW:2.6,VD:2.02,FD:3,NV:.07,NE:.013,NH:.6,MO:1.1,VU:.01,RN:.012,RH:.025,TR:.44};
+const CT={VG:103.77,EM:0.67,EN:1.34,DRN:.26,DRD:.41,RVN:2.48,RVD:1.07,BN:21.89,BD:14.03,AP:.2,AD:.46,RDD:.05,GR:6,GM:1.75,GDM:1.3,D2:0.42,MF:.7,VM:123.9,GC:28,ST:.35,SN:4,FS:7,RW:2.4,IW:.3,PW:2.6,VD:2.02,FD:3,NV:.06,NE:.013,NH:.6,MO:1.1,VU:.01,RN:.03,RH:.0285,TR:.34,TA:.5,TD:.06,RV:.8};
 const VGX=()=>(EL.f==2?.05:1)*CT.VG*(dif?CT.VD:1);
 /* ===== 4 PARTIDOS ADVERSÁRIOS: FNR, UDA, MRA, BPA (sede + municípios) ===== */
 const TMN={sub:"dos subsídios e do emprego",est:"da estabilidade e das contas",ref:"da reforma institucional",comb:"do custo de vida",ord:"da ordem e da segurança",jov:"da juventude",loc:"do poder local",emp:"da economia e dos negócios",cor:"da transparência"};
@@ -1133,9 +1133,9 @@ return{id:"neg"+x.k,cond:1,t:"Apoio de "+A.sg,d:A.nome+" teve "+pD(x.v)+"% e os 
 ["Compromisso: "+POLN[x.k][0],{},"Reunião com "+A.cand+".",{fn:tenta(p+.18,()=>{EL.pol.push(x.k);PROM.push({id:"v2"+x.k,n:"compromisso de "+POLN[x.k][0],st:0});EXP=cl(EXP+6,0,100)},"Acordo: "+A.sg+" apoia-te com o compromisso assinado.")}],
 ["Não negociar",{},"Seguiste sozinho.",{fn:perde}]]}});cnext()}
 /* segunda volta: o apoio real parte dos votos contados, mais os dos eliminados conforme acordos e rejeição */
-function elVolta2(){const riv=EL.riv,b=EL.res.P,jm=0,jr=SKS.indexOf(riv);const SA={},SB={};P.forEach(p=>{const q=p[0],v=b[q].v;let a=v[jm],c=v[jr];SKS.forEach((k,j)=>{if(k=="me"||k==riv)return;const s=EL.sup[k],x=cl((s=="me"?.66:s=="r"?.24:CT.TR)+(REJ[riv]-REJ.me)*.004-(advK(k).part==riv&&s!="me"?.05:0),.08,.92);a+=v[j]*.8*x;c+=v[j]*.8*(1-x)});SA[q]=cl(100*a/(a+c),5,95);SB[q]=100-SA[q]});
+function elVolta2(){const riv=EL.riv,b=EL.res.P,jm=0,jr=SKS.indexOf(riv);const SA={},SB={};P.forEach(p=>{const q=p[0],v=b[q].v;let a=v[jm],c=v[jr];SKS.forEach((k,j)=>{if(k=="me"||k==riv)return;const s=EL.sup[k],x=cl((s=="me"?CT.TA:s=="r"?CT.TR-.16:CT.TR)-(dif?CT.TD:0)+(REJ[riv]-REJ.me)*.004-(advK(k).part==riv&&s!="me"?.05:0),.08,.92);a+=v[j]*.8*x;c+=v[j]*.8*(1-x)});SA[q]=cl(100*a/(a+c),5,95);SB[q]=100-SA[q]});
 EL.r1={r:EL.base,p:POLL};ACT=["me",riv];SKS.forEach(k=>{if(!ACT.includes(k))return;const o=k=="me"?SA:SB;P.forEach(p=>{SU[k][p[0]]=o[p[0]];SM[k][p[0]]=o[p[0]]});FOR[k]=1});
-Object.assign(EL,{f:2,ph:"camp",u0:rf(15,19),u1:rf(3,4.5),res:null,cont:null,selo:0,risco:0,recus:0,imp:0,exp:"",atrT:Math.min(EL.atrT||0,2)});TOTAL_DIAS=14;cd=1;cvis={};cvm={};const f0=cflag;cdone={};cflag={Q:f0.Q,risk:Math.min(f0.risk||0,1),atr:0,ign:{},nq:[],facN:9,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));sel=null;
+Object.assign(EL,{f:2,rr:rf(1-CT.RV,1+CT.RV),ph:"camp",u0:rf(15,19),u1:rf(3,4.5),res:null,cont:null,selo:0,risco:0,recus:0,imp:0,exp:"",atrT:Math.min(EL.atrT||0,2)});TOTAL_DIAS=14;cd=1;cvis={};cvm={};const f0=cflag;cdone={};cflag={Q:f0.Q,risk:Math.min(f0.risk||0,1),atr:0,ign:{},nq:[],facN:9,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));sel=null;
 cbuild();const fim=FXE.find(e=>e.id=="fim");FXE=[{id:"d2",day:4,t:"Debate a dois",d:"Frente a frente com "+advK(riv).cand+". O país inteiro está a ver.",o:[
 ["Atacar o adversário",{u:3,r:1,a:-2},"Debate quente. Os teus vibram, os indecisos torcem o nariz.",{atr:1,rv:3,th:"ord"}],["Falar aos que perderam na primeira volta",{a:3},"Estendeste a mão a quem votou noutros.",{th:"loc"}],["Mostrar a equipa e as contas",{a:2,u:2,r:-1},"Imagem de governo pronto a trabalhar.",{e:-4,th:"est"}]]},
 {id:"c2",day:8,t:"Uma última aposta",d:"Falta uma semana e os indecisos começam a decidir.",o:[["Porta a porta nos bairros",{u:3,r:2},"Conversas curtas, muitas mãos apertadas.",{days:1,th:"loc"}],["Campanha forte na rádio",{r:4,a:1},"A tua voz chega longe.",{th:"loc"}],["Apelar ao voto útil",{a:2},"Muitos eleitores ouviram o apelo.",{th:"est"}]]},{...fim,day:13}];

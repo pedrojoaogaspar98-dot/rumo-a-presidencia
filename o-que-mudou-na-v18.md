@@ -40,6 +40,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Calendário: 30 dias de campanha, reflexão, votação, noite eleitoral, reclamações e proclamação. A segunda volta tem 14 dias e começa com a negociação de apoios.
 - Observadores: até 8 convites, no dia 13 da campanha. Os relatórios definem a legitimidade (0 a 100).
 - Legitimidade no mandato: muda a oposição e o apoio na posse e o risco de protestos no primeiro ano. 55 é neutro.
+- Dificuldade: em Normal ganha-se cerca de 20% das vezes ao acaso e 75% com uma boa campanha; em Difícil, cerca de 0% e 40%.
 - Jogos guardados antes desta alteração continuam sem efeito de legitimidade.
 
 ## Campanha
