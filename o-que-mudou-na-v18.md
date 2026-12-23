@@ -34,6 +34,14 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Petróleo abaixo de $87,4: a queda pesa 50% mais. Choque do petróleo: dano a dobrar.
 - Moeda sob pressão: 50% mais dano.
 
+## Eleições (reformulação)
+- Ganha quem passar de 50% dos votos válidos. Sem maioria, há segunda volta entre os dois primeiros.
+- Sondagem: intenção de voto com indecisos, rejeição e margem de erro (±3 no país, ±7 por província). O apoio real fica escondido.
+- Calendário: 30 dias de campanha, reflexão, votação, noite eleitoral, reclamações e proclamação. A segunda volta tem 14 dias e começa com a negociação de apoios.
+- Observadores: até 8 convites, no dia 13 da campanha. Os relatórios definem a legitimidade (0 a 100).
+- Legitimidade no mandato: muda a oposição e o apoio na posse e o risco de protestos no primeiro ano. 55 é neutro.
+- Jogos guardados antes desta alteração continuam sem efeito de legitimidade.
+
 ## Campanha
 - As respostas e as sugestões de visita aparecem por ordem ao acaso. Os efeitos não mudaram.
 
