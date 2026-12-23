@@ -18,7 +18,7 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Evento "Província a deslizar" | **Implementado** na branch (`7a5ab66`): cidade 10 dias, municípios 5 |
 | Princípios do crescimento dos rivais | **Decididos** (secção 4, Rivais). Não implementados |
 | Base B, sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Aprovada só para simulação**, numa cópia fora do repositório |
-| Valores finais do sistema B | Por aprovar. Nada se implementa sem o OK do dono |
+| Valores finais do sistema B | **Simulados e validados, por aprovar** (secção 4, Rivais). Nada se implementa sem o OK do dono |
 | Novos alvos de dificuldade | **Definidos** (secção 3). O jogo atual ainda está calibrado pelos antigos |
 | Linha "A consolidar em" na janela do rival | **Aprovada**. Não implementada |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
@@ -163,7 +163,35 @@ Os valores estão no objeto `CT`:
 
 Porquê: na auditoria, o crescimento sorteado do rival na segunda volta (`EL.rr`) decidia mais do que as escolhas. Em Difícil, com boa campanha, a vitória nessa volta ia de 89% a 0% conforme o sorteio.
 
-Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 0,7 a 1,4) e visitas da segunda volta a 10% do ganho local, em vez de 5%. Os valores de força e de tetos estão a ser recalibrados.
+Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 0,7 a 1,4) e visitas da segunda volta a 10% do ganho local, em vez de 5%. 
+
+**Proposta recalibrada, POR APROVAR, não implementada**
+
+- Bolo diário por província e camada, em pontos do voto: `G × negligência × F`. Sai do jogador e reparte-se pelos rivais pela parte provincial de cada um no início da volta.
+- `F` = menor entre 1,5 e `N.º de partidos × soma(parte²) ÷ soma(parte)`, só com rivais. A parte fica congelada no início da volta, para o crescimento não se alimentar a si próprio.
+- Negligência: 0 até acabar o prazo; depois sobe até 1 em 7 dias (1.ª volta) ou 3 (2.ª volta).
+- Comícios (1,5 pontos na camada, com saturação 100/42/21/8%) e respostas que convêm ao rival contam para os mesmos tetos. Só fazem o rival crescer onde o prazo acabou.
+- Tetos partilhados por todos os rivais. Cada rival fica ainda limitado a `teto nacional × mínimo(1; 1,6 ÷ n.º de rivais)`. O crescimento por negligência abranda a partir de metade do teto. Todos os pedidos do momento encolhem na mesma proporção.
+- Saem: `cgrow`, `EL.rr`, vantagem do líder, perda automática por ausência, fator de domínio.
+
+| Valor | 1.ª volta | 2.ª volta |
+| --- | --- | --- |
+| `G` Normal / Difícil | 0,6 / 0,8 | 2,75 / 2,35 |
+| Teto nacional | 13 | 24 |
+| Teto por província | 18 | 30 |
+| Prazo protegido | 10 dias | 6 dias |
+
+Validação com 1000 eleições por grupo e sementes novas:
+
+| Modo | Ao acaso | Boa campanha | Atento |
+| --- | --- | --- | --- |
+| Normal | 1,1% | 84,0% | 97,7% |
+| Difícil | 0,0% | 36,1% | 71,5% |
+
+- **Falha um alvo:** Normal ao acaso (5% a 15%). Em 54 combinações da fórmula final, nenhuma o cumpriu mantendo a boa campanha até 90%.
+- **Estilos desequilibrados:** em Difícil, boa campanha, Reformista 34%, Popular 48%, Soberanista 26%. Falta acertar.
+- **Peso no resultado (Shapley, três perfis):** em Difícil, escolhas 63%, maior fator de sorte 11%. Em Normal, 90% e 3%.
+- **Avisos:** com 3 dias e ordenados só pela força do rival, seguir a lista dá 9% em Difícil. Com 5 dias, ordem por população × parte² e províncias já sem proteção incluídas, dá 70%.
 
 ### Mapa
 - **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tinha 26% do peso e só 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
@@ -255,6 +283,9 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.
 - Medir com 1000 eleições por valor. Com 250, a margem chega a 6 pontos.
 - Os parâmetros da segunda volta (`RN`, `RH`, `TR`) têm muito efeito: quase todas as vitórias passam por ela.
+
+- **Teto baixo com ritmo alto vira imposto fixo:** o rival bate no teto faça o jogador o que fizer. Ver sempre quantos jogos chegam ao teto.
+- **Comparar pontos de vitória com percentagem explicada é erro:** são medidas diferentes. Usar só uma conta para todos os fatores.
 
 **Testes**
 - Os testes e a medição da dificuldade estão em `testes/`. O `README.md` dessa pasta diz como se correm.
