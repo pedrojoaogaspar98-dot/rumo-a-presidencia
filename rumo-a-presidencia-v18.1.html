@@ -999,7 +999,8 @@ leak:{id,cond:1,t:"Onda tardia",d:"Um relatório e uma onda de mensagens atingem
 ["Resposta pública imediata",{a:-1,u:3},"Falas primeiro. Nas cidades, convence.",{th:"cor"}],
 ["Ignorar e focar no fecho",{a:-3},"O silêncio custa. A agenda segue.",{}],
 ["Contra-relatório técnico",{a:2,u:2,r:-1},"Rigor a sério, mas demora a chegar ao interior.",{days:1,th:"est"}]]}}[id]}
-function negl(){let b=null;P.forEach(p=>{const v=cvis[p[0]],g=cd-(v?v.d:0);if(POP[p[0]]>=POPGR&&g>10&&(!b||POP[p[0]]>POP[b]))b=p[0]});return b}
+/* província grande esquecida: a visita à cidade dá 10 dias de prazo; a visita aos municípios dá metade, 5 dias */
+const PRZ=10;function negl(){let b=null;P.forEach(p=>{const q=p[0],v=cvis[q],m=cvm[q];if(POP[q]>=POPGR&&cd-(v?v.d:0)>PRZ&&(!m||cd-m.d>PRZ/2)&&(!b||POP[q]>POP[b]))b=q});return b}
 function ccond(){if(CN.cn>=4||cflag.chk==cd)return null;cflag.chk=cd;const S=POLL.n.slice(0,5),ld=S[0]-Math.max(...S.slice(1));
 if((cflag.facN||0)<2&&cd>=6&&cd<=26&&cd-(cflag.facD||-9)>=6&&Math.random()<.18){const c=ADVR.map((a,k)=>[S[k+1]+Math.random()*12,k]).sort((x,y)=>y[0]-x[0])[0][1];if(!cdone["fac"+c]){cflag.facN=(cflag.facN||0)+1;cflag.facD=cd;return cmk("fac",c)}}
 if(!cdone.sond&&cd>=12&&cd<=22&&Math.abs(ld)<=3)return cmk("sond");
