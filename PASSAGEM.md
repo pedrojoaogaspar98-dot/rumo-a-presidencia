@@ -143,7 +143,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 ### Apresentação
 - **Mecânica invisível, consequência visível.** O jogador decide com leitura política, não com a aritmética do motor.
 - **Nunca se mostra:** proteção, dias de prazo, força, tetos, legitimidade em número, nem percentagens dos rivais por província (campanha, noite eleitoral e janelas).
-- **Pode mostrar-se:** sondagem e contagem nacionais, a percentagem do próprio jogador em cada província e o lugar em que está. Só na janela da província, nunca repetida nos botões de "Onde vais hoje?".
+- **Pode mostrar-se:** sondagem e contagem nacionais, a percentagem do próprio jogador em cada província e o lugar em que está. Na campanha vê-se na janela da província, nunca nos botões de "Onde vais hoje?".
 - **Quando se fala de uma margem, dizem-se os dois partidos.**
 - **`equipa(q)`** traduz o prazo interno numa frase da equipa local. `avisos()` escolhe as três prioridades com a mesma conta de antes.
 - **Vantagem no mapa por palavras** (`VANT`): muito curta, curta, clara, larga. Os degraus são os mesmos.
