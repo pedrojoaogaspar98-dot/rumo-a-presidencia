@@ -1,0 +1,53 @@
+# Testes
+
+Abrem o ficheiro do jogo num navegador sem ecrã e não o alteram. O jogo não usa nada desta pasta.
+
+## Preparar
+
+É preciso Node.js e o Playwright com o Chromium. Nas sessões na nuvem do Claude Code já vêm instalados. Noutro computador, na raiz do repositório:
+
+```
+npm install --no-save playwright
+npx playwright install chromium
+```
+
+## Correr
+
+| Para | Comando | Demora |
+| --- | --- | --- |
+| **Regressão completa** | `node testes/regressao.js` | cerca de 1 minuto |
+| Só alguns testes | `node testes/regressao.js cores hora` | segundos |
+| **Dificuldade**, medição rápida | `node testes/dificuldade.js` | cerca de 15 segundos |
+| Dificuldade, medição de confiança | `node testes/dificuldade.js 1000` | cerca de 1 minuto |
+
+A regressão escreve `PASSA` ou `FALHA` por teste e termina com código 0 só se tudo passar. Correr depois de qualquer mudança no jogo.
+
+A dificuldade compara as vitórias com os alvos e marca com `*` o que ficar fora. Correr quando se mexer em visitas, respostas, rejeição ou votos. Com 250 eleições a margem é de ±7 pontos, por isso um `*` isolado confirma-se com 1000. Não faz parte da regressão, porque depende da sorte.
+
+Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'` mede só o Difícil e experimenta outro valor de `CT` sem mudar o jogo.
+
+## O que faz cada script
+
+| Script | O que confirma |
+| --- | --- |
+| `regressao.js` | Corre todos os testes abaixo, três de cada vez |
+| `dificuldade.js` | Percentagem de vitórias, por modo e estilo, ao acaso e com boa campanha |
+| `sintaxe.js` | O JavaScript do jogo compila |
+| `eleicao.js a`, `b`, `c` | Uma eleição completa: vitória à primeira volta, à segunda e resultado apertado |
+| `campanha-ao-acaso.js alto`, `baixo` | 40 eleições com cliques ao acaso, sem erros nem becos sem saída |
+| `sondagens.js` | 1500 sondagens dentro da margem de erro |
+| `mapa.js` | Bolinhas, barras e sondagem nacional batem certo |
+| `observadores.js` | Legitimidade conforme os observadores convidados |
+| `mandato.js` | 16 meses de mandato sem parar nem dar erros |
+| `discursos.js` | Cada discurso abre só nas suas datas |
+| `ecras.js` | Estilos, substituição de cargo, crise e cartões do Painel |
+| `gravacoes.js` | Jogos guardados antigos, cores na noite eleitoral e na segunda volta, "relação contigo" |
+| `hora.js` | Relógio e céu conforme a hora |
+| `cores.js 390 844` | As 5 cores sem repetições e o quadro das sondagens, nesse tamanho de ecrã |
+| `lib.js` | Funções comuns. Não se corre |
+
+## Opções
+
+- `CAPTURAS=1` guarda imagens em `testes/capturas/`, que o git ignora.
+- `JOGO=caminho.html` testa outro ficheiro. Sem isto, usa a versão mais alta na raiz.
+- `CHROMIUM=caminho` usa outro Chromium.
