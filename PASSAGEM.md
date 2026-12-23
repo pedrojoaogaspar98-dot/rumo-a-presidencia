@@ -111,6 +111,16 @@ Os valores estão no objeto `CT`:
 - **Eleitores:** 14,4 milhões (`ELEIT`), repartidos pela população. Participação de 65% na primeira volta e 60% na segunda, com ±2,5 pontos por província. Não há dados de adultos por província.
 - **No mandato a população ainda não conta:** a aprovação dá o mesmo peso a todas as províncias. Fica para o tema da governação.
 
+### Visitas
+- **"Província a deslizar":** a visita à cidade dá 10 dias de prazo e a visita aos municípios dá 5.
+- **Custo, resistência e saturação: proposta POR APROVAR, não implementada.** Hoje a primeira visita leva o apoio interno a 95 em qualquer província, e o custo são só dias (1 perto de Luanda, 3 longe, mais 1 nos municípios).
+- **Valores propostos, simulados numa cópia e dentro dos alvos com 1000 eleições:**
+  - Dias: cidade 2, Luanda 3, municípios mais 1.
+  - Resistência: ganho = 50% do que falta até 95 × min(1; (0,7 / milhões de habitantes)^0,3) × lealdade. Lealdade: 1 menos 1% por ponto do líder adversário acima de 30%, mínimo 0,7.
+  - Primeira visita: a dobrar até 0,7 milhões, a descer em linha reta até ao normal nos 2,4 milhões. A resistência não reduz a notoriedade; a lealdade, a saturação e o bónus aplicam-se às duas.
+  - Saturação: 100%, 30%, 12%, 4%. Recupera um degrau a cada 12 dias.
+  - Afinação: `NV` 0,045, `NH` 0,64, base da notoriedade 0,30 + 0,45 × raiz dos milhões, votos tirados ao rival 0,525 do ganho. Na segunda volta, 12% do ganho local.
+
 ### Mapa
 - **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tinha 26% do peso e só 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
 - **Quatro tons por vantagem** (`TONS`, `tomDe`): 1–2, 3–5, 6–10 e 11 ou mais pontos. Os limites vêm das vantagens medidas, com mediana de 2 a 4 pontos na primeira volta.
