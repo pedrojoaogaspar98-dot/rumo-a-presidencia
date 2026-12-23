@@ -17,12 +17,12 @@ npx playwright install chromium
 | --- | --- | --- |
 | **Regressão completa** | `node testes/regressao.js` | cerca de 1 minuto |
 | Só alguns testes | `node testes/regressao.js cores hora` | segundos |
-| **Dificuldade**, medição rápida | `node testes/dificuldade.js` | cerca de 15 segundos |
+| **Dificuldade**, medição rápida | `node testes/dificuldade.js` | cerca de 20 segundos |
 | Dificuldade, medição de confiança | `node testes/dificuldade.js 1000` | cerca de 1 minuto |
 
 A regressão escreve `PASSA` ou `FALHA` por teste e termina com código 0 só se tudo passar. Correr depois de qualquer mudança no jogo.
 
-A dificuldade compara as vitórias com os alvos e marca com `*` o que ficar fora. Correr quando se mexer em visitas, respostas, rejeição ou votos. Com 250 eleições a margem é de ±7 pontos, por isso um `*` isolado confirma-se com 1000. Não faz parte da regressão, porque depende da sorte.
+A dificuldade compara as vitórias com os alvos e marca com `*` o que ficar fora. Até ao teste humano, a boa campanha fica acima do alvo de propósito (ver `PASSAGEM.md`). Correr quando se mexer em visitas, respostas, rejeição ou votos. Com 250 eleições a margem é de ±7 pontos, por isso um `*` isolado confirma-se com 1000. Não faz parte da regressão, porque depende da sorte.
 
 Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'` mede só o Difícil e experimenta outro valor de `CT` sem mudar o jogo.
 
@@ -31,7 +31,8 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | Script | O que confirma |
 | --- | --- |
 | `regressao.js` | Corre todos os testes abaixo, três de cada vez |
-| `dificuldade.js` | Percentagem de vitórias, por modo e estilo, ao acaso e com boa campanha |
+| `dificuldade.js` | Percentagem de vitórias, por modo e estilo: ao acaso, boa campanha a seguir os avisos, e atento |
+| `rivais.js` | Proteção, tetos partilhados, avisos, voto útil e igualdade de partida dos estilos |
 | `sintaxe.js` | O JavaScript do jogo compila |
 | `populacao.js` | Pesos das províncias iguais ao Censo 2024, nas médias e nos eleitores |
 | `visitas.js` | Prazo do evento "Província a deslizar": 10 dias pela cidade, 5 pelos municípios |

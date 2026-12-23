@@ -40,7 +40,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Calendário: 30 dias de campanha, reflexão, votação, noite eleitoral, reclamações e proclamação. A segunda volta tem 14 dias e começa com a negociação de apoios.
 - Observadores: até 8 convites, no dia 13 da campanha. Os relatórios definem a legitimidade (0 a 100).
 - Legitimidade no mandato: muda a oposição e o apoio na posse e o risco de protestos no primeiro ano. 55 é neutro.
-- Dificuldade: em Normal ganha-se cerca de 20% das vezes ao acaso e 78% com uma boa campanha; em Difícil, cerca de 3% e 36%. Ganhar à primeira volta: cerca de 6% em Normal com boa campanha, menos de 1% em Difícil.
+- Dificuldade (em teste, 1000 eleições por grupo): em Normal ganha-se 1% das vezes ao acaso, 95% com boas respostas e a seguir os avisos; em Difícil, 0% e 58%.
 - Jogos guardados antes desta alteração continuam sem efeito de legitimidade.
 
 ## Campanha
@@ -59,6 +59,15 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 
 ## Província a deslizar
 - Uma visita aos municípios também conta: dá 5 dias de prazo. A visita à cidade continua a dar 10.
+
+## Rivais na campanha (em teste)
+- Uma visita à cidade ou aos municípios protege a província: 12 dias na 1.ª volta, 7 na 2.ª. Sem proteção, os rivais crescem lá e fazem comícios.
+- As respostas que convêm a um rival também o fazem crescer, em todo o país.
+- Há um limite ao que os rivais podem ganhar numa volta, por província e no país.
+- **Avisos das sondagens:** as três visitas mais urgentes, o resumo e "Ver prazos", com as 21 províncias.
+- **Voto útil (experiência):** nos últimos 7 dias da 1.ª volta, quem lidera a sondagem por mais de 9 pontos recebe votos dos partidos pequenos.
+- A sorte escondida da campanha pesa menos. As visitas da 2.ª volta contam o dobro do que contavam.
+- "Programa à medida do partido" vale o mesmo nos três estilos. Antes prejudicava o Soberanista.
 
 ## Mapa da campanha e da noite eleitoral
 - Cada província tem a cor de quem lidera nela, mais forte quanto maior a vantagem: 1–2, 3–5, 6–10 e 11 ou mais pontos. Cinzento claro é empate ou por apurar.
