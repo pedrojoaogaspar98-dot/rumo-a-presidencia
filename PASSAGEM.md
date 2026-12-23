@@ -9,6 +9,21 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 - Está completo e jogável do início ao fim: criar partido, campanha, eleição (uma ou duas voltas), posse e mandato de 48 meses.
 - A última regressão passou sem erros. Falta o teste do dono do jogo num telemóvel a sério: tudo foi testado em Chromium sem ecrã, com tamanhos de telemóvel.
 
+### Estado de cada decisão (23 de dezembro de 2026)
+
+| Tema | Estado |
+| --- | --- |
+| Pesos do Censo 2024 | Implementado na branch, por juntar à `main` |
+| Sondagem em janelas e mapa pintado | Implementado na branch, por juntar à `main` |
+| Evento "Província a deslizar" | **Implementado** na branch (`7a5ab66`): cidade 10 dias, municípios 5 |
+| Princípios do crescimento dos rivais | **Decididos** (secção 4, Rivais). Não implementados |
+| Base B, sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Aprovada só para simulação**, numa cópia fora do repositório |
+| Valores finais do sistema B | Por aprovar. Nada se implementa sem o OK do dono |
+| Novos alvos de dificuldade | **Definidos** (secção 3). O jogo atual ainda está calibrado pelos antigos |
+| Linha "A consolidar em" na janela do rival | **Aprovada**. Não implementada |
+| Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
+| Governação | **Adiada**. Não se toca |
+
 O que foi feito até aqui:
 
 | Tema | Resumo |
@@ -24,8 +39,14 @@ O que foi feito até aqui:
 - A referência é a `main`. Todo o trabalho descrito aqui foi feito numa branch à parte e juntou-se à `main` a 23 de dezembro de 2026, sem PR.
 - Antes disso, a `main` estava em `f624ae3`.
 
+Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk`, à espera do teste do dono no telemóvel.
+
 | Commit | O que traz |
 | --- | --- |
+| `7a5ab66` | Só na branch: prazo do evento "Província a deslizar" |
+| `d0c9cd1` | Só na branch: pesos do Censo 2024 |
+| `257a8f1` | Só na branch: mapa pintado por quem lidera |
+| `082244b` | Só na branch: sondagem em janelas |
 | `3089bb8` | Testes e medição da dificuldade em `testes/` |
 | `ae20ddd` | Corrige o relatório do mês, desfigurado pelo relógio |
 | `d5a8fde` | Este documento |
@@ -48,7 +69,19 @@ O que foi feito até aqui:
 - Cada eleição simulada é completa: campanha, eventos, reclamações, recontagens e segunda volta.
 - "Boa campanha" é uma regra automática. Uma pessoa pode sair-se melhor ou pior.
 
-### Alvos (valem para cada estilo, não só para a média)
+### Alvos novos, para o sistema reativo dos rivais
+
+Definidos pelo dono a 23 de dezembro de 2026. Não se mudam para justificar resultados.
+
+| Modo | Ao acaso | Boa campanha | Jogador atento |
+| --- | --- | --- | --- |
+| Normal | 5% a 15% | 80% a 90% | 90% a 97% |
+| Difícil | 0% a 5% | 30% a 40% | 60% a 75% |
+
+- **Jogador atento:** responde bem e visita onde a sondagem mostra o rival forte e o prazo protegido a acabar.
+- **Em Difícil, as escolhas têm de explicar mais do resultado do que qualquer fator aleatório individual.**
+
+### Alvos do jogo atual (valem para cada estilo, não só para a média)
 
 | | Normal | Difícil |
 | --- | --- | --- |
@@ -121,6 +154,17 @@ Os valores estão no objeto `CT`:
   - Saturação: 100%, 30%, 12%, 4%. Recupera um degrau a cada 12 dias.
   - Afinação: `NV` 0,045, `NH` 0,64, base da notoriedade 0,30 + 0,45 × raiz dos milhões, votos tirados ao rival 0,525 do ganho. Na segunda volta, 12% do ganho local.
 
+### Rivais: princípios decididos, por implementar
+1. **Domínio:** conquistar uma província dá vantagem real, sem penalização automática por sucesso.
+2. **Negligência:** ignorar uma região abre oportunidade aos rivais, proporcional, limitada e assente no apoio que já lá têm.
+3. **Saturação:** repetir ações rende menos ao jogador, sem dar votos aos rivais.
+4. **Reação, não sorteio:** os rivais reagem à campanha, sem multiplicadores aleatórios escondidos.
+5. **As duas voltas** seguem a mesma lógica, com números próprios.
+
+Porquê: na auditoria, o crescimento sorteado do rival na segunda volta (`EL.rr`) decidia mais do que as escolhas. Em Difícil, com boa campanha, a vitória nessa volta ia de 89% a 0% conforme o sorteio.
+
+Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 0,7 a 1,4) e visitas da segunda volta a 10% do ganho local, em vez de 5%. Os valores de força e de tetos estão a ser recalibrados.
+
 ### Mapa
 - **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tinha 26% do peso e só 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
 - **Quatro tons por vantagem** (`TONS`, `tomDe`): 1–2, 3–5, 6–10 e 11 ou mais pontos. Os limites vêm das vantagens medidas, com mediana de 2 a 4 pontos na primeira volta.
@@ -181,7 +225,10 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 **Do dono do jogo**
 1. Testar num telemóvel a sério: campanha, noite eleitoral, segunda volta, quadro das sondagens e relógio.
-2. Dizer o que quer na governação, que é o próximo tema.
+2. Aprovar, ou não, os valores finais do crescimento dos rivais.
+3. Decidir o equilíbrio das províncias.
+4. Dizer se as alterações da branch vão para a `main`.
+5. Dizer o que quer na governação, que está adiada.
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
