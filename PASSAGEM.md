@@ -17,11 +17,11 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Sondagem em janelas e mapa pintado | Implementado na branch, por juntar à `main` |
 | Evento "Província a deslizar" | **Implementado** na branch (`7a5ab66`): cidade 10 dias, municípios 5 |
 | Princípios do crescimento dos rivais | **Decididos** (secção 4, Rivais). Não implementados |
-| Sistema reativo dos rivais, com os valores da ronda 3 (secção 4, Rivais) | **Aprovado para implementar na branch**, para teste humano. Sem nova calibração |
-| Sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Aprovadas para a branch**, com o resto dos valores |
-| Voto útil condicional na 1.ª volta | **Experiência na branch**, não é regra final. O dono quer senti-lo a jogar |
-| Correções dos estilos e fim do limite próprio de cada rival | **Aprovadas** |
-| Aviso com três prioridades, resumo e lista das 21 províncias | **Aprovado**, com 5 dias de antecedência |
+| Sistema reativo dos rivais, com os valores da ronda 3 (secção 4, Rivais) | **Implementado na branch** (`f39326d`), à espera do teste humano. Sem nova calibração |
+| Sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Implementadas na branch** |
+| Voto útil condicional na 1.ª volta | **Experiência, implementada na branch**, não é regra final. O dono quer senti-lo a jogar |
+| Correções dos estilos e fim do limite próprio de cada rival | **Implementadas na branch** |
+| Aviso com três prioridades, resumo e lista das 21 províncias | **Implementado na branch**, com 5 dias de antecedência |
 | Alvo da boa campanha | **Aplica-se a quem segue o aviso.** Hoje esse jogador ganha 96% em Normal e 58% em Difícil, acima do alvo. Só se recalibra depois do teste humano |
 | Normal atento em 98% | **Aceite** |
 | Junção à `main` | **Não autorizada** |
@@ -47,6 +47,7 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
+| `f39326d` | Só na branch: sistema reativo dos rivais, avisos, voto útil, estilos e testes novos |
 | `7a5ab66` | Só na branch: prazo do evento "Província a deslizar" |
 | `d0c9cd1` | Só na branch: pesos do Censo 2024 |
 | `257a8f1` | Só na branch: mapa pintado por quem lidera |
@@ -69,7 +70,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 ### Como se mede
 
 - **Ao acaso:** visitas e respostas todas à sorte.
-- **Boa campanha:** segue as visitas sugeridas e escolhe a resposta com a maior soma de efeitos, descontando risco e ataques.
+- **Boa campanha:** escolhe a resposta com a maior soma de efeitos, descontando risco e ataques, e visita uma das três prioridades dos avisos.
+- **Atento:** as mesmas respostas, e visita a província sem proteção com mais população × força² do rival.
 - Cada eleição simulada é completa: campanha, eventos, reclamações, recontagens e segunda volta.
 - "Boa campanha" é uma regra automática. Uma pessoa pode sair-se melhor ou pior.
 
@@ -79,51 +81,47 @@ Definidos pelo dono a 23 de dezembro de 2026. Não se mudam para justificar resu
 
 | Modo | Ao acaso | Boa campanha | Jogador atento |
 | --- | --- | --- | --- |
-| Normal | 0% a 5% | 80% a 90% | 90% a 97% |
+| Normal | 0% a 5% | 80% a 90% | 90% a 97% (98% aceite) |
 | Difícil | 0% a 5% | 30% a 40% | 60% a 75% |
 
+- **Boa campanha = responde bem e segue os avisos.** Decisão do dono.
 - **Vitória à primeira volta:** 2% a 5% em Normal com boa campanha; em Difícil, rara ou nenhuma.
 - **Estilos:** menos de 10 pontos entre eles, em Difícil com boa campanha.
 - **Jogador atento:** responde bem e visita onde a sondagem mostra o rival forte e o prazo protegido a acabar.
 - **Em Difícil, as escolhas têm de explicar mais do resultado do que qualquer fator aleatório individual.**
 
-### Alvos do jogo atual (valem para cada estilo, não só para a média)
+### Medido no jogo da branch (334 eleições por valor, margem de ±6 pontos)
 
-| | Normal | Difícil |
-| --- | --- | --- |
-| Ao acaso | 15% a 30% | 0% a 10%, a apontar para 5% |
-| Boa campanha | 70% a 85% | 25% a 40%, a apontar para 35% |
-| Distância mínima entre as duas | 40 pontos | 25 pontos |
-| Vitória à primeira volta, boa campanha | 5% a 10% | rara |
+| Modo | Estilo | Ao acaso | Boa campanha | Atento | Primeira volta, boa campanha |
+| --- | --- | --- | --- | --- | --- |
+| Normal | Reformista | 1% | 95% | 97% | 19% |
+| Normal | Popular | 1% | 95% | 99% | 26% |
+| Normal | Soberanista | 0% | 94% | 96% | 22% |
+| Difícil | Reformista | 0% | 56% | 63% | 0% |
+| Difícil | Popular | 0% | 60% | 72% | 0% |
+| Difícil | Soberanista | 0% | 57% | 71% | 0% |
 
-### Medido com os pesos do Censo 2024 (1000 eleições por valor)
+**Fora dos alvos, e assim fica até ao teste humano:** a boa campanha (alvo 80% a 90% e 30% a 40%) e a sua vitória à primeira volta em Normal (alvo 2% a 5%). `testes/dificuldade.js` marca-as com `*`.
 
-| Modo | Estilo | Ao acaso | Boa campanha | Primeira volta, boa campanha |
-| --- | --- | --- | --- | --- |
-| Normal | Reformista | 20% | 77% | 6,1% |
-| Normal | Popular | 21% | 81% | 6,9% |
-| Normal | Soberanista | 20% | 76% | 6,5% |
-| Difícil | Reformista | 3% | 37% | 1,0% |
-| Difícil | Popular | 4% | 36% | 0,4% |
-| Difícil | Soberanista | 3% | 33% | 0,4% |
-
-A margem é de ±4 pontos. Está tudo dentro dos alvos.
+A `main` ainda tem o sistema antigo: Normal 20% ao acaso e 78% com boa campanha, Difícil 3% e 35%.
 
 ### Onde se mexe
 
-Os valores estão no objeto `CT`:
+Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 
 | Parâmetro | Valor | Efeito |
 | --- | --- | --- |
-| `NV` | 0,06 | Quanto rende uma visita ao partido do jogador |
-| `NE` | 0,013 | Quanto rende uma boa resposta. É o que mais separa jogar bem de chutar |
-| `NH` | 0,6 | Corte das visitas no Difícil |
-| `MO`, `MH` | 1,32 e 1 | Sorte do ritmo da campanha; `MH` ajusta-a no Difícil |
-| `VU` | 0,011 | Voto útil nos dois primeiros. Sobe as vitórias à primeira volta |
+| `CR` | Normal [0,7; 2,7], Difícil [0,7; 2,25] | Ritmo da negligência. É o primeiro a mexer se o Difícil estiver fácil |
+| `TN`, `TP` | [20; 24] e [24; 30] | Tetos no país e por província |
+| `PP`, `SP` | [12; 7] e [7; 3] | Dias protegidos por visita e dias até à força máxima |
+| `FM`, `CO`, `FR` | 1,5, 1,5 e 0,7 | Concentração máxima, pontos por comício e força das respostas |
+| `UD`, `UM`, `UK`, `UX`, `UR` | 7, 9, 0,5, 16 e 0,15 | Voto útil: dias, vantagem mínima, ritmo, máximo e parte tirada aos pequenos. `UX` a 0 desliga-o |
+| `AV` | 5 | Dias de antecedência do aviso |
+| `PE` | 3,4 | Valor do programa próprio, igual nos três estilos |
+| `V2` | 0,1 | Quanto valem as visitas na segunda volta |
+| `NV`, `NE`, `NH` | 0,06, 0,013 e 0,6 | Quanto rende uma visita, uma boa resposta, e corte das visitas no Difícil |
+| `MO`, `MH` | 0,23 e 1 | Sorte do ritmo da campanha (0,7 a 1,4); `MH` ajusta-a no Difícil |
 | `TR`, `TA`, `TD` | 0,34, 0,5 e 0,06 | Votos dos eliminados que vão para o jogador: sem acordo, com acordo e corte no Difícil |
-| `RN`, `RH` | 0,029 e 0,0365 | Força diária do rival na segunda volta, em Normal e Difícil |
-| `RV`, `RVH` | 0,8 e 1 | Variação dessa força de jogo para jogo, em Normal e Difícil |
-| `RP` | 0,0075 | Força extra do rival contra o estilo Popular, só no Difícil |
 
 ## 4. Decisões de desenho e porquê
 
@@ -135,7 +133,6 @@ Os valores estão no objeto `CT`:
 - **Quem fica fora dos dois primeiros perde o jogo.** Não há papel de oposição para o jogador.
 - **A recontagem muda até 0,6% dos votos.** Decide resultados apertados sem virar os claros.
 - **Legitimidade:** parte de 35, soma ou tira um terço de credibilidade × impacto de cada observador e dá 8 de bónus com os quatro grupos. No mandato, 55 é neutro. O efeito na oposição está limitado a −10 e +20, porque sem limite a oposição podia começar em zero.
-- **O Popular é travado só no Difícil.** Os estilos devem ser diferentes entre si, desde que cada um cumpra os alvos.
 
 ### Hora real
 - **Só visual.** Não entra nas regras nem nos jogos guardados.
@@ -160,7 +157,7 @@ Os valores estão no objeto `CT`:
   - Saturação: 100%, 30%, 12%, 4%. Recupera um degrau a cada 12 dias.
   - Afinação: `NV` 0,045, `NH` 0,64, base da notoriedade 0,30 + 0,45 × raiz dos milhões, votos tirados ao rival 0,525 do ganho. Na segunda volta, 12% do ganho local.
 
-### Rivais: princípios decididos, por implementar
+### Rivais (implementado na branch)
 1. **Domínio:** conquistar uma província dá vantagem real, sem penalização automática por sucesso.
 2. **Negligência:** ignorar uma região abre oportunidade aos rivais, proporcional, limitada e assente no apoio que já lá têm.
 3. **Saturação:** repetir ações rende menos ao jogador, sem dar votos aos rivais.
@@ -171,7 +168,7 @@ Porquê: na auditoria, o crescimento sorteado do rival na segunda volta (`EL.rr`
 
 Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 0,7 a 1,4) e visitas da segunda volta a 10% do ganho local, em vez de 5%. 
 
-**Proposta da ronda 3, POR APROVAR, não implementada** (substitui a anterior)
+**Como funciona no código:** `negligencia`, `rivais` (comícios) e `ctema` (respostas) fazem pedidos; `cresce` é o único sítio que os aplica e guarda os tetos em `EL.rs`. `util` é o voto útil. `avisos`, `protL` e `protAbre` são os avisos e a lista.
 
 - **Negligência:** por dia, província e camada, `G × negligência × F` pontos. Saem do jogador e repartem-se pelos rivais conforme a parte de cada um na província no início da volta. `F` = mínimo entre 1,5 e `n.º de partidos × soma(parte²) ÷ soma(parte)`, só com rivais. Abranda a partir de metade de cada teto.
 - **Comícios:** 1,5 pontos na camada, com saturação 100/42/21/8%. Só onde o prazo acabou.
@@ -189,7 +186,9 @@ Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 
 | Prazo protegido | 12 dias | 7 dias |
 | Subida até ao máximo | 7 dias | 3 dias |
 
-Validação, 1000 eleições por grupo, sementes novas:
+O jogo dá os mesmos números que a cópia validada, dia a dia, em 120 campanhas com as mesmas sementes. Única diferença deliberada: a força dos rivais regista-se no início da volta, antes da primeira resposta (milésimas de ponto).
+
+Validação na cópia, 1000 eleições por grupo. Aqui a boa campanha ainda não seguia os avisos:
 
 | Modo | Ao acaso | Boa campanha | Atento |
 | --- | --- | --- | --- |
@@ -199,14 +198,14 @@ Validação, 1000 eleições por grupo, sementes novas:
 - **Falha:** Normal atento, 1 ponto acima do alvo. Entra em conflito com a vitória à 1.ª volta.
 - **Vitória à 1.ª volta:** Normal boa 4,8%, atento 24,5%. Difícil: 1 em 3000.
 - **Estilos, Difícil boa:** Reformista 31%, Popular 38%, Soberanista 36% (1500 por estilo). Na validação, com 333 por estilo, a diferença foi de 12 pontos.
-- **Boa campanha a seguir o aviso:** 95,8% em Normal e 57,5% em Difícil. Sai dos alvos. O dono pediu para ver antes de se mexer.
+- **Boa campanha a seguir o aviso:** 95,8% em Normal e 57,5% em Difícil. Sai dos alvos.
 - **Escolhas no resultado (Shapley, três perfis):** Difícil 64%, maior sorte 12%. Normal 86% e 5%.
 - **Tetos:** nunca atingidos em 6000 eleições. Uso médio da 1.ª volta em Difícil: 16 de 20.
 
 **Causas do desequilíbrio dos estilos, encontradas na ronda 3**
 - "Programa à medida do partido" valia ao Soberanista −1,3 de média nacional, contra +0,6 no Reformista e +1,2 no Popular. A soma dos efeitos parece a melhor (8), mas os ganhos caem em províncias pouco povoadas.
 - O apoio de partida é acertado para 14,65% de voto nos três, mas a normalização trata cidade e municípios como iguais. O Reformista fica com apoio interno mais alto e multiplicador mais baixo, e cada resposta rende-lhe menos.
-- As duas causas estão no jogo atual. Lá o Popular é travado por `RP`, que o sistema B não usa.
+- As duas causas continuam na `main`. Na branch estão corrigidas, e o cartão do Reformista diz que a campanha dele é um pouco mais difícil.
 
 ### Mapa
 - **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tinha 26% do peso e só 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
@@ -268,7 +267,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 **Do dono do jogo**
 1. Testar num telemóvel a sério: campanha, noite eleitoral, segunda volta, quadro das sondagens e relógio.
-2. Aprovar, ou não, os valores da ronda 3: rivais, voto útil, estilos e aviso.
+2. Depois do teste, dizer se o voto útil fica e se o Difícil está fácil de mais para quem segue os avisos. Só então se recalibra.
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
 5. Dizer o que quer na governação, que está adiada.
@@ -285,7 +284,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **Ordem do script:** `$` é definido a meio. Código solto que o use antes disso impede o jogo de arrancar. Os toques e o relógio são ligados no fim por isso.
 - **Nomes globais:** está tudo no mesmo espaço e os nomes são curtos. `LEG` já é a legenda do mapa, por isso a legitimidade chama-se `LGT`. Procurar sempre antes de criar um nome.
 - **`id` repetidos:** a página é uma só e um `id` novo pode já existir noutro ecrã. O relógio usou `rel`, que era o relatório do mês, e desfigurou-o. O teste `ecras` avisa se voltar a acontecer no Painel.
-- **Classes CSS repetidas:** `.pt` serve para mais do que uma coisa e chegou a pintar de azul os nomes nas sondagens.
+- **Classes CSS repetidas:** `.pr` e `.pv` já existem e desfiguraram a lista das províncias. `.pt` serve para mais do que uma coisa e chegou a pintar de azul os nomes nas sondagens.
 - **Várias regras para o mesmo elemento:** há CSS antigo por cima do qual se foi escrevendo, muitas vezes com `!important`. Confirmar no ecrã.
 - **Imagens em base64:** há linhas enormes. Cortar as linhas ao pesquisar.
 - **`mode` fica em `"camp"` até à posse.** A fase real da eleição está em `EL.ph`: `camp`, `refl`, `voto`, `noite`, `recl`, `neg` e `fim`.
@@ -294,10 +293,14 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **Novo campo no jogo guardado:** tem de entrar em `save`, em `load` e ter valor por omissão para jogos antigos.
 - **O botão "Ver sondagem" vem na nota do dia** (`cnote`). É o único acesso à sondagem: um ecrã da campanha sem nota fica sem ele. O teste `eleicao` confirma-o em cada passo.
 
+- **Dois prazos parecidos:** o evento "Província a deslizar" conta 10 dias (5 nos municípios) e a proteção conta 12. O evento pode aparecer numa província que ainda tem 1 ou 2 dias de proteção. Não se mexeu para não alterar a calibração.
+- **O aviso mostra só um rival:** o mais forte no país, ou o da segunda volta. No mapa, essa província pode ter outro líder.
+- **Uma resposta no mesmo dia muda o apoio real depois de a sondagem sair.** A margem de erro só se testa no momento da publicação.
+
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.
 - Medir com 1000 eleições por valor. Com 250, a margem chega a 6 pontos.
-- Os parâmetros da segunda volta (`RN`, `RH`, `TR`) têm muito efeito: quase todas as vitórias passam por ela.
+- Os parâmetros da segunda volta (`CR`, `TR`) têm muito efeito: quase todas as vitórias passam por ela.
 
 - **Teto baixo com ritmo alto vira imposto fixo:** o rival bate no teto faça o jogador o que fizer. Ver sempre quantos jogos chegam ao teto.
 - **Efeitos por tipo de província não são médias nacionais.** Somar os números de uma resposta engana: pesar sempre pela população.
