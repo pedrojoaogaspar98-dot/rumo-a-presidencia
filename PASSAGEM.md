@@ -17,15 +17,14 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Sondagem em janelas e mapa pintado | Implementado na branch, por juntar à `main` |
 | Evento "Província a deslizar" | **Implementado** na branch (`7a5ab66`): cidade 10 dias, municípios 5 |
 | Princípios do crescimento dos rivais | **Decididos** (secção 4, Rivais). Não implementados |
-| Arquitetura B, força provincial congelada no início da volta, tetos partilhados, decomposição de influência | **Aprovadas como base de trabalho**. Não implementadas |
-| Sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Experimental**: aprovadas só para simulação |
-| Respostas políticas sem depender do prazo de proteção | **Decidido** pelo dono. Não implementado |
-| Alvos de dificuldade | **Definidos** (secção 3) |
-| Aviso com três prioridades, resumo e lista completa das 21 províncias | **Decidido** pelo dono. Texto e antecedência de 5 dias por aprovar |
-| Valores finais da ronda 3 (secção 4, Rivais) | **Por aprovar**. Simulados e validados fora do repositório |
-| Voto útil condicional na 1.ª volta | **Por aprovar**. Mecanismo novo, só simulado |
-| Fim do limite próprio de cada rival | **Por aprovar**. Só simulado |
-| Correção dos estilos (apoio por camada e "programa à medida") | **Por aprovar**. Só simulada |
+| Sistema reativo dos rivais, com os valores da ronda 3 (secção 4, Rivais) | **Aprovado para implementar na branch**, para teste humano. Sem nova calibração |
+| Sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Aprovadas para a branch**, com o resto dos valores |
+| Voto útil condicional na 1.ª volta | **Experiência na branch**, não é regra final. O dono quer senti-lo a jogar |
+| Correções dos estilos e fim do limite próprio de cada rival | **Aprovadas** |
+| Aviso com três prioridades, resumo e lista das 21 províncias | **Aprovado**, com 5 dias de antecedência |
+| Alvo da boa campanha | **Aplica-se a quem segue o aviso.** Hoje esse jogador ganha 96% em Normal e 58% em Difícil, acima do alvo. Só se recalibra depois do teste humano |
+| Normal atento em 98% | **Aceite** |
+| Junção à `main` | **Não autorizada** |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
 | Governação | **Adiada**. Não se toca |
 
