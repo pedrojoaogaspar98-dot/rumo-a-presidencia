@@ -719,7 +719,8 @@ const C=[
 {t:"O voto jovem",d:"Milhões de jovens podem decidir a eleição.",o:[["Campanha forte nas redes",{u:7,r:-2},"Viralizas nas cidades."],["Concerto gratuito",{u:5,a:1},"Festa cheia, discurso curto."],["Ignorar o tema",{u:-3},"Os jovens sentem-se esquecidos."]]},
 {t:"Fronteira insegura",d:"Incidentes na fronteira preocupam as comunidades vizinhas.",o:[["Prometer reforço militar",{f:8},"Sensação de segurança.",1],["Prometer diálogo",{f:4},"Posição moderada."],["Ficar em silêncio",{f:-3},"A omissão é notada."]]},
 {t:"Seca no interior",d:"Famílias do campo perderam as colheitas.",o:[["Enviar ajuda",{r:8},"O campo agradece a ajuda.",1],["Esperar",{r:-4,u:1},"Críticas por demora."],["Plano de irrigação",{r:6,a:1},"Promessa ambiciosa em que o campo quer acreditar.",1]]}];
-const wt=p=>POPW[p[0]]||1;
+/* peso de uma província: milhões de habitantes */
+const wt=p=>POP[p[0]]/1e6;
 const SKS=["me","fnr","uda","mra","bpa"];
 /* ===== SONDAGEM: intenção de voto, não votos =====
    FOR: força nacional de cada partido (só a campanha mexe nela) · ACT: quem está na corrida · REJ: rejeição real (escondida)
@@ -889,7 +890,11 @@ const gok=()=>{$("go").disabled=!($("pn2").value||"").trim()};$("pn2").oninput=g
 $("go").onclick=()=>{if($("go").disabled)return;const d=ID[sty];pnm=($("pn2").value||"").trim();campStart([pnm,d[1],d[2],d[3],10,PCOL[pcs][1],sty])}}
 
 /* ===== CAMPANHA ELEITORAL: 30 dias, eventos, visitas, promessas ===== */
-const POPW={Luanda:8,"Icolo e Bengo":.5,Bengo:.5,Cabinda:.8,Zaire:.7,"Uíge":1.7,"Cuanza Norte":.5,Malanje:1.1,"Lunda Norte":1,"Lunda Sul":.6,Moxico:.7,"Moxico Leste":.5,"Cuanza Sul":2.3,"Bié":1.8,Huambo:2.6,Benguela:2.3,"Huíla":2.7,Namibe:.5,Cunene:1.1,Cubango:.8,Cuando:.4};
+/* POPULAÇÃO: habitantes por província, resultados definitivos do Censo 2024 (INE), total 36 604 681. Fonte única dos pesos da campanha e da eleição.
+   Usa-se sempre o número exato; só se arredonda ao mostrar. */
+const POP={Luanda:8816297,"Huíla":3302866,Huambo:2691902,Benguela:2597638,"Cuanza Sul":2327981,"Bié":2264874,"Uíge":2017921,Cunene:1806417,"Lunda Norte":1742217,"Icolo e Bengo":1372670,Malanje:1298250,Cabinda:903370,"Lunda Sul":893936,Namibe:815708,Bengo:716335,Zaire:682658,"Cuanza Norte":659097,Moxico:574253,Cubango:570447,"Moxico Leste":411074,Cuando:138770};
+/* província pequena (o BPA é mais forte) e província grande (pode queixar-se de abandono), em habitantes */
+const POPPQ=1.1e6,POPGR=1.7e6,ELEIT=144e5;
 const NEAR=["Luanda","Icolo e Bengo","Bengo","Cuanza Norte","Cuanza Sul"],FAR=["Huambo","Huíla","Bié","Uíge","Malanje","Benguela","Cunene","Lunda Norte"];
 const CT={VG:103.77,EM:0.67,EN:1.34,DRN:.26,DRD:.41,RVN:2.48,RVD:1.07,BN:21.89,BD:14.03,AP:.2,AD:.46,RDD:.05,GR:6,GM:1.75,GDM:1.3,D2:0.42,MF:.7,VM:123.9,GC:28,ST:.35,SN:4,FS:7,RW:2.4,IW:.3,PW:2.6,VD:2.02,FD:3,NV:.06,NE:.013,NH:.6,MO:1.32,VU:.011,RN:.029,RH:.0365,TR:.34,TA:.5,TD:.06,RV:.8,RVH:1,MH:1,RP:.0075};
 const VGX=()=>(EL.f==2?.05:1)*CT.VG*(dif?CT.VD:1);
@@ -915,7 +920,7 @@ const ADVR=[
  why:"Ninguém falou de economia a empresários e classe média.",
  fac:{g:"Empresários do Movimento Reformista de Angola queixam-se da direção",d:"Empresários do Movimento Reformista de Angola acham que o partido os ignora. Podes dar-lhes ouvidos.",tg:["p","u"],gr:"empresários do Movimento Reformista de Angola"}},
 {k:"bpa",sg:"BPA",nome:"Bloco Popular de Angola",cand:"Teresa Capalo",est:"Popular e dos municípios",cor:1,bc:1.3,b:-2,part:"fnr",
- ter:p=>POPW[p[0]]<=1.1?.7:.1,terM:p=>1,ini:p=>POPW[p[0]]<=1.1?4:-6,
+ ter:p=>POP[p[0]]<=POPPQ?.7:.1,terM:p=>1,ini:p=>POP[p[0]]<=POPPQ?4:-6,
  sens:{loc:.9,comb:.5,sub:.4,ord:.2,ref:.1,est:0,jov:-.2,emp:-.4},
  why:"o poder local sente-se abandonado e os municípios ficaram sem visita.",
  fac:{g:"Os autarcas do Bloco Popular de Angola estão divididos",d:"Autarcas do Bloco Popular de Angola discutem a liderança. Podes aproximar-te de alguns.",tg:"mun",gr:"autarcas do Bloco Popular de Angola"}}];
@@ -994,7 +999,7 @@ leak:{id,cond:1,t:"Onda tardia",d:"Um relatório e uma onda de mensagens atingem
 ["Resposta pública imediata",{a:-1,u:3},"Falas primeiro. Nas cidades, convence.",{th:"cor"}],
 ["Ignorar e focar no fecho",{a:-3},"O silêncio custa. A agenda segue.",{}],
 ["Contra-relatório técnico",{a:2,u:2,r:-1},"Rigor a sério, mas demora a chegar ao interior.",{days:1,th:"est"}]]}}[id]}
-function negl(){let b=null;P.forEach(p=>{const v=cvis[p[0]],g=cd-(v?v.d:0);if(POPW[p[0]]>=1.7&&g>10&&(!b||POPW[p[0]]>POPW[b]))b=p[0]});return b}
+function negl(){let b=null;P.forEach(p=>{const v=cvis[p[0]],g=cd-(v?v.d:0);if(POP[p[0]]>=POPGR&&g>10&&(!b||POP[p[0]]>POP[b]))b=p[0]});return b}
 function ccond(){if(CN.cn>=4||cflag.chk==cd)return null;cflag.chk=cd;const S=POLL.n.slice(0,5),ld=S[0]-Math.max(...S.slice(1));
 if((cflag.facN||0)<2&&cd>=6&&cd<=26&&cd-(cflag.facD||-9)>=6&&Math.random()<.18){const c=ADVR.map((a,k)=>[S[k+1]+Math.random()*12,k]).sort((x,y)=>y[0]-x[0])[0][1];if(!cdone["fac"+c]){cflag.facN=(cflag.facN||0)+1;cflag.facD=cd;return cmk("fac",c)}}
 if(!cdone.sond&&cd>=12&&cd<=22&&Math.abs(ld)<=3)return cmk("sond");
@@ -1033,7 +1038,7 @@ bpa:{Cunene:10,Cubango:10,Cuando:9,Namibe:6,"Huíla":6,Huambo:2,Luanda:-6,"Icolo
 mra:{Huambo:8,Benguela:5,"Huíla":4,Cabinda:6,Uíge:5,"Cuanza Sul":5,"Lunda Norte":4,Malanje:2,Luanda:2,Cunene:-4,Cubango:-4,Cuando:-4,"Moxico Leste":-3,Moxico:-3}};
 const REGB=(k,q)=>(TER[k][q]||0)*CT.RW,TW=P.reduce((x,p)=>x+wt(p),0),RM_={};ADVR.forEach(a=>RM_[a.k]=P.reduce((x,p)=>x+wt(p)*REGB(a.k,p[0]),0)/TW);
 const PWM=P.reduce((x,p)=>x+wt(p)*[...p[3]].reduce((y,t)=>y+(PA[2][t]||0),0),0)/TW*CT.PW;
-P.forEach(q=>{let d=(PA[2].a||0)+(dif?CT.BD:CT.BN),tg=0;for(const t of q[3])tg+=PA[2][t]||0;SU.me[q[0]]=cl(45+d+tg*CT.PW-PWM,5,95);SM.me[q[0]]=cl(45+d*.6+(tg*CT.PW-PWM)*.4-3,5,95);ADVR.forEach(a=>{const fd=dif&&a.k=="fnr"?CT.FD:0,rg=REGB(a.k,q[0])-RM_[a.k],sm={fnr:a.ini(q)*.6+4,uda:a.ini(q)*.3-6,mra:a.ini(q)*.3-6,bpa:8+(POPW[q[0]]<=1.1?3:0)}[a.k];SU[a.k][q[0]]=cl(45+a.b+a.ini(q)*CT.IW+fd+rg,5,95);SM[a.k][q[0]]=cl(45+a.b+sm*CT.IW+fd+rg*.5,5,95)})});
+P.forEach(q=>{let d=(PA[2].a||0)+(dif?CT.BD:CT.BN),tg=0;for(const t of q[3])tg+=PA[2][t]||0;SU.me[q[0]]=cl(45+d+tg*CT.PW-PWM,5,95);SM.me[q[0]]=cl(45+d*.6+(tg*CT.PW-PWM)*.4-3,5,95);ADVR.forEach(a=>{const fd=dif&&a.k=="fnr"?CT.FD:0,rg=REGB(a.k,q[0])-RM_[a.k],sm={fnr:a.ini(q)*.6+4,uda:a.ini(q)*.3-6,mra:a.ini(q)*.3-6,bpa:8+(POP[q[0]]<=POPPQ?3:0)}[a.k];SU[a.k][q[0]]=cl(45+a.b+a.ini(q)*CT.IW+fd+rg,5,95);SM[a.k][q[0]]=cl(45+a.b+sm*CT.IW+fd+rg*.5,5,95)})});
 cd=1;cvis={};cdone={};cflag={Q:FAR[rnd(0,FAR.length-1)],risk:0,atr:0,ign:{},nq:[],facN:0,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));CN={fx:0,cn:0,mn:0};PROM=[];EXP=30;ALI=10;ALD={};ALQ=cflag.Q;AM=W[P.find(x=>x[0]==ALQ)[3][0]].slice(0,2);ALK=0;FISC=1;cpl=0;lastMn="";cbuild();arranque();sync();chist();publica(1);clog=cnote("A CNE abre a campanha oficial. Tens 30 dias.");cnext()}
 /* ===== MAPA POR PROVÍNCIA, RESULTADO SEM REPETIÇÃO, ECRÃ DO DIA CURTO ===== */
 /* PALETA ÚNICA: [nome, cor do botão, tom usado no mapa e nas barras]. O amarelo escurece para se ver sobre branco.
@@ -1112,7 +1117,7 @@ const elExpO=()=>[["Publicar resposta oficial",()=>{EL.exp="";REJ.me=cl(REJ.me+1
 
 /* ---- votos: apoio real + desvio escondido por partido (voto envergonhado e abstenção) ---- */
 function elVotos(){const des={};ACT.forEach(k=>des[k]=1+rf(-.045,.045)+(REJ[k]-32)*.0006);{const pen=FISC==2?0:FISC==1?(dif?2:1.2):(dif?5:3.5);des.me*=1-pen/95}EL.des=des;
-const W=P.reduce((a,p)=>a+wt(p),0),pt=EL.f==2?.6:.65,R={P:{}};P.forEach(p=>{const q=p[0],el=Math.round(144e5*wt(p)/W),vo=Math.round(el*(pt+EL.part/100+rf(-.025,.025))),nu=Math.round(vo*rf(.02,.035)),x=shrP(q,1).slice(0,5).map((v,j)=>v*(des[SKS[j]]||0)),s=x.reduce((a,b)=>a+b,0);R.P[q]={v:inteiros(x.map(v=>100*v/s),vo-nu),nu,el}});EL.res=R;elDesemp()}
+const W=P.reduce((a,p)=>a+wt(p),0),pt=EL.f==2?.6:.65,R={P:{}},EP=inteiros(P.map(p=>100*wt(p)/W),ELEIT);P.forEach((p,z)=>{const q=p[0],el=EP[z],vo=Math.round(el*(pt+EL.part/100+rf(-.025,.025))),nu=Math.round(vo*rf(.02,.035)),x=shrP(q,1).slice(0,5).map((v,j)=>v*(des[SKS[j]]||0)),s=x.reduce((a,b)=>a+b,0);R.P[q]={v:inteiros(x.map(v=>100*v/s),vo-nu),nu,el}});EL.res=R;elDesemp()}
 const elTot=L=>{const t=[0,0,0,0,0];let nu=0,el=0;(L||P.map(p=>p[0])).forEach(q=>{const r=EL.res.P[q];r.v.forEach((x,j)=>t[j]+=x);nu+=r.nu;el+=r.el});return{t,val:t.reduce((a,b)=>a+b,0),nu,el}};
 /* uma casa decimal, a somar 100,0 */
 function elRank(L){const T=elTot(L);if(!T.val)return[];const d=inteiros(T.t.map(x=>100*x/T.val),1000);return SKS.map((k,j)=>({k,n:T.t[j],v:d[j]/10})).filter(x=>ACT.includes(x.k)).sort((a,b)=>b.n-a.n)}

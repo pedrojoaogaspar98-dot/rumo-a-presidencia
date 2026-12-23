@@ -33,6 +33,7 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | `regressao.js` | Corre todos os testes abaixo, três de cada vez |
 | `dificuldade.js` | Percentagem de vitórias, por modo e estilo, ao acaso e com boa campanha |
 | `sintaxe.js` | O JavaScript do jogo compila |
+| `populacao.js` | Pesos das províncias iguais ao Censo 2024, nas médias e nos eleitores |
 | `eleicao.js a`, `b`, `c` | Uma eleição completa: vitória à primeira volta, à segunda e resultado apertado |
 | `campanha-ao-acaso.js alto`, `baixo` | 40 eleições com cliques ao acaso, sem erros nem becos sem saída |
 | `sondagens.js` | 1500 sondagens dentro da margem de erro |

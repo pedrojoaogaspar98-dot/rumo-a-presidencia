@@ -1,6 +1,6 @@
 // Corre toda a regressão, três testes de cada vez. Uso: node testes/regressao.js [nome...]
 const { spawn } = require('child_process'), path = require('path');
-const T = [['sintaxe'], ['eleicao', 'a'], ['eleicao', 'b'], ['eleicao', 'c'], ['campanha-ao-acaso', 'alto'], ['campanha-ao-acaso', 'baixo'],
+const T = [['sintaxe'], ['populacao'], ['eleicao', 'a'], ['eleicao', 'b'], ['eleicao', 'c'], ['campanha-ao-acaso', 'alto'], ['campanha-ao-acaso', 'baixo'],
   ['sondagens'], ['mapa'], ['observadores'], ['mandato'], ['discursos'], ['ecras'], ['gravacoes'], ['hora'],
   ['cores', '390', '844'], ['cores', '320', '568'], ['cores', '320', '480']];
 const so = process.argv.slice(2), fila = T.filter(t => !so.length || so.includes(t[0]));

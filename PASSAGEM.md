@@ -57,18 +57,18 @@ O que foi feito até aqui:
 | Distância mínima entre as duas | 40 pontos | 25 pontos |
 | Vitória à primeira volta, boa campanha | 5% a 10% | rara |
 
-### Medido em `f22077e` (1000 eleições por valor)
+### Medido com os pesos do Censo 2024 (1000 eleições por valor)
 
 | Modo | Estilo | Ao acaso | Boa campanha | Primeira volta, boa campanha |
 | --- | --- | --- | --- | --- |
-| Normal | Reformista | 17% | 78% | 6,5% |
-| Normal | Popular | 21% | 82% | 6,8% |
-| Normal | Soberanista | 22% | 73% | 5,0% |
-| Difícil | Reformista | 4% | 39% | 0,4% |
-| Difícil | Popular | 3% | 34% | 0,4% |
-| Difícil | Soberanista | 3% | 35% | 0,4% |
+| Normal | Reformista | 20% | 77% | 6,1% |
+| Normal | Popular | 21% | 81% | 6,9% |
+| Normal | Soberanista | 20% | 76% | 6,5% |
+| Difícil | Reformista | 3% | 37% | 1,0% |
+| Difícil | Popular | 4% | 36% | 0,4% |
+| Difícil | Soberanista | 3% | 33% | 0,4% |
 
-Em `f3c5c1c` repetiu-se com uma amostra menor (250 por valor), só para ver se algo mudou. As médias ficaram em 20% e 79% no Normal e 3% e 39% no Difícil. O Reformista no Difícil deu 42%, acima do teto. As regras não mudaram entre os dois commits e uma amostra de 250 varia cerca de 6 pontos, por isso não prova um desvio. É, ainda assim, o valor com menos margem.
+A margem é de ±4 pontos. Está tudo dentro dos alvos.
 
 ### Onde se mexe
 
@@ -104,8 +104,15 @@ Os valores estão no objeto `CT`:
 - **Só muda a imagem do topo.** Os cartões ficam claros a qualquer hora, para o texto se ler sempre.
 - **Transição por opacidade**, em camadas sobrepostas, para não piscar.
 
+### População
+- **Fonte única: Censo 2024 do INE**, 36 604 681 habitantes, na constante `POP`. Os pesos antigos eram arredondados e sem fonte conhecida.
+- **Pesos puramente populacionais.** Médias nacionais, votos, visitas, comícios dos rivais e sugestões usam o número exato. Só se arredonda ao mostrar.
+- **Os limites de província pequena (1,1 milhões) e grande (1,7 milhões) aplicam-se ao Censo.** Cunene, Lunda Norte, Icolo e Bengo e Malanje deixaram de ser pequenas; Cunene e Lunda Norte passaram a grandes.
+- **Eleitores:** 14,4 milhões (`ELEIT`), repartidos pela população. Participação de 65% na primeira volta e 60% na segunda, com ±2,5 pontos por província. Não há dados de adultos por província.
+- **No mandato a população ainda não conta:** a aprovação dá o mesmo peso a todas as províncias. Fica para o tema da governação.
+
 ### Mapa
-- **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tem 26% do peso e tinha 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
+- **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tinha 26% do peso e só 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
 - **Quatro tons por vantagem** (`TONS`, `tomDe`): 1–2, 3–5, 6–10 e 11 ou mais pontos. Os limites vêm das vantagens medidas, com mediana de 2 a 4 pontos na primeira volta.
 - **O mapa diz quem lidera onde, não quem ganha o país.** Uma província grande e pouco povoada pinta mais do que Luanda.
 - **Líder e vantagem saem de `lidera`**, com os mesmos números inteiros que a janela mostra.
@@ -167,7 +174,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 2. Dizer o que quer na governação, que é o próximo tema.
 
 **Sugestões, ainda não pedidas**
-- Dar margem ao Reformista no Difícil (39%, teto de 40%) e ao Soberanista à primeira volta (5,0%, mínimo de 5%).
+- Decidir se a aprovação no mandato passa a pesar pela população.
 - Guardar o jogo a meio da campanha. Hoje só o mandato se guarda.
 - Mostrar no quadro que a leitura pode ser só ruído quando a mudança cabe na margem de erro.
 - Capa inicial com a hora do dia. Hoje mantém o pôr do sol fixo.

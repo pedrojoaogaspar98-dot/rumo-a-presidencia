@@ -1,0 +1,6 @@
+// Pesos das províncias: a tabela do Censo 2024 está completa e exata, e é ela que manda nas médias nacionais e nos eleitores.
+const L=require('./lib');(async()=>{const{b,p,errs}=await L.abrir();const r=await p.evaluate(()=>{const N=P.map(x=>x[0]),T=N.reduce((a,q)=>a+POP[q],0);
+dif=0;sty=0;const d=ID[0];hud=()=>{};campStart(['T',d[1],d[2],d[3],10,'#1f66d6',0]);const R=N.map(q=>shrP(q)),m=mediaP(q=>shrP(q)),dm=Math.max(...m.map((x,j)=>Math.abs(x-R.reduce((a,v,k)=>a+v[j]*POP[N[k]],0)/T)));
+EL.part=0;elVotos();const el=N.map(q=>EL.res.P[q].el);return{n:Object.keys(POP).length,falta:N.filter(q=>!Number.isInteger(POP[q])),T,dm,el:el.reduce((a,x)=>a+x,0),de:Math.max(...N.map((q,k)=>Math.abs(el[k]-ELEIT*POP[q]/T))),lu:100*POP.Luanda/T,cu:100*POP.Cuando/T}});await b.close();
+L.ok(r.n==21&&!r.falta.length,'províncias em falta ou a mais: '+r.falta);L.ok(r.T==36604681,'total '+r.T+', devia ser 36604681');L.ok(r.lu.toFixed(2)=='24.09'&&r.cu.toFixed(2)=='0.38','percentagens de Luanda e Cuando');
+L.ok(r.dm<1e-9,'média nacional não pesa pela população');L.ok(r.el==144e5,'eleitores somam '+r.el);L.ok(r.de<=1,'eleitores não seguem a população');errs.forEach(x=>L.ok(0,x));L.fim('populacao',r.T+' habitantes, '+r.el+' eleitores')})()

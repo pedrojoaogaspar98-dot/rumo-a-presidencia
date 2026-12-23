@@ -52,6 +52,11 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - O amarelo aparece em dourado escuro no mapa e nas barras.
 - Jogos guardados mantêm a cor do jogador; os rivais passam para a paleta nova.
 
+## População das províncias
+- Os pesos da campanha e da eleição passam a ser os habitantes exatos do Censo 2024 (INE): 36.604.681 no total.
+- Pesam mais do que antes sobretudo Icolo e Bengo, Lunda Norte e Cunene. Pesam menos Luanda, Cuanza Sul, Huambo, Cubango e Cuando.
+- Os 14,4 milhões de eleitores repartem-se pela população.
+
 ## Mapa da campanha e da noite eleitoral
 - Cada província tem a cor de quem lidera nela, mais forte quanto maior a vantagem: 1–2, 3–5, 6–10 e 11 ou mais pontos. Cinzento claro é empate ou por apurar.
 - Tocar numa província abre uma janela pequena com o partido da frente, a percentagem e a vantagem em pontos. Tocar em qualquer lugar fecha.
