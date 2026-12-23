@@ -17,10 +17,15 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Sondagem em janelas e mapa pintado | Implementado na branch, por juntar à `main` |
 | Evento "Província a deslizar" | **Implementado** na branch (`7a5ab66`): cidade 10 dias, municípios 5 |
 | Princípios do crescimento dos rivais | **Decididos** (secção 4, Rivais). Não implementados |
-| Base B, sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Aprovada só para simulação**, numa cópia fora do repositório |
-| Valores finais do sistema B | **Simulados e validados, por aprovar** (secção 4, Rivais). Nada se implementa sem o OK do dono |
-| Novos alvos de dificuldade | **Definidos** (secção 3). O jogo atual ainda está calibrado pelos antigos |
-| Linha "A consolidar em" na janela do rival | **Aprovada**. Não implementada |
+| Arquitetura B, força provincial congelada no início da volta, tetos partilhados, decomposição de influência | **Aprovadas como base de trabalho**. Não implementadas |
+| Sorte 0,7 a 1,4 e visitas da 2.ª volta a 10% | **Experimental**: aprovadas só para simulação |
+| Respostas políticas sem depender do prazo de proteção | **Decidido** pelo dono. Não implementado |
+| Alvos de dificuldade | **Definidos** (secção 3) |
+| Aviso com três prioridades, resumo e lista completa das 21 províncias | **Decidido** pelo dono. Texto e antecedência de 5 dias por aprovar |
+| Valores finais da ronda 3 (secção 4, Rivais) | **Por aprovar**. Simulados e validados fora do repositório |
+| Voto útil condicional na 1.ª volta | **Por aprovar**. Mecanismo novo, só simulado |
+| Fim do limite próprio de cada rival | **Por aprovar**. Só simulado |
+| Correção dos estilos (apoio por camada e "programa à medida") | **Por aprovar**. Só simulada |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
 | Governação | **Adiada**. Não se toca |
 
@@ -75,9 +80,11 @@ Definidos pelo dono a 23 de dezembro de 2026. Não se mudam para justificar resu
 
 | Modo | Ao acaso | Boa campanha | Jogador atento |
 | --- | --- | --- | --- |
-| Normal | 5% a 15% | 80% a 90% | 90% a 97% |
+| Normal | 0% a 5% | 80% a 90% | 90% a 97% |
 | Difícil | 0% a 5% | 30% a 40% | 60% a 75% |
 
+- **Vitória à primeira volta:** 2% a 5% em Normal com boa campanha; em Difícil, rara ou nenhuma.
+- **Estilos:** menos de 10 pontos entre eles, em Difícil com boa campanha.
 - **Jogador atento:** responde bem e visita onde a sondagem mostra o rival forte e o prazo protegido a acabar.
 - **Em Difícil, as escolhas têm de explicar mais do resultado do que qualquer fator aleatório individual.**
 
@@ -165,33 +172,42 @@ Porquê: na auditoria, o crescimento sorteado do rival na segunda volta (`EL.rr`
 
 Base em simulação: sistema B (crescimento por negligência), `MO` 0,23 (sorte 0,7 a 1,4) e visitas da segunda volta a 10% do ganho local, em vez de 5%. 
 
-**Proposta recalibrada, POR APROVAR, não implementada**
+**Proposta da ronda 3, POR APROVAR, não implementada** (substitui a anterior)
 
-- Bolo diário por província e camada, em pontos do voto: `G × negligência × F`. Sai do jogador e reparte-se pelos rivais pela parte provincial de cada um no início da volta.
-- `F` = menor entre 1,5 e `N.º de partidos × soma(parte²) ÷ soma(parte)`, só com rivais. A parte fica congelada no início da volta, para o crescimento não se alimentar a si próprio.
-- Negligência: 0 até acabar o prazo; depois sobe até 1 em 7 dias (1.ª volta) ou 3 (2.ª volta).
-- Comícios (1,5 pontos na camada, com saturação 100/42/21/8%) e respostas que convêm ao rival contam para os mesmos tetos. Só fazem o rival crescer onde o prazo acabou.
-- Tetos partilhados por todos os rivais. Cada rival fica ainda limitado a `teto nacional × mínimo(1; 1,6 ÷ n.º de rivais)`. O crescimento por negligência abranda a partir de metade do teto. Todos os pedidos do momento encolhem na mesma proporção.
-- Saem: `cgrow`, `EL.rr`, vantagem do líder, perda automática por ausência, fator de domínio.
+- **Negligência:** por dia, província e camada, `G × negligência × F` pontos. Saem do jogador e repartem-se pelos rivais conforme a parte de cada um na província no início da volta. `F` = mínimo entre 1,5 e `n.º de partidos × soma(parte²) ÷ soma(parte)`, só com rivais. Abranda a partir de metade de cada teto.
+- **Comícios:** 1,5 pontos na camada, com saturação 100/42/21/8%. Só onde o prazo acabou.
+- **Respostas:** 70% da força de hoje, em todas as províncias, mesmo nas protegidas.
+- **Tetos:** nacional e provincial, partilhados pelas três fontes e por todos os rivais. Sem limite próprio por rival.
+- **O que um teto corta perde-se.** Não passa para outro rival.
+- **Voto útil:** nos últimos 7 dias da 1.ª volta, se o líder da sondagem publicada tem mais de 9 pontos de vantagem, recebe por dia 0,5 × (vantagem − 9) pontos dos partidos do 3.º lugar para baixo, até 16 no total e no máximo 15% do apoio deles por dia. Vale para qualquer partido.
+- **Estilos:** o desvio regional do apoio de partida desconta-se em separado na cidade e nos municípios; "Programa à medida do partido" passa a valer 3,4 em média nacional nos três estilos.
 
 | Valor | 1.ª volta | 2.ª volta |
 | --- | --- | --- |
-| `G` Normal / Difícil | 0,6 / 0,8 | 2,75 / 2,35 |
-| Teto nacional | 13 | 24 |
-| Teto por província | 18 | 30 |
-| Prazo protegido | 10 dias | 6 dias |
+| `G` Normal / Difícil | 0,7 / 0,7 | 2,7 / 2,25 |
+| Teto nacional | 20 | 24 |
+| Teto por província | 24 | 30 |
+| Prazo protegido | 12 dias | 7 dias |
+| Subida até ao máximo | 7 dias | 3 dias |
 
-Validação com 1000 eleições por grupo e sementes novas:
+Validação, 1000 eleições por grupo, sementes novas:
 
 | Modo | Ao acaso | Boa campanha | Atento |
 | --- | --- | --- | --- |
-| Normal | 1,1% | 84,0% | 97,7% |
-| Difícil | 0,0% | 36,1% | 71,5% |
+| Normal | 0,8% | 85,3% | 98,1% |
+| Difícil | 0,0% | 38,2% | 74,7% |
 
-- **Falha um alvo:** Normal ao acaso (5% a 15%). Em 54 combinações da fórmula final, nenhuma o cumpriu mantendo a boa campanha até 90%.
-- **Estilos desequilibrados:** em Difícil, boa campanha, Reformista 34%, Popular 48%, Soberanista 26%. Falta acertar.
-- **Peso no resultado (Shapley, três perfis):** em Difícil, escolhas 63%, maior fator de sorte 11%. Em Normal, 90% e 3%.
-- **Avisos:** com 3 dias e ordenados só pela força do rival, seguir a lista dá 9% em Difícil. Com 5 dias, ordem por população × parte² e províncias já sem proteção incluídas, dá 70%.
+- **Falha:** Normal atento, 1 ponto acima do alvo. Entra em conflito com a vitória à 1.ª volta.
+- **Vitória à 1.ª volta:** Normal boa 4,8%, atento 24,5%. Difícil: 1 em 3000.
+- **Estilos, Difícil boa:** Reformista 31%, Popular 38%, Soberanista 36% (1500 por estilo). Na validação, com 333 por estilo, a diferença foi de 12 pontos.
+- **Boa campanha a seguir o aviso:** 95,8% em Normal e 57,5% em Difícil. Sai dos alvos. O dono pediu para ver antes de se mexer.
+- **Escolhas no resultado (Shapley, três perfis):** Difícil 64%, maior sorte 12%. Normal 86% e 5%.
+- **Tetos:** nunca atingidos em 6000 eleições. Uso médio da 1.ª volta em Difícil: 16 de 20.
+
+**Causas do desequilíbrio dos estilos, encontradas na ronda 3**
+- "Programa à medida do partido" valia ao Soberanista −1,3 de média nacional, contra +0,6 no Reformista e +1,2 no Popular. A soma dos efeitos parece a melhor (8), mas os ganhos caem em províncias pouco povoadas.
+- O apoio de partida é acertado para 14,65% de voto nos três, mas a normalização trata cidade e municípios como iguais. O Reformista fica com apoio interno mais alto e multiplicador mais baixo, e cada resposta rende-lhe menos.
+- As duas causas estão no jogo atual. Lá o Popular é travado por `RP`, que o sistema B não usa.
 
 ### Mapa
 - **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tinha 26% do peso e só 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
@@ -253,7 +269,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 **Do dono do jogo**
 1. Testar num telemóvel a sério: campanha, noite eleitoral, segunda volta, quadro das sondagens e relógio.
-2. Aprovar, ou não, os valores finais do crescimento dos rivais.
+2. Aprovar, ou não, os valores da ronda 3: rivais, voto útil, estilos e aviso.
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
 5. Dizer o que quer na governação, que está adiada.
@@ -285,6 +301,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - Os parâmetros da segunda volta (`RN`, `RH`, `TR`) têm muito efeito: quase todas as vitórias passam por ela.
 
 - **Teto baixo com ritmo alto vira imposto fixo:** o rival bate no teto faça o jogador o que fizer. Ver sempre quantos jogos chegam ao teto.
+- **Efeitos por tipo de província não são médias nacionais.** Somar os números de uma resposta engana: pesar sempre pela população.
+- **Taxas por estilo precisam de cerca de 1500 eleições cada.** Com 333, a margem da diferença é de ±7 pontos.
 - **Comparar pontos de vitória com percentagem explicada é erro:** são medidas diferentes. Usar só uma conta para todos os fatores.
 
 **Testes**
