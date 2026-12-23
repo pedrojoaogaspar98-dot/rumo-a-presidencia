@@ -17,7 +17,7 @@ O que foi feito até aqui:
 | Eleição | Sondagens com indecisos e rejeição, observadores, noite eleitoral, reclamações, segunda volta, legitimidade |
 | Dificuldade | Calibrada por modo e por estilo (secção 3) |
 | Hora real | Relógio do aparelho e céu do topo conforme a hora, só visual |
-| Cores e sondagens | Paleta única de 5 cores e quadro de informação por partido |
+| Cores e sondagens | Paleta única de 5 cores e sondagem em janelas sobrepostas |
 
 ## 2. Branch e commits
 
@@ -104,6 +104,11 @@ Os valores estão no objeto `CT`:
 - **Só muda a imagem do topo.** Os cartões ficam claros a qualquer hora, para o texto se ler sempre.
 - **Transição por opacidade**, em camadas sobrepostas, para não piscar.
 
+### Sondagens
+- **Janelas em vez de um quadro fixo.** "Ver sondagem" abre a lista e tocar num partido abre a janela dele por cima. Pedido do dono: a página ficava longa e rolava até lá abaixo.
+- **A lista só tem partidos e percentagens.** A rejeição, a margem e o resto estão na janela do partido.
+- **A janela do partido ocupa cerca de um terço do ecrã.** Por isso as províncias ficam numa só linha: três quando cabem, senão duas ou uma.
+
 ### Cores
 - **Os rivais têm cor preferida:** FNR preto, UDA azul, MRA amarelo, BPA vermelho. O verde é a cor de reserva para quem a perder para o jogador. Assim muda no máximo um rival.
 - **A atribuição calcula-se a partir da cor do jogador** (`corDe`), por isso é estável e não se guarda.
@@ -113,7 +118,7 @@ Os valores estão no objeto `CT`:
 
 ## 5. Como se calcula a "relação contigo"
 
-Aparece no quadro das sondagens, só nos rivais e só na primeira volta. Código: `quadro` e `dispo`.
+Aparece na janela de cada partido, só nos rivais e só na primeira volta. Código: `quadro` e `dispo`.
 
 ### Contra quem se compara
 
@@ -172,6 +177,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **`ACT`** é a lista de partidos em corrida. Na segunda volta tem dois. Percorrer os cinco (`SKS`) nesse momento dá erros.
 - **`EL.part`** só é definido na abertura da votação. Saltar esse passo dá votos inválidos.
 - **Novo campo no jogo guardado:** tem de entrar em `save`, em `load` e ter valor por omissão para jogos antigos.
+- **O botão "Ver sondagem" vem na nota do dia** (`cnote`). É o único acesso à sondagem: um ecrã da campanha sem nota fica sem ele. O teste `eleicao` confirma-o em cada passo.
 
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.

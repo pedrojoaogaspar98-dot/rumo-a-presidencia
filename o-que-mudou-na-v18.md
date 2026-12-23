@@ -53,10 +53,11 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Jogos guardados mantêm a cor do jogador; os rivais passam para a paleta nova.
 - A legenda do mapa sai da campanha e fica só na noite eleitoral. Tocar numa bolinha mostra o nome do partido.
 
-## Quadro das sondagens
-- Tocar num partido ou nos indecisos abre um quadro com sondagem, variação, tendência, províncias fortes e fracas e leitura.
-- Nos rivais, a relação com o jogador usa a mesma conta da negociação da segunda volta.
-- É só informação, tirada da sondagem publicada. Tocar em qualquer lugar fecha.
+## Sondagens em janelas
+- "Ver sondagem" abre uma janela no centro do ecrã, só com os partidos e a percentagem de cada um. Os indecisos ficam no fim.
+- Tocar num partido abre outra janela por cima: intenção, rejeição, tendência, províncias fortes e fracas, leitura e relação com o jogador.
+- Fechar o partido volta à lista. Tocar fora fecha.
+- O quadro fixo por baixo do mapa deixa de existir. Os dados e os cálculos são os mesmos.
 
 ## Hora real (só imersão)
 - Relógio de 24 h no topo, com a hora do aparelho do jogador. Atualiza a cada minuto.

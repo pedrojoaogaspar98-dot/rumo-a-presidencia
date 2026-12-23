@@ -2,14 +2,12 @@
 // Cenário: a = vence à primeira volta, b = vence à segunda, c = resultado apertado (pode perder).
 const L=require('./lib');const C=process.argv[2]||'a';if(!'abc'.includes(C)){console.error('Cenário: a, b ou c');process.exit(2)}
 (async()=>{const{b,p,errs}=await L.abrir();const out=[],seen={};
-await p.evaluate(()=>{const e=$('h1').closest('body>*');e.style.display='none'});await p.evaluate(C=>{window.__bad=[];window.__ph=[];dif=0;sty=0;const d=ID[0];campStart(["Partido Teste",d[1],d[2],d[3],10,"#1fa463",0]);clog="";
+await p.evaluate(()=>{const e=$('h1').closest('body>*');e.style.display='none'});await p.evaluate(C=>{window.__bad=[];window.__ph=[];dif=0;sty=0;const d=ID[0];campStart(["Partido Teste",d[1],d[2],d[3],10,"#1fa463",0]);
 const ev=elVotos;elVotos=function(){ev();if(C=="c"&&EL.f==1){} };
 const er=elRecl;elRecl=function(x){__ph.push("recl f"+EL.f+" "+EL.ap+" margem "+elMar().toFixed(2));return er(C=="c"&&EL.f==2&&elMar()<2?true:x)};},C);
-// começa a campanha
-await p.evaluate(()=>{cnext()});
 const shot=async n=>{if(seen[n])return;seen[n]=1;if(process.env.CAPTURAS)await p.waitForTimeout(150);await L.captura(p,`eleicao_${C}_${n}`,{fullPage:true})};
 for(let n=0;n<400;n++){const st=await p.evaluate(C=>{const x={m:mode,gs,f:EL.f,ph:EL.ph,obs:!!$("obk"),cd,h:(box.querySelector("h2")||{}).textContent,vis:["sm","gen"].map(i=>$(i).style.display)};
-if(mode=="camp"&&EL.ph=="camp"){if(POLL.n.reduce((a,b)=>a+b,0)!=100)__bad.push("poll");if(POLL.n[5]<1)__bad.push("ind");const g=$("gen").textContent;if(!/Indecisos/.test(g)||!/Rejeição/.test(g)||!/margem de erro/.test(g))__bad.push("ui poll "+x.ph)}
+if(mode=="camp"&&EL.ph=="camp"){if(POLL.n.reduce((a,b)=>a+b,0)!=100)__bad.push("poll");if(POLL.n[5]<1)__bad.push("ind");const v=document.querySelector("#box [data-vsd]");if(!v)__bad.push("sem Ver sondagem: "+x.h);else{v.click();const j=$("sdj");if(!j||j.querySelectorAll("[data-pk]").length!=ACT.length+1)__bad.push("lista da sondagem");if(j)j.click();if($("sdj"))__bad.push("lista não fecha")}}
 if(["refl","voto"].includes(EL.ph)&&($("gen").textContent||x.vis[0]!="none"))__bad.push("silêncio "+EL.ph);
 if(EL.res){const s=elRank().reduce((a,y)=>a+y.v,0);if(Math.abs(s-100)>.01)__bad.push("res "+s)}
 if(EL.f==2&&EL.r1&&EL.base[0].v>50.05)__bad.push("2.ª volta com maioria");if(EL.ph=="fim"&&LGT!=null&&(LGT<0||LGT>100))__bad.push("LGT");

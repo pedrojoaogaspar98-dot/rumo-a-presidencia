@@ -40,10 +40,10 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | `observadores.js` | Legitimidade conforme os observadores convidados |
 | `mandato.js` | 16 meses de mandato sem parar nem dar erros |
 | `discursos.js` | Cada discurso abre só nas suas datas |
-| `ecras.js` | Estilos, substituição de cargo, crise e cartões do Painel |
+| `ecras.js` | Estilos, janelas da sondagem, substituição de cargo, crise e cartões do Painel |
 | `gravacoes.js` | Jogos guardados antigos, cores na noite eleitoral e na segunda volta, "relação contigo" |
 | `hora.js` | Relógio e céu conforme a hora |
-| `cores.js 390 844` | As 5 cores sem repetições e o quadro das sondagens, nesse tamanho de ecrã |
+| `cores.js 390 844` | As 5 cores sem repetições e as janelas da sondagem, nesse tamanho de ecrã |
 | `lib.js` | Funções comuns. Não se corre |
 
 ## Opções
