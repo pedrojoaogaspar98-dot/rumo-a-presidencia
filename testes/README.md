@@ -36,7 +36,7 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | `eleicao.js a`, `b`, `c` | Uma eleição completa: vitória à primeira volta, à segunda e resultado apertado |
 | `campanha-ao-acaso.js alto`, `baixo` | 40 eleições com cliques ao acaso, sem erros nem becos sem saída |
 | `sondagens.js` | 1500 sondagens dentro da margem de erro |
-| `mapa.js` | Bolinhas, barras e sondagem nacional batem certo |
+| `mapa.js` | Cor, líder, vantagem e janela de cada província batem com a sondagem |
 | `observadores.js` | Legitimidade conforme os observadores convidados |
 | `mandato.js` | 16 meses de mandato sem parar nem dar erros |
 | `discursos.js` | Cada discurso abre só nas suas datas |

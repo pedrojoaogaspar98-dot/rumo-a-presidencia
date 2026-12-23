@@ -552,7 +552,7 @@ body.pty{padding-bottom:0;background:var(--bg)}.pty main{padding:0 20px}.pty #su
 #top[data-h]:not(:empty)::before{content:attr(data-h);position:absolute;top:4px;left:0;right:0;text-align:center;font-size:11px;font-weight:500;line-height:16px;color:#d5daf7;font-variant-numeric:tabular-nums;letter-spacing:.04em;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#bn.ceuT .ceu{transition:none}}
 /* ===== SONDAGENS: janela com a lista e, por cima, a janela do partido ===== */
-#map{position:relative}.btip{position:absolute;z-index:4;pointer-events:none;white-space:nowrap;background:#fff;color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:3px 10px;font-size:12px;line-height:18px;box-shadow:0 2px 8px #0b143033}
+.jm{max-width:250px;padding:12px 16px 13px}.jm h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mut)}.jm .pl{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.25;font-weight:600;margin:3px 0}.jm .pl span{flex:1;min-width:0;overflow-wrap:anywhere}.jm .pl b{font-size:21px;font-variant-numeric:tabular-nums}.jm p{margin:6px 0 0;font-size:13px}.jm.jr{max-width:330px}.lgv{gap:4px 10px}.lgv i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .jan{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:12px;background:#0009;outline:0;cursor:pointer;touch-action:none;animation:fbo .15s}#qdr{z-index:81;background:#0007}
 .jan>div{width:100%;background:#fff;color:var(--tx);border-radius:16px;font-size:12.5px;line-height:1.35;box-shadow:0 12px 40px #0006}
 .jl{max-width:336px;padding:6px;cursor:default}.jl h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 0 0 10px;font-size:13px;font-weight:600;color:var(--mut)}.jl h3 i{font-style:normal;font-size:16px;line-height:36px;width:40px;text-align:center;cursor:pointer}
@@ -776,8 +776,8 @@ h=cab(elNm(k),(k=="me"?ID[sty][0]:advK(k).est)+" · "+ORD(pos)+" lugar"+(k==o1[0
 if(k!="me"){let t;if(EL.f==2)t="é o teu adversário nesta segunda volta.";else{const riv=ACT.filter(x=>x!="me"&&x!=k).sort((a,b)=>n[SKS.indexOf(b)]-n[SKS.indexOf(a)])[0],d=dispo(k,riv,POLL.rj[riv],POLL.rj.me,n[0]>n[SKS.indexOf(riv)]);t=["próximo de ti","a meio caminho","distante de ti"][dispoN(d)]+(advK(k).part==riv?", aliado do "+advK(riv).sg:"")+". Apoio contra o "+advK(riv).sg+" na 2.ª volta: "+dispoT(d).replace(/a$/,"o")+"."}h+=tx("Relação",t)}}
 return h}
 /* janela sobreposta. so=true: só fecha fora ou no ✕ (lista); senão fecha em qualquer toque (partido). Só lê, não muda o jogo. */
-function janela(id,cl,rot,html,de,so){const o=document.createElement("div");o.id=id;o.className="jan";o.tabIndex=-1;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby",rot);o.innerHTML='<div class="'+cl+'">'+html+"</div>";document.body.appendChild(o);
-const f=()=>{o.remove();if(de&&de.isConnected)de.focus({preventScroll:true})},ag=e=>{const l=e.closest("[data-pk]");if(l)quadroAbre(l.dataset.pk,l);else if(!so||e==o||e.closest("[data-x]"))f()};
+function janela(id,cl,rot,html,de,so,fim){const o=document.createElement("div");o.id=id;o.className="jan";o.tabIndex=-1;o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby",rot);o.innerHTML='<div class="'+cl+'">'+html+"</div>";document.body.appendChild(o);
+const f=()=>{o.remove();if(de&&de.isConnected)de.focus({preventScroll:true});if(fim)fim()},ag=e=>{const l=e.closest("[data-pk]");if(l)quadroAbre(l.dataset.pk,l);else if(!so||e==o||e.closest("[data-x]"))f()};
 o.onclick=x=>{x.stopPropagation();ag(x.target)};o.onkeydown=x=>{x.stopPropagation();if(x.key=="Escape"){x.preventDefault();f()}else if(x.key=="Enter"||x.key==" "){x.preventDefault();if(!so||x.target!=o)ag(x.target)}else if(x.key=="Tab"){x.preventDefault();const B=[...o.querySelectorAll("[tabindex='0']")];if(B.length)B[(B.indexOf(document.activeElement)+(x.shiftKey?-1:1)+B.length)%B.length].focus()}};
 o.focus({preventScroll:true});return o}
 const sondVe=()=>mode=="camp"&&EL.ph=="camp"&&POLL;
@@ -785,8 +785,10 @@ function sondAbre(de){if(!sondVe()||$("sdj"))return;janela("sdj","jl","jt",sondL
 function quadroAbre(k,de){if(!sondVe()||$("qdr"))return;const c=janela("qdr","qc","qn",quadro(k)+'<div class="qf">toca para voltar</div>',de).firstChild;
 /* províncias numa só linha: sai a 3.ª se não couber, depois a 2.ª */
 c.querySelectorAll(".ql p").forEach(p=>{const q=[...p.querySelectorAll(".qp")];while(q.length>1&&p.offsetHeight>24)q.pop().remove()})}
-/* tocar numa bolinha mostra o nome do partido */
-function bolaNome(ev){if(!ev||!ev.clientX)return;let b=null,m=9;$("map").querySelectorAll("[data-b]").forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-ev.clientX,r.top+r.height/2-ev.clientY);if(d<m){m=d;b=c}});if(!b)return;const k=b.dataset.b,r=b.getBoundingClientRect(),M=$("map").getBoundingClientRect(),t=document.createElement("div");t.className="btip";t.innerHTML=dot(pcol(k))+elNm(k);$("map").appendChild(t);t.style.top=Math.max(0,r.top-M.top-32)+"px";t.style.left=Math.max(0,Math.min(M.width-t.offsetWidth,r.left-M.left-t.offsetWidth/2))+"px";setTimeout(()=>t.remove(),2200)}
+/* tocar numa província: na campanha, só quem está na frente e por quantos pontos; na noite eleitoral, os votos contados */
+function provAbre(k){if($("prj")||mode!="camp")return;const q=P[k][0],D=lidera(q);sel=k;hud();
+const h=EL.ph!="camp"?provBox(q):D.e.map(x=>'<div class="pl">'+dot(pcol(x.k))+"<span>"+elNm(x.k)+"</span><b>"+x.v+"%</b></div>").join("")+"<p>"+(D.d?D.d+(D.d==1?" ponto":" pontos")+" à frente do segundo":"Empatados na frente")+"</p>";
+janela("prj","jm"+(EL.ph!="camp"?" jr":""),"pj",'<h3 id="pj">'+q+"</h3>"+h,null,false,()=>{if(mode=="camp"){sel=null;hud()}})}
 function rivais(){ADA().forEach(a=>{if(!dif&&Math.random()>.5)return;const mun=a.k=="fnr"||a.k=="bpa",c=P.map(p=>[(mun?terM(a,p)*(1-FSD(p)):terr(a,p)*FSD(p))*wt(p)*(.5+Math.random()),p]).sort((x,y)=>y[0]-x[0])[0][1];smv(mun?SM:SU,a.k,c[0],(dif?CT.RVD:CT.RVN)*a.bc);cflag.rvl=a.cand+" ("+a.sg+") fez comício em "+c[0]+".";cflag.rcnt[c[0]]=(cflag.rcnt[c[0]]||0)+1;cflag.rlast[c[0]]=cd});
 if(dif&&Math.random()<CT.AP){P.forEach(p=>{smv(SU,"me",p[0],-CT.AD);smv(SM,"me",p[0],-CT.AD)});cflag.atr=(cflag.atr||0)+1}sync();return""}
 const esc=x=>x.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -818,9 +820,9 @@ $("tk").textContent="🛢️ US$ "+ec.o+"/barril · 📊 Inflação "+f2(ec.i)+"
 const camp=mode=="camp";document.querySelectorAll(".gv").forEach(e=>e.style.display=camp?"none":"");const a=camp?0:appr();
 $("phd").innerHTML=camp?"":hdr("Províncias","Apoio ao governo em cada província.","PAINEL TERRITORIAL");$("gen").classList.toggle("ngw",!camp);$("gen").innerHTML=camp?"":ng([["APROVAÇÃO",a+"%","","Apoio ao governo","vot"],["OPOSIÇÃO",(100-a)+"%","","Votos contra o governo","pul"]]);
 $("pp").innerHTML=G.map(g=>{const h=hum(g),x=E5(h);return '<div class="pr"><div class="ic">'+ico(PIC[g[0]])+'</div><div class="pn">'+g[0]+bar2(h)+'</div><div class="sw" style="color:'+x[1]+'">'+eT(h)+"</div></div>"}).join("");
-$("map").innerHTML=mapSvg(camp)+(camp?mapLg():"");$("map").querySelectorAll("[data-p]").forEach(b=>b.onclick=ev=>{sel=+b.dataset.p;hud();if(camp)bolaNome(ev)});
+$("map").innerHTML=mapSvg(camp)+(camp?mapLg():"");$("map").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(camp)return provAbre(+b.dataset.p);sel=+b.dataset.p;hud()});
 const p=P[sel];
-$("pi").innerHTML=p&&camp?provBox(p[0]):p?"<b>"+p[0]+"</b>"+(camp?"":" · Apoio: "+eT(pv[p[0]]))+" · "+[...p[3]].map(t=>TL[t]).join(", ")+"<br>"+(camp?"":(visN()>=LIM.vis?'<div class="tag">Já fizeste '+LIM.vis+" deslocações este mês.</div>":"<button id=\"vs\">Visitar · "+fm(visCusto())+" · apoio +"+visGanho(p[0])+"</button>")):"";
+$("pi").innerHTML=p&&!camp?"<b>"+p[0]+"</b>"+(camp?"":" · Apoio: "+eT(pv[p[0]]))+" · "+[...p[3]].map(t=>TL[t]).join(", ")+"<br>"+(camp?"":(visN()>=LIM.vis?'<div class="tag">Já fizeste '+LIM.vis+" deslocações este mês.</div>":"<button id=\"vs\">Visitar · "+fm(visCusto())+" · apoio +"+visGanho(p[0])+"</button>")):"";
 if($("vs"))$("vs").onclick=()=>{if(camp){SU.me[p[0]]=cl(SU.me[p[0]]+PA[4],5,95);sync()}else visitaP(p[0]);vis=true;hud()};
 $("stats").innerHTML=M.map(m=>{const v=s[m[0]];return '<div class="st">'+m[2]+" "+m[1]+" <b>"+v+'</b><div class="bar"><i class="'+(v<40?"l":v>=70?"g":"")+'" style="width:'+v+'%"></i></div></div>'}).join("")}
 let rv="";
@@ -1034,45 +1036,36 @@ const PWM=P.reduce((x,p)=>x+wt(p)*[...p[3]].reduce((y,t)=>y+(PA[2][t]||0),0),0)/
 P.forEach(q=>{let d=(PA[2].a||0)+(dif?CT.BD:CT.BN),tg=0;for(const t of q[3])tg+=PA[2][t]||0;SU.me[q[0]]=cl(45+d+tg*CT.PW-PWM,5,95);SM.me[q[0]]=cl(45+d*.6+(tg*CT.PW-PWM)*.4-3,5,95);ADVR.forEach(a=>{const fd=dif&&a.k=="fnr"?CT.FD:0,rg=REGB(a.k,q[0])-RM_[a.k],sm={fnr:a.ini(q)*.6+4,uda:a.ini(q)*.3-6,mra:a.ini(q)*.3-6,bpa:8+(POPW[q[0]]<=1.1?3:0)}[a.k];SU[a.k][q[0]]=cl(45+a.b+a.ini(q)*CT.IW+fd+rg,5,95);SM[a.k][q[0]]=cl(45+a.b+sm*CT.IW+fd+rg*.5,5,95)})});
 cd=1;cvis={};cdone={};cflag={Q:FAR[rnd(0,FAR.length-1)],risk:0,atr:0,ign:{},nq:[],facN:0,rcnt:{},rlast:{},hist:{},grid:0,gm:0,cn:"",fin:0};cflag.s0=JSON.parse(JSON.stringify(SU));cflag.m0=JSON.parse(JSON.stringify(SM));CN={fx:0,cn:0,mn:0};PROM=[];EXP=30;ALI=10;ALD={};ALQ=cflag.Q;AM=W[P.find(x=>x[0]==ALQ)[3][0]].slice(0,2);ALK=0;FISC=1;cpl=0;lastMn="";cbuild();arranque();sync();chist();publica(1);clog=cnote("A CNE abre a campanha oficial. Tens 30 dias.");cnext()}
 /* ===== MAPA POR PROVÍNCIA, RESULTADO SEM REPETIÇÃO, ECRÃ DO DIA CURTO ===== */
-/* PALETA ÚNICA: [nome, cor do botão, tom usado em bolinhas e barras, contorno no mapa]. O amarelo escurece para se ver sobre branco.
+/* PALETA ÚNICA: [nome, cor do botão, tom usado no mapa e nas barras]. O amarelo escurece para se ver sobre branco.
    O jogador escolhe uma cor. Cada rival tem a sua preferida (cor, em ADVR) e quem a perder para o jogador fica com a que sobra (o verde).
    Deriva só da cor do jogador: é sempre igual na mesma partida e não precisa de ser guardada. */
-const PCOL=[["Preto","#1b1b1b","#1b1b1b","#fff"],["Vermelho","#d32f2f","#d32f2f","#fff"],["Amarelo","#f2b705","#bd8600","#5e4300"],["Verde","#1fa463","#1fa463","#fff"],["Azul","#1f66d6","#1f66d6","#fff"]];
+const PCOL=[["Preto","#1b1b1b","#1b1b1b"],["Vermelho","#d32f2f","#d32f2f"],["Amarelo","#f2b705","#bd8600"],["Verde","#1fa463","#1fa463"],["Azul","#1f66d6","#1f66d6"]];
 /* cor do jogador na paleta; uma cor antiga fora dela conta como a mais parecida, para nenhum rival a repetir */
 const corMe=()=>{const h=x=>[1,3,5].map(j=>parseInt(x.slice(j,j+2),16)),c=PA&&/^#[0-9a-f]{6}$/i.test(PA[5]||"")?h(PA[5]):h(PCOL[0][1]);let b=0,m=1e9;PCOL.forEach((p,j)=>{const d=h(p[1]).reduce((a,v,z)=>a+(v-c[z])**2,0);if(d<m){m=d;b=j}});return b};
 const corDe=k=>{const m=corMe();if(k=="me")return m;const c=advK(k).cor;return c==m?3:c};
-const pcol=k=>{if(k=="ind")return"#b6bfd0";const j=corDe(k);return k=="me"&&PA&&PA[5]&&PA[5].toLowerCase()!=PCOL[j][1]&&/^#[0-9a-f]{6}$/i.test(PA[5])?PA[5]:PCOL[j][2]},pbor=k=>PCOL[corDe(k)][3];
+const pcol=k=>{if(k=="ind")return"#b6bfd0";const j=corDe(k);return k=="me"&&PA&&PA[5]&&PA[5].toLowerCase()!=PCOL[j][1]&&/^#[0-9a-f]{6}$/i.test(PA[5])?PA[5]:PCOL[j][2]};
 const pnm2=k=>k=="ind"?"Indecisos":k=="me"?esc(PA[0]):advK(k).sg;
 const ORD=n=>n+".º";
 function p5(q){const v=verP(q)||[0,0,0,0,0,0];return ACT.map(k=>({k,v:v[SKS.indexOf(k)]})).sort((a,b)=>b.v-a.v||(a.k=="me"?1:-1))}
 /* os 5 partidos por ordem e, no fim, os indecisos: soma sempre 100 */
 function pct5(L){const u=100-L.reduce((a,x)=>a+x.v,0),A=u>.01?L.concat([{k:"ind",v:u}]):L,f=inteiros(A.map(x=>x.v),100);return A.map((x,j)=>({k:x.k,v:f[j]}))}
 function rowsH(L){const mx=Math.max(...L.map(x=>x.v),1);return'<div class="rb">'+L.map(x=>'<div class="rr'+(x.k=="me"?" me":"")+'"><i class="dt" style="background:'+pcol(x.k)+'"></i><span class="rn">'+pnm2(x.k)+'</span><div class="bar"><i style="width:'+Math.max(3,x.v/mx*100)+"%;background:"+pcol(x.k)+'"></i></div><b>'+String(x.v).replace(".",",")+"%</b></div>").join("")+"</div>"}
-const provBox=q=>"<b>"+q+"</b>"+(EL.ph=="noite"?(verP(q)?rowsH(elRank([q])):'<div class="tag">Por apurar.</div>'):rowsH(pct5(p5(q)))+'<div class="tag">Margem de erro nesta província: ±'+MOEP+" pontos.</div>");
-/* ===== MAPA DE BOLINHAS: fundo neutro; em cada província, as bolinhas repartem-se como a sondagem dessa província =====
-   Mais eleitores, mais bolinhas (até caberem). O lugar dos indecisos fica vazio. */
-const NEUTRO="#e4e9f2",PTS={};
-function bolas(p){const q=p[0];if(PTS[q])return PTS[q];
-const n=MAPD.p[q].match(/-?\d+(\.\d+)?/g).map(Number),V=[];for(let k=0;k<n.length;k+=2)V.push([n[k],n[k+1]]);
-let area=0;V.forEach((a,k)=>{const b=V[(k+1)%V.length];area+=(a[0]*b[1]-b[0]*a[1])/2});area=Math.abs(area);
-const peq=area<700,R=area<300?1.5:peq?2:2.8,N=Math.min(Math.round(20+9*wt(p)),Math.floor(area/(R*R*(peq?5.5:8)))),l=MAPD.l[q],lw=l?q.length*l[2]*.31+R:0;
-/* sorteio fixo por província: as bolinhas não saltam de lugar */
-let sd=[...q].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const rd=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
-const xs=V.map(v=>v[0]),ys=V.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-const bd=(x,y)=>{let m=1e9,d=false;V.forEach((a,k)=>{const b=V[(k+1)%V.length],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy));if((a[1]>y)!=(b[1]>y)&&x<dx*(y-a[1])/dy+a[0])d=!d});return d?m:-1};
-const C=[];for(let k=0;k<1e5&&C.length<900;k++){const x=x0+rd()*(x1-x0),y=y0+rd()*(y1-y0);const m=bd(x,y);if(m<R+.6)continue;if(l&&Math.abs(x-l[0])<lw&&y>l[1]-l[2]-R*.6&&y<l[1]+R+1)continue;C.push([x,y,2.2*m])}
-const O=[];while(O.length<N&&C.length){const b=C.reduce((a,c)=>c[2]>a[2]?c:a);O.push([b[0],b[1]]);C.forEach(c=>c[2]=Math.min(c[2],Math.hypot(c[0]-b[0],c[1]-b[1])))}
-return PTS[q]={R,O}}
-/* cada lugar vai para quem está mais longe da sua parte: as cores ficam misturadas */
-function bolasDe(p){const B=bolas(p),N=B.O.length,c=inteiros(verP(p[0])||[0,0,0,0,0,100],N),d=c.map(()=>0);return{R:B.R,c,L:B.O.map((o,k)=>{let j=-1,m=-1e9;c.forEach((x,z)=>{const g=x*(k+1)/N-d[z];if(d[z]<x&&g>m+1e-9){m=g;j=z}});d[j]++;return[o[0],o[1],SKS[j]||"ind"]})}}
-const bolasSvg=()=>'<g style="pointer-events:none" stroke-width=".5">'+P.map(p=>{const B=bolasDe(p);return B.L.filter(o=>o[2]!="ind").map(o=>'<circle cx="'+o[0].toFixed(1)+'" cy="'+o[1].toFixed(1)+'" r="'+B.R+'" fill="'+pcol(o[2])+'" stroke="'+pbor(o[2])+'" data-b="'+o[2]+'"/>').join("")}).join("")+"</g>";
+const provBox=q=>verP(q)?rowsH(elRank([q])):'<div class="tag">Por apurar.</div>';
+/* quem lidera uma província: e = partido (ou empatados), d = pontos de vantagem. Na campanha usa os mesmos números inteiros que se mostram. */
+function lidera(q){if(!verP(q))return null;const L=EL.ph=="camp"?pct5(p5(q)).filter(x=>x.k!="ind"):p5(q),m=L[0].v,e=L.filter(x=>x.v==m);return{e,d:e.length>1?0:m-L[1].v}}
+/* ===== MAPA: cada província com a cor de quem lidera, mais forte quanto maior a vantagem. Neutro = empate ou por apurar ===== */
+const NEUTRO="#e4e9f2",TONS=[.3,.5,.74,1],tomDe=d=>TONS[d<2.5?0:d<5.5?1:d<10.5?2:3],
+tinta=(c,a)=>"#"+[1,3,5].map(j=>Math.round(255-(255-parseInt(c.slice(j,j+2),16))*a).toString(16).padStart(2,"0")).join(""),
+corProv=q=>{const D=lidera(q);return D&&D.d?tinta(pcol(D.e[0].k),tomDe(D.d)):NEUTRO};
 function mapSvg(camp){
-const pth=(p,k,s)=>'<path data-p="'+k+'" d="'+MAPD.p[p[0]]+'" fill="'+(camp?NEUTRO:SC(pv[p[0]]))+'" stroke="'+(s?"#14295a":camp?"#a9b4c9":"#fff")+'" stroke-width="'+(s?2.6:camp?.8:1)+'" stroke-linejoin="round" style="cursor:pointer"/>';
+const pth=(p,k,s)=>'<path data-p="'+k+'" d="'+MAPD.p[p[0]]+'" fill="'+(camp?corProv(p[0]):SC(pv[p[0]]))+'" stroke="'+(s?"#14295a":"#fff")+'" stroke-width="'+(s?2.6:1)+'" stroke-linejoin="round" style="cursor:pointer"/>';
 let h='<svg viewBox="0 0 '+MAPD.w+" "+MAPD.h+'" role="img" aria-label="Mapa de Angola com as províncias">';
-P.forEach((p,k)=>{if(k!==sel)h+=pth(p,k,0)});if(sel!=null)h+=pth(P[sel],sel,1);if(camp)h+=bolasSvg();
+P.forEach((p,k)=>{if(k!==sel)h+=pth(p,k,0)});if(sel!=null)h+=pth(P[sel],sel,1);
+/* Luanda e Cabinda são pequenas: zona de toque invisível à volta */
+if(camp)["Luanda","Cabinda"].forEach(q=>h+='<path data-p="'+P.findIndex(p=>p[0]==q)+'" class="tq" d="'+MAPD.p[q]+'" fill="none" stroke="#000" stroke-opacity="0" stroke-width="14" style="cursor:pointer;pointer-events:all"/>');
 P.forEach(p=>{const l=MAPD.l[p[0]];if(!l)return;h+='<text x="'+l[0]+'" y="'+l[1]+'" text-anchor="middle" font-size="'+l[2]+'" font-weight="700" '+(camp?'fill="#1b2440" stroke="#fff" stroke-width="1.8"':'fill="#fff" stroke="#1b2440" stroke-width=".6"')+' paint-order="stroke" style="pointer-events:none" font-family="Inter,system-ui,sans-serif">'+p[0]+"</text>"});
 return h+"</svg>"}
-const mapLg=()=>EL.ph=="camp"?'<div class="lg">Toca numa província para ver os partidos.</div>':'<div class="lg mlg">'+ACT.map(k=>"<span>"+dot(pcol(k))+'<em class="mp">'+pnm2(k)+"</em></span>").join("")+'</div><div class="lg">Toca numa província para ver os partidos.</div>';
+const mapLg=()=>'<div class="lg mlg">'+ACT.map(k=>"<span>"+dot(pcol(k))+'<em class="mp">'+pnm2(k)+"</em></span>").join("")+'</div><div class="lg lgv"><span>Vantagem em pontos:</span>'+["1–2","3–5","6–10","11+"].map((x,j)=>'<span><i style="background:'+tinta(pcol("me"),TONS[j])+'"></i>'+x+"</span>").join("")+'<span><i style="background:'+NEUTRO+'"></i>'+(EL.ph=="camp"?"empate":"por apurar")+"</span></div>";
 const DICA='<div class="news">💡 Dica: Luanda pesa muito, mas não chega sozinha. E o que se promete na campanha paga-se no mandato.</div>';
 /* ===== ELEIÇÃO: reflexão → votação → noite eleitoral → reclamações → (segunda volta) → proclamação =====
    EL.f volta · EL.ph fase (camp, refl, voto, noite, recl, neg, fim) · EL.res votos contados · EL.leg ajustes de legitimidade dos eventos

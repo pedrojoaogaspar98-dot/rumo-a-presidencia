@@ -49,9 +49,14 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 ## Cores dos partidos
 - Paleta única: preto, vermelho, amarelo, verde e azul. O azul é novo na criação do partido.
 - O jogador escolhe uma cor e os rivais ficam com as outras quatro, sem repetir: FNR preto, UDA azul, MRA amarelo, BPA vermelho. O rival que perder a cor para o jogador fica com o verde.
-- O amarelo aparece em dourado escuro nas bolinhas e barras, com contorno no mapa.
+- O amarelo aparece em dourado escuro no mapa e nas barras.
 - Jogos guardados mantêm a cor do jogador; os rivais passam para a paleta nova.
-- A legenda do mapa sai da campanha e fica só na noite eleitoral. Tocar numa bolinha mostra o nome do partido.
+
+## Mapa da campanha e da noite eleitoral
+- Cada província tem a cor de quem lidera nela, mais forte quanto maior a vantagem: 1–2, 3–5, 6–10 e 11 ou mais pontos. Cinzento claro é empate ou por apurar.
+- Tocar numa província abre uma janela pequena com o partido da frente, a percentagem e a vantagem em pontos. Tocar em qualquer lugar fecha.
+- As bolinhas saíram: não representavam bem a força nacional de cada partido.
+- A legenda com cores e nomes está sempre por baixo do mapa.
 
 ## Sondagens em janelas
 - "Ver sondagem" abre uma janela no centro do ecrã, só com os partidos e a percentagem de cada um. Os indecisos ficam no fim.

@@ -104,6 +104,14 @@ Os valores estão no objeto `CT`:
 - **Só muda a imagem do topo.** Os cartões ficam claros a qualquer hora, para o texto se ler sempre.
 - **Transição por opacidade**, em camadas sobrepostas, para não piscar.
 
+### Mapa
+- **Províncias pintadas em vez de bolinhas.** As bolinhas eram fiéis dentro de cada província, mas o número por província era 20 mais um pouco pela população, limitado pela área. Luanda tem 26% do peso e tinha 18 de 562. Em 109 de 200 campanhas simuladas, o líder nacional tinha menos bolinhas do que outro.
+- **Quatro tons por vantagem** (`TONS`, `tomDe`): 1–2, 3–5, 6–10 e 11 ou mais pontos. Os limites vêm das vantagens medidas, com mediana de 2 a 4 pontos na primeira volta.
+- **O mapa diz quem lidera onde, não quem ganha o país.** Uma província grande e pouco povoada pinta mais do que Luanda.
+- **Líder e vantagem saem de `lidera`**, com os mesmos números inteiros que a janela mostra.
+- **Na noite eleitoral**, a janela mostra os votos de todos os partidos, porque são resultados e não sondagem.
+- **A legenda voltou à campanha**, porque a lista das sondagens deixou de estar ao lado do mapa.
+
 ### Sondagens
 - **Janelas em vez de um quadro fixo.** "Ver sondagem" abre a lista e tocar num partido abre a janela dele por cima. Pedido do dono: a página ficava longa e rolava até lá abaixo.
 - **A lista só tem partidos e percentagens.** A rejeição, a margem e o resto estão na janela do partido.
@@ -112,7 +120,7 @@ Os valores estão no objeto `CT`:
 ### Cores
 - **Os rivais têm cor preferida:** FNR preto, UDA azul, MRA amarelo, BPA vermelho. O verde é a cor de reserva para quem a perder para o jogador. Assim muda no máximo um rival.
 - **A atribuição calcula-se a partir da cor do jogador** (`corDe`), por isso é estável e não se guarda.
-- **Amarelo escurecido** nas bolinhas e barras, com contorno no mapa, para se ver sobre fundo claro.
+- **Amarelo escurecido** no mapa e nas barras, para se ver sobre fundo claro.
 - **O nome aparece sempre junto da cor**, por causa do daltonismo.
 - **Estilo dos rivais** (por exemplo, "Social e do interior"): é só texto, escrito a partir dos temas de cada um. Não tem efeito nas regras.
 
