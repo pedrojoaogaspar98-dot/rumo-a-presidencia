@@ -46,6 +46,12 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 ## Campanha
 - As respostas e as sugestões de visita aparecem por ordem ao acaso. Os efeitos não mudaram.
 
+## Hora real (só imersão)
+- Relógio de 24 h no topo, com a hora do aparelho do jogador. Atualiza a cada minuto.
+- A imagem do topo muda com a hora: madrugada (0h–5h59), manhã (6h–11h59), tarde (12h–16h59), entardecer (17h–18h59) e noite (19h–23h59).
+- À noite, céu escuro e janelas do Palácio acesas. A passagem entre fases é gradual.
+- Não muda regras e não entra nos jogos guardados.
+
 ## Ecrãs
 - "Cria o teu partido": refeito. Créditos: 11 px, no fundo, com botão Voltar.
 - Modo escuro: opção e cores retiradas. O ecrã de abertura fica escuro, por ser imagem.
