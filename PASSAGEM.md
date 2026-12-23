@@ -153,7 +153,6 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 2. Decidir se a branch passa para a `main`.
 
 **Sugestões, ainda não pedidas**
-- Guardar os testes no repositório (ver armadilhas).
 - Dar margem ao Reformista no Difícil (39%, teto de 40%) e ao Soberanista à primeira volta (5,0%, mínimo de 5%).
 - Guardar o jogo a meio da campanha. Hoje só o mandato se guarda.
 - Mostrar no quadro que a leitura pode ser só ruído quando a mudança cabe na margem de erro.
@@ -164,6 +163,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 **Código**
 - **Ordem do script:** `$` é definido a meio. Código solto que o use antes disso impede o jogo de arrancar. Os toques e o relógio são ligados no fim por isso.
 - **Nomes globais:** está tudo no mesmo espaço e os nomes são curtos. `LEG` já é a legenda do mapa, por isso a legitimidade chama-se `LGT`. Procurar sempre antes de criar um nome.
+- **`id` repetidos:** a página é uma só e um `id` novo pode já existir noutro ecrã. O relógio usou `rel`, que era o relatório do mês, e desfigurou-o. O teste `ecras` avisa se voltar a acontecer no Painel.
 - **Classes CSS repetidas:** `.pt` serve para mais do que uma coisa e chegou a pintar de azul os nomes nas sondagens.
 - **Várias regras para o mesmo elemento:** há CSS antigo por cima do qual se foi escrevendo, muitas vezes com `!important`. Confirmar no ecrã.
 - **Imagens em base64:** há linhas enormes. Cortar as linhas ao pesquisar.
@@ -178,7 +178,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - Os parâmetros da segunda volta (`RN`, `RH`, `TR`) têm muito efeito: quase todas as vitórias passam por ela.
 
 **Testes**
-- Os scripts de teste e de simulação **não estão no repositório**. Ficaram numa pasta temporária da sessão e perdem-se com ela.
+- Os testes e a medição da dificuldade estão em `testes/`. O `README.md` dessa pasta diz como se correm.
 - Pôr o apoio do jogador a 95 nas províncias já não garante a vitória. Para a forçar, usar `FOR.me=60`.
 - O ecrã de observadores (dia 13) prende um teste que carregue sempre no primeiro botão. É preciso carregar em `#obk`.
 - Se um teste mudar o apoio depois de a sondagem sair, no mesmo dia, parece que ela está fora da margem. Não está.

@@ -1,0 +1,6 @@
+// 1500 sondagens publicadas: ficam dentro da margem de erro e abrem com valores plausíveis.
+const L=require('./lib');(async()=>{const{b,p,errs}=await L.abrir();const r=await p.evaluate(()=>{hud=()=>{};let n=0,mx=0,mp=0,dv=0,nac=0,ini=0,inP=[99,0],est=[99,0];for(let g=0;g<150;g++){dif=g%2;sty=g%3;const d=ID[sty];campStart(["T",d[1],d[2],d[3],10,"#1fa463",sty]);if(!iniOk(POLL.n))ini++;inP=[Math.min(inP[0],POLL.n[5]),Math.max(inP[1],POLL.n[5])];est=[Math.min(est[0],...POLL.n.slice(1,5)),Math.max(est[1],...POLL.n.slice(1,5))];
+for(let k=0;k<10;k++){cd=1+k*3;publica();n++;const r=mediaP(q=>shrP(q)),m=mediaP(q=>POLL.p[q]);r.forEach((x,j)=>{mx=Math.max(mx,Math.abs(x-m[j]));dv+=Math.abs(x-m[j])/6;nac=Math.max(nac,Math.abs(POLL.n[j]-m[j]))});P.forEach(p=>{const a=shrP(p[0]);a.forEach((x,j)=>mp=Math.max(mp,Math.abs(x-POLL.p[p[0]][j])))})}}
+return{n,mx,md:dv/n,mp,nac,ini,inP,est,moe:MOE}});await b.close();
+L.ok(r.mx<=r.moe+.6,'desvio nacional '+r.mx.toFixed(1));L.ok(r.mp<=8,'desvio por província '+r.mp.toFixed(1));L.ok(r.nac<=1,'nacional não bate com as províncias: '+r.nac.toFixed(2));L.ok(!r.ini,'sondagem inicial fora do previsto ×'+r.ini);errs.forEach(x=>L.ok(0,x));
+L.fim('sondagens',`desvio médio ${r.md.toFixed(1)}, máximo ${r.mx.toFixed(1)} no país e ${r.mp.toFixed(1)} por província`)})()
