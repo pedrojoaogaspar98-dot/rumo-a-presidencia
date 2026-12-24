@@ -156,7 +156,10 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Um só relógio:** a data e "Faltam X dias para as eleições". Vota-se no dia seguinte ao último da campanha (`DIA_CAL`).
 
 ### Painel
-- **Cartões só com a nota:** "Razoável · 55 ↑", a barra e a verba. A palavra "Desempenho" fica dentro da área e do ministério, onde é explicada. O dono quer menos informação e menos ruído: não acrescentar rótulos a valores que já se percebem.
+- **Leituras fáceis não se explicam.** Regra do dono para o jogo inteiro: nada de rótulos, legendas ou subtítulos que repetem o que o ecrã já mostra. A nota é só "Razoável · 55 ↑" com a barra, sem a palavra "Desempenho" nem a legenda dos níveis.
+- **Rodapé dos indicadores** (`ng`): só aparece se estiver em `NSV` ou disser algo que o título não diz (`nsOk`), como "Neste mandato".
+- **Fica o que não se adivinha:** regras do Fundo Soberano, da revisão do orçamento e do Prestígio, avisos e consequências.
+- **Botões de abrir e fechar** (`fold`): sempre ao centro.
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
