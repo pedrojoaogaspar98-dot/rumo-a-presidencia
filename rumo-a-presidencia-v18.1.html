@@ -570,27 +570,12 @@ body.pty{--bg:#faf1e3;padding-bottom:0;background:var(--bg)}.pty main{padding:0 
 .jeb{flex:0 1 auto;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}.jeb p{margin:2px 0 14px;font-size:14.5px;line-height:1.5;color:#2f3950}.jeb dl{margin:0}.jeb dl>div{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:9px 0;border-top:1px solid #ece4d3;font-size:14px;line-height:1.35}.jeb dt{font-weight:600;color:#3f6b4f}.jeb .ri dt{color:#96543c}.jeb dd{margin:0;color:#1b2440}
 .je button{flex:none;width:100%;min-height:48px;margin:14px 0 0;padding:0 14px;border:0;border-radius:14px;background:#14295a;color:#fff;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.je button:focus-visible,.jeh i:focus-visible{outline:2px solid #c9a24a;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.jan{animation:none}}
-/* MANDATO: topo com unidade por extenso e textos curtos ao centro */
+/* MANDATO: topo com a unidade por extenso; o cartão alarga se o valor não couber */
 #top .tp{grid-template-columns:minmax(max-content,1.42fr) minmax(0,.9fr) minmax(0,1.05fr)!important}#top .r2{flex-direction:column!important;align-items:center!important;gap:1px!important;margin-top:7px!important}
 #top .r1 b,#top .r2 b{white-space:nowrap!important;overflow-wrap:normal!important}
 @media(max-width:375px){#top .r1 b{font-size:12.5px!important;letter-spacing:-.02em}#top .un{margin-left:2px!important}}
-@media(max-width:345px){#top .r1 b{font-size:11.5px!important}}
-:is(#pn,#dt,#mi,#mw,#mn,#vb,#ocd,#phd,#gen){text-align:center}
-:is(#pn,#dt,#mi,#mw,#mn,#vb,#ocd,#phd) :is(h1,h2,.tag,.sec2,.gt,.gi,.eb,.st3,.gl,.gp):not([style*="text-align:left"]){text-align:center}
-:is(#pn,#dt,#mi,#mw,#vb,#ocd) :is(.news,.agv span,.ci,.gb .fb,.hb){text-align:left}
-.eb::after{margin-left:auto;margin-right:auto}
-.sth{justify-content:center;text-align:center}
-#dt .bk,#mi .bk{display:block;width:fit-content;margin-right:auto}
-.mcd{position:relative}.mcd .dn{flex:1;text-align:center}.mcd>svg{position:absolute;right:14px;top:16px}.mcd .nm2{display:block;padding:0 26px}
-.pc,.nc{text-align:center}.nc .nh{justify-content:center}.mest .st2,.mest{text-align:center}
-.ng .nc{overflow:visible;min-width:min-content}
-.pg .ph>b{text-align:left}
-#gab .agv span:only-child{flex:1;text-align:center!important}
-#sub,#mvt,#nota,#box>.tag,#opp .tag,#opp small{text-align:center!important}
-.ht3{text-align:center}.ht3 b{letter-spacing:.12em!important}
-.mb{display:block!important;text-align:center;line-height:1.35}.mb .mbl{line-height:1.35!important}.mb .mbl::after{margin:0 5px 0 6px!important}.mb .mbc,.mb .mbt{display:inline!important;padding:0!important}
-@media(max-width:345px){.nc .nh svg{display:none}.nc .nh span{white-space:normal}.pophd{padding-left:6px!important;padding-right:6px!important;gap:4px!important}.pophd small{letter-spacing:.02em!important}.hb{padding:12px!important;gap:6px!important}.ht3 b{letter-spacing:.06em!important}}
-/* fim mandato */
+.ng .nc{min-width:min-content}.nc .nh{width:0;min-width:100%}
+.mb{display:block!important;text-align:left;line-height:1.35}.mb .mbl{line-height:1.35!important}.mb .mbl::after{margin:0 5px 0 6px!important}.mb .mbc,.mb .mbt{display:inline!important;padding:0!important}
 </style>
 </head>
 <body>
@@ -2205,7 +2190,7 @@ A.forEach((a,j)=>{const m=a[7],g=m=="f"?gf:m=="i"?gi:m=="s"?gs:m=="w"?gw:m=="x"?
 function dgData(k){const A=DAD[k];if(!A)return"";const d=dg(k);if(!d.x)d.x=A.map(a=>a[1]);const IC=["pul","prod","vot","bal","res"];return ng(A.map((a,j)=>[a[0].toUpperCase(),(+d.x[j]).toFixed(a[2]).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g," "),a[3],a[4],IC[j%5]]))}
 const arM=k=>i<1||!snapS||snapS[k]==null?arH(sgn(pred(k))):arw(s[k],snapS[k]);
 const mEst=k=>{const n=NMX[k],v=n?dgSt(k):s[k],x=E5(v);return '<div class="mest"><div class="st2" style="color:'+x[1]+'">'+eT(v)+' '+(n?arN(k):arM(k))+'</div>'+bar2(v,x[1],1)+'</div>'};
-const mTop=k=>{const vo=vOGE(k);return vo!="—"?'<div class="tag" style="margin:4px 0 12px">Verba '+vo+"</div>":""};
+const mTop=k=>{const vo=vOGE(k);return vo!="—"?'<div class="tag" style="text-align:left;margin:4px 0 12px">Verba '+vo+"</div>":""};
 function dgAudBtn(k){if(!DGD[k])return"";const q=audPq(k);if(q)return'<div class="news">'+q+"</div>";return '<button class="gh" data-dg="au" data-k="'+k+'"'+""+'>Mandar auditar este ministério<small>'+("Desperdício −"+String(audEf()).replace(".",",")+" pontos em 3 meses · "+polTx(-3))+'</small></button>'}
 const DGS={sa:"Stock de medicamentos a acabar",ed:"Livros e material escolar a acabar",de:"Combustível e munições a acabar",in:"Viaturas paradas por falta de combustível",ag:"Sementes e adubos a acabar"};
 const dgStk=k=>DGS[k]||(DGD[k][1]+" a faltar"),dgAli=k=>DGD[k][3].replace(/ \(.*\)/,"")+" em falta";

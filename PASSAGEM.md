@@ -52,7 +52,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: unidades, relatório, promessa e textos do mandato; teste `apresentacao` |
+| o mais recente da branch | Só na branch: texto do mandato outra vez à esquerda |
+| `2add615` | Só na branch: unidades, relatório, promessa e textos do mandato; teste `apresentacao` |
 | `79442b2` | Só na branch: leituras fáceis sem explicação; botões ao centro |
 | `30daa69` | Só na branch: cartões do Painel sem "Desempenho" |
 | `f634bb7` | Só na branch: dólares, milhares, meses e registo das correções |
@@ -163,7 +164,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Rodapé dos indicadores** (`ng`): só aparece se estiver em `NSV` ou disser algo que o título não diz (`nsOk`), como "Neste mandato".
 - **Fica o que não se adivinha:** regras do Fundo Soberano, da revisão do orçamento e do Prestígio, avisos e consequências.
 - **Botões de abrir e fechar** (`fold`): sempre ao centro, e o nome diz o que abrem ("Destino da verba", nunca "Ver para onde vai").
-- **Texto curto ao centro** quando à direita só há vazio. Ficam à esquerda os parágrafos e as linhas com nome de um lado e valor do outro.
+- **Texto alinhado à esquerda em todo o mandato; ao centro só os botões.** Centrar os textos foi tentado e o dono mandou desfazer: mudava a cara do jogo. Não repetir.
 - **Dinheiro: só `money()` o escreve.** "US$ 3,20 mil milhões", "US$ 157,9 mil milhões", "US$ 202 milhões/mês". Duas casas até 100 mil milhões, uma daí para cima. Nunca "M" nem "mil M". Petróleo: `barril()`, "US$ 78,4/barril".
 - **Indicadores:** valor e unidade na mesma linha; se não couber, o cartão alarga.
 - **Faixa dos ministérios:** texto inteiro, em várias linhas se for preciso. Já não desliza.
@@ -367,5 +368,6 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 **Testes**
 - Os testes e a medição da dificuldade estão em `testes/`. O `README.md` dessa pasta diz como se correm.
 - Pôr o apoio do jogador a 95 nas províncias já não garante a vitória. Para a forçar, usar `FOR.me=60`.
+- **`largura` falha por acaso cerca de 1 vez em 20**, com "não chegou ao mandato: ?". O teste força uma segunda volta ganha por 1 ponto, e a auditoria ou a recontagem podem virá-la. Repetir esse tamanho; se passar, não é erro.
 - O ecrã de observadores (dia 13) prende um teste que carregue sempre no primeiro botão. É preciso carregar em `#obk`.
 - Se um teste mudar o apoio depois de a sondagem sair, no mesmo dia, parece que ela está fora da margem. Não está.

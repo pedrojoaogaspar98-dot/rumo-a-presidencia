@@ -113,7 +113,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Relatório do mês: saldo inicial, entradas, pagamentos, reserva, Fundo Soberano e saldo final.
 - Promessa com meta, ponto atual, prazo e o que custa falhar. Aparece logo no primeiro dia.
 - O aviso "país a piorar" diz em quê. A ajuda entre ministérios e os botões de verba têm texto novo.
-- Textos curtos ao centro. Regras e valores iguais.
+- Alinhamento, regras e valores iguais.
 
 ## v18.1
 - A Marginal substitui a savana na campanha e na faixa fina do Painel. Regras, textos e calibração iguais.
