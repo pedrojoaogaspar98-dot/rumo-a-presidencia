@@ -1,7 +1,9 @@
 // Interação básica: cartões de estilo, ver sondagem, substituir um cargo, resolver uma crise e cartões do Painel.
 const L=require('./lib');(async()=>{const{b,p,errs}=await L.abrir();await L.partido(p);
-const st=()=>p.$$eval('.pte button',a=>a.map(x=>getComputedStyle(x.querySelector('ul')).display!='none').join());
-L.ok(await st()=='false,false,false','detalhes do estilo abertos à partida');await p.click('.pte button:nth-child(2)');L.ok(await st()=='false,true,false','tocar no estilo não abre os detalhes');await p.click('.pte button:nth-child(2)');L.ok(await st()=='false,false,false','tocar outra vez não fecha');
+// estilo: a janela abre sem mexer na página, só o botão confirma, e cada texto fica sem números
+const es=()=>p.evaluate(()=>[!!$('esj'),[...document.querySelectorAll('.pte button')].findIndex(x=>x.classList.contains('on')),sty,scrollY,$('go').getBoundingClientRect().top].join());const e0=await es();
+for(const fecha of[()=>p.click('#esj [data-x]'),()=>p.touchscreen?p.mouse.click(4,4):0,()=>p.keyboard.press('Escape')]){await p.click('.pte button:nth-child(2)');L.ok(await es()==e0.replace('false','true'),'tocar no estilo não abre a janela, muda a escolha ou mexe a página: '+await es());L.ok(!/\d|%/.test(await p.innerText('#esj')),'a janela do estilo mostra números');await fecha();L.ok(await es()==e0,'fechar a janela mudou a escolha')}
+for(const k of[3,2]){await p.click(`.pte button:nth-child(${k})`);k==3?await p.click('#esj [data-sim]'):(await p.focus('#esj [data-sim]'),await p.keyboard.press('Enter'));L.ok((await es()).startsWith(`false,${k-1},${k-1},`),'confirmar não escolhe o estilo '+k)}
 await p.click('#go');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#box [data-k]').click());await p.waitForTimeout(900);const y0=await p.evaluate(()=>scrollY);await p.click('[data-vsd]');
 const ja=()=>p.evaluate(()=>[!!$('sdj'),!!$('qdr')].join());
 L.ok(await ja()=='true,false','"Ver sondagem" não abre a lista');L.ok(await p.evaluate(()=>scrollY)==y0,'"Ver sondagem" ainda faz a página rolar');

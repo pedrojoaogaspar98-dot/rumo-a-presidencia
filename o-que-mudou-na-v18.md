@@ -98,9 +98,12 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Não muda regras e não entra nos jogos guardados.
 
 ## Ecrãs
-- "Cria o teu partido": refeito. Créditos: 11 px, no fundo, com botão Voltar.
+- "Cria o teu partido": refeito, com fundo de areia e samakaka. Tocar num estilo abre uma janela com o retrato, a força e o risco, sem números. O ecrã seguinte tem o botão "Continuar". Créditos: 11 px, no fundo, com botão Voltar.
 - Modo escuro: opção e cores retiradas. O ecrã de abertura fica escuro, por ser imagem.
 - Relatório do mês: linha nova "Estilo do partido", com os números. Finanças: nota do efeito nos impostos e no petróleo.
+
+## Textos
+- Auditoria ortográfica e gramatical em português de Portugal: brasileirismos, grafias antigas e concordâncias corrigidos. Sem efeito nas regras.
 
 ## v18.1
 - A Marginal substitui a savana na campanha e na faixa fina do Painel. Regras, textos e calibração iguais.

@@ -1,6 +1,6 @@
 # Passagem de trabalho: Rumo à Presidência
 
-Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
+Atualizado a 24 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
 
 ## 1. Estado atual
 
@@ -27,6 +27,8 @@ Atualizado a 23 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Nomes de pessoas | **Proibidos no jogo**. Só cargos, ministérios, partidos e instituições. O autor fica nos créditos |
 | Alvo da boa campanha | **Aplica-se a quem segue o aviso.** Hoje esse jogador ganha 96% em Normal e 67% em Difícil, acima do alvo. Só se recalibra depois do teste humano |
 | Normal atento em 98% | **Aceite** |
+| Página "Cria o teu partido" nova | **Aprovada pelo dono e aplicada na branch** (24 de dezembro). Regras na secção 4, Criação do partido |
+| Auditoria ortográfica | **Feita na branch**: correções claras aplicadas, dúvidas à espera do dono (secção 6) |
 | Junção à `main` | **Não autorizada** |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
 | Governação | **Adiada**. Não se toca |
@@ -50,7 +52,9 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: camada de apresentação, prazos escalonados e teste `largura` |
+| o mais recente da branch | Só na branch: página de criação do partido e auditoria ortográfica |
+| `26a8b7b` | Só na branch: botões de "Onde vais hoje?" mais limpos |
+| `3638e00` | Só na branch: camada de apresentação, prazos escalonados e teste `largura` |
 | `f39326d` | Só na branch: sistema reativo dos rivais, avisos, voto útil, estilos e testes novos |
 | `7a5ab66` | Só na branch: prazo do evento "Província a deslizar" |
 | `d0c9cd1` | Só na branch: pesos do Censo 2024 |
@@ -149,6 +153,17 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Vantagem no mapa por palavras** (`VANT`): muito curta, curta, clara, larga. Os degraus são os mesmos.
 - **Partidos por extenso nas frases** (`oP`, `doP`); a sigla fica para tabelas, legenda e a linha "Relação". `emQ` e `deQ` dão a preposição certa de cada província.
 - **Um só relógio:** a data e "Faltam X dias para as eleições". Vota-se no dia seguinte ao último da campanha (`DIA_CAL`).
+
+### Criação do partido
+- **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
+- **Fundo:** areia com samakaka gasta, como estampada à mão, mais fraca em cima e mais forte nas margens. O dono rejeitou o mapa de Angola e um padrão forte.
+- **Estilo:** tocar abre uma janela com retrato, força e risco, sem números. Só o botão "Escolher este estilo" muda a escolha. Escolhido: letra forte e moldura dourada, sem seta nem visto.
+- **Nome do terceiro estilo:** "Soberanista e de Estado". "De ordem" foi um engano.
+- **Nível:** interruptor Normal/Difícil com uma frase por baixo (`LV`).
+- **Botões:** "Começar a campanha" na criação, "Continuar" na apresentação dos partidos.
+
+### Língua
+- Português de Portugal com o Acordo de 1990 (setor, tática, receção). Evitar brasileirismos.
 
 ### Hora real
 - **Só visual.** Não entra nas regras nem nos jogos guardados.
@@ -289,6 +304,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 4. Dizer se as alterações da branch vão para a `main`.
 5. Dizer o que quer na governação, que está adiada.
 
+6. Decidir as dúvidas de língua: meses com minúscula, "Chance", "3.000", "US$", "YoY", "Hackers", "Visitar cimeira".
+
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
 - Guardar o jogo a meio da campanha. Hoje só o mandato se guarda.
@@ -316,6 +333,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 - **Largura no telemóvel:** `scrollWidth <= innerWidth` engana em emulação móvel, porque a página afasta e `innerWidth` cresce com ela. Comparar com a largura do aparelho, como faz `largura.js`.
 - **Nome do partido:** até 24 letras, escolhido pelo jogador. Nunca `nowrap` com reticências; deixar partir a linha.
+
+- **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.
