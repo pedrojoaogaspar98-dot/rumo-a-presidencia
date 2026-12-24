@@ -28,7 +28,7 @@ Atualizado a 24 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Alvo da boa campanha | **Aplica-se a quem segue o aviso.** Hoje esse jogador ganha 96% em Normal e 67% em Difícil, acima do alvo. Só se recalibra depois do teste humano |
 | Normal atento em 98% | **Aceite** |
 | Página "Cria o teu partido" nova | **Aprovada pelo dono e aplicada na branch** (24 de dezembro). Regras na secção 4, Criação do partido |
-| Auditoria ortográfica | **Feita na branch**: correções claras aplicadas, dúvidas à espera do dono (secção 6) |
+| Auditoria ortográfica | **Feita na branch**, com as dúvidas decididas pelo dono. Lista completa em `correcoes-de-lingua.md` |
 | Junção à `main` | **Não autorizada** |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
 | Governação | **Adiada**. Não se toca |
@@ -52,7 +52,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: página de criação do partido e auditoria ortográfica |
+| o mais recente da branch | Só na branch: dólares, milhares, meses e registo das correções |
+| `685f842` | Só na branch: página de criação do partido e auditoria ortográfica |
 | `26a8b7b` | Só na branch: botões de "Onde vais hoje?" mais limpos |
 | `3638e00` | Só na branch: camada de apresentação, prazos escalonados e teste `largura` |
 | `f39326d` | Só na branch: sistema reativo dos rivais, avisos, voto útil, estilos e testes novos |
@@ -164,6 +165,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 
 ### Língua
 - Português de Portugal com o Acordo de 1990 (setor, tática, receção). Evitar brasileirismos.
+- Meses e dias da semana com minúscula, salvo no início da frase. Dólares sempre "US$ 60 milhões". Milhares com espaço: "3 000". Nos dois casos o espaço é não separável (U+00A0).
 
 ### Hora real
 - **Só visual.** Não entra nas regras nem nos jogos guardados.
@@ -303,8 +305,6 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
 5. Dizer o que quer na governação, que está adiada.
-
-6. Decidir as dúvidas de língua: meses com minúscula, "Chance", "3.000", "US$", "YoY", "Hackers", "Visitar cimeira".
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
