@@ -155,6 +155,9 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Partidos por extenso nas frases** (`oP`, `doP`); a sigla fica para tabelas, legenda e a linha "Relação". `emQ` e `deQ` dão a preposição certa de cada província.
 - **Um só relógio:** a data e "Faltam X dias para as eleições". Vota-se no dia seguinte ao último da campanha (`DIA_CAL`).
 
+### Painel
+- **Cartões só com a nota:** "Razoável · 55 ↑", a barra e a verba. A palavra "Desempenho" fica dentro da área e do ministério, onde é explicada. O dono quer menos informação e menos ruído: não acrescentar rótulos a valores que já se percebem.
+
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
 - **Fundo:** areia com samakaka gasta, como estampada à mão, mais fraca em cima e mais forte nas margens. O dono rejeitou o mapa de Angola e um padrão forte.

@@ -99,6 +99,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 
 ## Ecrãs
 - "Cria o teu partido": refeito, com fundo de areia e samakaka. Tocar num estilo abre uma janela com o retrato, a força e o risco, sem números. O ecrã seguinte tem o botão "Continuar". Créditos: 11 px, no fundo, com botão Voltar.
+- Painel: os cartões mostram só a nota ("Razoável · 55"), sem a palavra "Desempenho".
 - Modo escuro: opção e cores retiradas. O ecrã de abertura fica escuro, por ser imagem.
 - Relatório do mês: linha nova "Estilo do partido", com os números. Finanças: nota do efeito nos impostos e no petróleo.
 
