@@ -52,7 +52,10 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: dólares, milhares, meses e registo das correções |
+| o mais recente da branch | Só na branch: unidades, relatório, promessa e textos do mandato; teste `apresentacao` |
+| `79442b2` | Só na branch: leituras fáceis sem explicação; botões ao centro |
+| `30daa69` | Só na branch: cartões do Painel sem "Desempenho" |
+| `f634bb7` | Só na branch: dólares, milhares, meses e registo das correções |
 | `685f842` | Só na branch: página de criação do partido e auditoria ortográfica |
 | `26a8b7b` | Só na branch: botões de "Onde vais hoje?" mais limpos |
 | `3638e00` | Só na branch: camada de apresentação, prazos escalonados e teste `largura` |
@@ -159,7 +162,13 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Leituras fáceis não se explicam.** Regra do dono para o jogo inteiro: nada de rótulos, legendas ou subtítulos que repetem o que o ecrã já mostra. A nota é só "Razoável · 55 ↑" com a barra, sem a palavra "Desempenho" nem a legenda dos níveis.
 - **Rodapé dos indicadores** (`ng`): só aparece se estiver em `NSV` ou disser algo que o título não diz (`nsOk`), como "Neste mandato".
 - **Fica o que não se adivinha:** regras do Fundo Soberano, da revisão do orçamento e do Prestígio, avisos e consequências.
-- **Botões de abrir e fechar** (`fold`): sempre ao centro.
+- **Botões de abrir e fechar** (`fold`): sempre ao centro, e o nome diz o que abrem ("Destino da verba", nunca "Ver para onde vai").
+- **Texto curto ao centro** quando à direita só há vazio. Ficam à esquerda os parágrafos e as linhas com nome de um lado e valor do outro.
+- **Dinheiro: só `money()` o escreve.** "US$ 3,20 mil milhões", "US$ 157,9 mil milhões", "US$ 202 milhões/mês". Duas casas até 100 mil milhões, uma daí para cima. Nunca "M" nem "mil M". Petróleo: `barril()`, "US$ 78,4/barril".
+- **Indicadores:** valor e unidade na mesma linha; se não couber, o cartão alarga.
+- **Faixa dos ministérios:** texto inteiro, em várias linhas se for preciso. Já não desliza.
+- **Relatório do mês:** do saldo inicial ao saldo final, com todas as parcelas (`RB.t`, `RB.u` reserva, `RB.f` Fundo). Em janeiro não entra receita: é regra do jogo (`buildSch`), não erro.
+- **Promessa** (`prmTx`): texto, meta, ponto atual, prazo e custo. Falhar custa **Prestígio**, não aprovação. `prmCt` repete a conta de `prmChk`: se uma mudar, muda a outra.
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
@@ -339,6 +348,9 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 - **Largura no telemóvel:** `scrollWidth <= innerWidth` engana em emulação móvel, porque a página afasta e `innerWidth` cresce com ela. Comparar com a largura do aparelho, como faz `largura.js`.
 - **Nome do partido:** até 24 letras, escolhido pelo jogador. Nunca `nowrap` com reticências; deixar partir a linha.
+
+- **Capturas de página inteira enganam:** com `fullPage: true`, a barra de baixo aparece a meio da página. Capturar só o que se vê no ecrã.
+- **A promessa escolhe-se depois de o Painel estar desenhado:** é preciso `renderPn()` a seguir, ou o Gabinete não a mostra no primeiro dia.
 
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 

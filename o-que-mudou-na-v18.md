@@ -107,5 +107,13 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 ## Textos
 - Auditoria ortográfica e gramatical em português de Portugal: brasileirismos, grafias antigas e concordâncias corrigidos. Sem efeito nas regras.
 
+## Mandato: unidades e textos
+- Dinheiro com um só formato em todo o jogo: "US$ 3,20 mil milhões", "US$ 202 milhões/mês", "US$ 78,4/barril".
+- Indicadores com valor e unidade na mesma linha. Faixa dos ministérios com o texto inteiro.
+- Relatório do mês: saldo inicial, entradas, pagamentos, reserva, Fundo Soberano e saldo final.
+- Promessa com meta, ponto atual, prazo e o que custa falhar. Aparece logo no primeiro dia.
+- O aviso "país a piorar" diz em quê. A ajuda entre ministérios e os botões de verba têm texto novo.
+- Textos curtos ao centro. Regras e valores iguais.
+
 ## v18.1
 - A Marginal substitui a savana na campanha e na faixa fina do Painel. Regras, textos e calibração iguais.
