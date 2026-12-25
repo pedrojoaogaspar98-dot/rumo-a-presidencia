@@ -43,7 +43,7 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | `observadores.js` | Legitimidade conforme os observadores convidados |
 | `mandato.js` | 16 meses de mandato sem parar nem dar erros |
 | `orcamento.js` | Proposta em outubro, votação com 65, 50 e 30 de apoio, promulgação, receita de janeiro, gravar a meio e não propor |
-| `auditoria.js` | Sem custos à vista antes, dinheiro e dia no arranque, Prestígio de cada resultado, abafar, falha que não se nota, risco acumulado de escândalo, desculpa e silêncio nos meses seguintes, e uma auditoria inteira |
+| `auditoria.js` | Sem custos à vista antes, dinheiro e dia no arranque, Prestígio de cada resultado, abafar, falha que não se nota, a Economia, risco acumulado de escândalo, desculpa e silêncio nos meses seguintes, e uma auditoria inteira |
 | `discursos.js` | Cada discurso abre só nas suas datas |
 | `apresentacao.js` | A 320 px, em todos os separadores e ministérios: barra fixa no fundo, valor e unidade na mesma linha, faixa com o texto inteiro, dinheiro com um só formato, milhares que não partem, promessa e avisos completos |
 | `ecras.js` | Estilos, janelas da sondagem, substituição de cargo, crise e cartões do Painel |

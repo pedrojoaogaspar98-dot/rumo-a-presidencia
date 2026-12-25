@@ -1,6 +1,6 @@
 // Auditoria: nada de custos antes, dinheiro e dia no arranque, cada resultado com o seu Prestígio, abafar, falhar e desculpa.
 const L=require('./lib');(async()=>{const{b,p,errs}=await L.abrir();await L.partido(p);await p.click('#go');L.ok(await L.ateMandato(p),'não chegou ao mandato');
-await p.evaluate(()=>{window.Z=()=>{pend=[];AUD=null;AUR={};AUP={};OFN={};GRT={};ABF=[];AUL={};ESC={};EXL={};AD={};DLV={};OKX={};PXP=[];TB=[];mv=null;prm=null;MVAN=0;i=4;initDays();SCH=[{k:'mk',d:1,hid:1,done:1}];dyUsed=0;tes=3;rsv=15;pres=50;cap=3;op=30;OAP=65;MLOG=[];M.forEach(m=>{s[m[0]]=60;Object.assign(MN[m[0]],{c:70,l:60,g:70});delete DG[m[0]];if(DGD[m[0]])dg(m[0])});gs='tabs';BUSY=0};
+await p.evaluate(()=>{window.Z=()=>{pend=[];AUD=null;AUR={};AUP={};OFN={};GRT={};AUM={};ABF=[];AUL={};ESC={};EXL={};AD={};DLV={};OKX={};PXP=[];TB=[];mv=null;prm=null;MVAN=0;i=4;initDays();SCH=[{k:'mk',d:1,hid:1,done:1}];dyUsed=0;tes=3;rsv=15;pres=50;cap=3;op=30;OAP=65;MLOG=[];M.forEach(m=>{s[m[0]]=60;Object.assign(MN[m[0]],{c:70,l:60,g:70});delete DG[m[0]];if(DGD[m[0]])dg(m[0])});gs='tabs';BUSY=0};
 window.fecha=q=>{const e={k:'dec',t:'au',d:dy,st:0,hid:1};const m=Math.random;Math.random=()=>q;armDec(e,dy);Math.random=m;showAud(e);return e};
 window.op_=(x)=>{const y=document.querySelector('#box [data-au="'+x+'"]');if(!y)throw Error('sem botão '+x+': '+box.innerText);y.click()};
 window.lanca=(k,t)=>{Z();Object.assign(MN[k],t);if(!dgAud(k))throw Error('não arrancou')}});
@@ -46,9 +46,17 @@ L.ok(K.join()=='5,12,29,17','risco acumulado: '+K);
 const O=await E(()=>{const o={},m=Math.random,corre=(nome,dl)=>{const T=nome=='OFN'?OFN:GRT;T.sa=i;const i0=i,s0=s.sa;if(dl)DLV.sa={t:'x',c:.1,ef:5,st:'c',m:5,mo:1};let n=0,lg='';for(let a=1;a<=7;a++){i=i0+a;SCH=[];MLOG=[];Math.random=()=>.5;auMes();Math.random=m;SCH.filter(e=>e.k=='aud').forEach(e=>{n++;auEv(e,dy);lg+=MLOG.map(x=>x.t).join()})}i=i0;return{n,s:+(s.sa-s0).toFixed(2),m:dl&&DLV.sa.m,fica:T.sa,num:/Prestígio|[+−]\d/.test(lg)}};
 Z();o.a=corre('OFN');Z();o.b=corre('OFN',1);Z();o.c=corre('GRT');Z();o.d=corre('GRT',1);return o});
 L.ok(JSON.stringify([O.a.n,O.a.s,O.b.m,O.b.s,O.c.n,O.c.s,O.d.m])=='[3,-3,8,0,2,2,3]'&&![O.a,O.b,O.c,O.d].some(x=>x.fica!=null||x.num),'silêncio e desculpa: '+JSON.stringify(O));
+// Economia: sem verba própria, custo fixo e os mesmos resultados dos outros
+const Q=await E(()=>{const o={};Z();openMi('ec','gab');o.bt=!!$('mi').querySelector('[data-dg="au"]');const t=tes;lanca('ec',{});o.c=+(t-tes).toFixed(4);fecha(.1);
+lanca('ec',{g:30});fecha(.1);o.cT=AUD.res;op_('a');o.dem=[pres,EXL.ec];
+lanca('ec',{g:30});fecha(.1);op_('b');o.ab=[MN.ec.g>=35,ABF.length];auEv({y:'v',j:ABF[0].id},dy);o.vz=EXL.ec;
+lanca('ec',{g:30});ESC.ec=i;fecha(.99);o.pT=AUD.res;op_('x');
+lanca('ec',{c:40,l:45,g:80});fecha(.1);o.dT=AUD.res;op_('x');o.dp=pres;o.rel=auRel();const s0=s.ec,i0=i;for(let a=1;a<=5;a++){i=i0+a;SCH=[];auMes()}i=i0;o.s=s.ec-s0;o.am=Object.keys(AUM).length;
+lanca('ec',{c:85,l:85,g:80});fecha(.1);o.nT=AUD.res;op_('s');o.np=pres;return o});
+L.ok(Q.bt&&Q.c==.025,'Economia, botão e custo: '+JSON.stringify([Q.bt,Q.c]));L.ok([Q.cT,Q.pT,Q.dT,Q.nT].join()=='c,p,d,n'&&Q.dem[0]==58&&Q.dem[1]!=null&&Q.ab.join()=='true,1'&&Q.vz!=null&&Q.dp==48&&Q.s==3&&Q.am==0&&Q.np==45&&/Economia/.test(Q.rel)&&!/undefined|NaN/.test(Q.rel),'Economia, resultados: '+JSON.stringify(Q));
 // gravar e carregar com auditoria em curso; jogo antigo sem os campos
-const G=await E(()=>{lanca('ob',{g:30});ABF=[{k:'sa',t:'x',id:1,f:0}];const k=()=>JSON.stringify([AUD,AUR,AUP,OFN,GRT,ABF]),x=k();save();load();const ig=x==k();const d=JSON.parse(localStorage.rp_save);['AUD','AUR','AUP','OFN','GRT','ABF'].forEach(q=>delete d[q]);d.DG.sa={...dg('sa'),au:2,ae:.03};localStorage.rp_save=JSON.stringify(d);const l=load();dgMonth();return{ig,l,v:k(),au:dg('sa').au}});
-L.ok(G.ig,'gravar e carregar perde a auditoria');L.ok(G.l&&G.v=='[null,{},{},{},{},[]]'&&G.au==1,'jogo antigo: '+JSON.stringify(G));
+const G=await E(()=>{lanca('ob',{g:30});ABF=[{k:'sa',t:'x',id:1,f:0}];const k=()=>JSON.stringify([AUD,AUR,AUP,OFN,GRT,AUM,ABF]),x=k();save();load();const ig=x==k();const d=JSON.parse(localStorage.rp_save);['AUD','AUR','AUP','OFN','GRT','AUM','ABF'].forEach(q=>delete d[q]);d.DG.sa={...dg('sa'),au:2,ae:.03};localStorage.rp_save=JSON.stringify(d);const l=load();dgMonth();return{ig,l,v:k(),au:dg('sa').au}});
+L.ok(G.ig,'gravar e carregar perde a auditoria');L.ok(G.l&&G.v=='[null,{},{},{},{},{},[]]'&&G.au==1,'jogo antigo: '+JSON.stringify(G));
 // uma auditoria inteira a jogar, dia a dia, até ao resultado
 const J=await E(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));Z();newMonth();MN.sa.l=60;dgAud('sa');const i0=i;let vis=[],n=0;for(;n<2500&&AUD;n++){await w(4);op=20;mc=0;OCUP='';pres=Math.max(pres,40);if($('pzu')){$('pzu').click();continue}if(BUSY)continue;if(pend.length){const q=document.querySelector('#box [data-au]');if(q){vis.push(box.innerText);q.click();continue}pend=[];SCH.forEach(e=>{if(e.k=='dec'&&e.st==1)e.st=2});continue}const dm=diasM(i);dy<dm?goTo(dy+1):fechar()}
 return{n,meses:i-i0,vis,fim:!AUD}});

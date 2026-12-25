@@ -194,6 +194,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
   - **Calar** (`OFN`): ofendido 6 meses. No 1.º, no 3.º e no 5.º, a entrega atrasa um mês ou o ministério desce 1. Em cada mês, 5% de hipótese de se demitir.
 - **A equipa falhou e havia corrupção:** ecrã e registo iguais aos de "nada". O jogador não sabe. O escândalo, se vier, custa mais 5.
 - **Risco mensal de escândalo de um corrupto:** 1,5% se nunca foi auditado; depois de uma auditoria falhada, começa em 1,5% e sobe 0,25 por mês, até 4% (5%, 12% e 29% acumulados em 3, 6 e 12 meses). A regra antiga era 20% fixo, ou seja, 93% num ano. As duas desceram juntas: se só uma descesse, falhar uma auditoria protegia o corrupto.
+- **Economia:** custa sempre US$ 25 milhões, o meio da escala dos outros, porque não tem verba e o desvio possível é o mesmo (US$ 300 milhões). Tem os mesmos resultados. O desperdício conta-se só por quem a dirige; no desleixo, o desempenho sobe 1 por mês durante 3 meses; o relatório avisa dos contratos caros, sem valor.
 - **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
 - **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
 
@@ -388,7 +389,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 
-- **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`), por isso ainda não pode ser auditada, mas o ministro pode ser corrupto. Finanças e Petróleo podem. Confirmar `DGD[k]` antes.
+- **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`). A auditoria trata-a à parte (`auW`, `AUV.ec`, `AUM`). Confirmar `DGD[k]` antes de usar `dg`.
 - **Passos do Orçamento anual na agenda:** `schedDecs` guarda só a letra `q` (`p` proposta, `v` votação, `i` promulgação) e `armDec` vai buscar o ecrã a `OGF`. Uma decisão nova sem marca cai em `ogeEv` ("pedido de explicações"): foi este o defeito que escondeu a votação desde o início.
 - **`AU` é o som.** A auditoria usa `AUV`.
 - **`pagaG` vai à Reserva sem perguntar.** Usa-se nas visitas, no Conselho e no reforço às tropas. O dono decidiu que nas crises o dinheiro sai na escolha e que o jogo pergunta antes de ir à Reserva: não usar `pagaG` tal como está.

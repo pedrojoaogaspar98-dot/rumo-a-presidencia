@@ -124,6 +124,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - O ministro reage conforme é, e há sinais a meio, nem sempre certos.
 - Resultado: corrupção (demitir e anunciar, ou abafar), desarrumação, nada, ou o que já era público. O Prestígio mexe só no fim.
 - Um caso abafado pode vir a público.
+- A Economia também pode ser auditada, com os mesmos resultados dos outros ministérios.
 - Uma auditoria em vão deixa o ministro ofendido: calar-te trava o trabalho dele durante 6 meses; reconhecer o erro torna-o mais cooperante durante 4.
 - Os escândalos de corrupção ficaram muito mais raros: são uma dúvida, não uma certeza adiada.
 - Um ministro corrupto passa a desperdiçar mais verba. O relatório do mês mostra as perdas dos ministérios auditados.
