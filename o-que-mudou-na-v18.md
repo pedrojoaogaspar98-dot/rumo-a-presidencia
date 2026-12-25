@@ -115,6 +115,10 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - O aviso "país a piorar" diz em quê. A ajuda entre ministérios e os botões de verba têm texto novo.
 - Alinhamento, regras e valores iguais.
 
+## Mandato: Orçamento anual
+- A proposta, a votação na Assembleia e a promulgação passam a acontecer. Antes, aparecia um "pedido de explicações" no lugar delas e o Orçamento nunca mudava.
+- O Orçamento aprovado muda a receita mensal a partir de janeiro.
+
 ## Mandato: auditoria
 - O botão diz só "Mandar auditar". Custa dinheiro e o dia, sem Prestígio no clique. O resultado chega cerca de 3 meses depois.
 - O ministro reage conforme é, e há sinais a meio, nem sempre certos.

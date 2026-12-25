@@ -34,6 +34,7 @@ Atualizado a 25 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Auditoria a ministérios, nova regra | **Implementada na branch** (25 de dezembro), à espera do teste do dono. É o molde das outras ações (secção 4, Molde das ações) |
 | Médicos, professores e polícia como forças com memória | **Lógica aprovada, não implementada.** Só depois de o dono jogar a auditoria |
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
+| Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
 O que foi feito até aqui:
@@ -195,6 +196,12 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Risco mensal de escândalo de um corrupto:** 1,5% se nunca foi auditado; depois de uma auditoria falhada, começa em 1,5% e sobe 0,25 por mês, até 4% (5%, 12% e 29% acumulados em 3, 6 e 12 meses). A regra antiga era 20% fixo, ou seja, 93% num ano. As duas desceram juntas: se só uma descesse, falhar uma auditoria protegia o corrupto.
 - **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
 - **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
+
+### Orçamento anual
+- **Calendário:** proposta em outubro, votação em novembro, promulgação em dezembro, dinheiro novo em janeiro. A receita do mês é o Orçamento a dividir por 12.
+- **Votação:** 60 ou mais de apoio na Assembleia aprova; 40 a 59 aprova com corte de 5%; menos de 40 rejeita e fica o do ano anterior. Decide-se uma vez (`OGP.r`): voltar a desenhar o ecrã não a repete.
+- **Efeito medido na dificuldade** (1 000 mandatos por linha, jogador automático, os mesmos mandatos antes e depois): a reeleição sobe de 22,0% para 26,8% a propor sempre +10%, para 24,5% a propor o mesmo valor, e fica em 22,1% sem propor.
+- **Por resolver:** a Assembleia aprova 93% das vezes e nunca rejeitou, e propor +10% é sempre melhor. O apoio começa em 65 e só muda (aprovação − 55) / 20 por mês.
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
@@ -382,7 +389,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 
 - **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`), por isso ainda não pode ser auditada, mas o ministro pode ser corrupto. Finanças e Petróleo podem. Confirmar `DGD[k]` antes.
-- **O Orçamento anual nunca se vota (defeito antigo, também na `main`, por corrigir):** `schedDecs` marca a proposta, a votação e a promulgação como `t:"o"`, e `armDec` abre sempre `ogeEv` ("pedido de explicações") para esse tipo. O Orçamento fica em US$ 36,4 mil milhões o mandato todo e o apoio na Assembleia não decide nada.
+- **Passos do Orçamento anual na agenda:** `schedDecs` guarda só a letra `q` (`p` proposta, `v` votação, `i` promulgação) e `armDec` vai buscar o ecrã a `OGF`. Uma decisão nova sem marca cai em `ogeEv` ("pedido de explicações"): foi este o defeito que escondeu a votação desde o início.
 - **`AU` é o som.** A auditoria usa `AUV`.
 - **`pagaG` vai à Reserva sem perguntar.** Usa-se nas visitas, no Conselho e no reforço às tropas. O dono decidiu que nas crises o dinheiro sai na escolha e que o jogo pergunta antes de ir à Reserva: não usar `pagaG` tal como está.
 - **A sobra do Disponível vai para o Fundo Soberano** no último dia do mês.
