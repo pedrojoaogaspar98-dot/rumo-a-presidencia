@@ -198,7 +198,19 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
 - **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
 
-### Assembleia a pesar mais: proposta simulada, por aprovar e por implementar
+### Assembleia a pesar mais: implementada na branch, à experiência
+Aprovada pelo dono a 25 de dezembro para ele jogar. **Não afinar mais em simulação** até ele dizer como correu. Valores em `ASV`.
+- **Causa à vista (condição do dono):** o ecrã da votação lista o que veio do pedido (obras, apoio, corte, cansaço, dívida). A dívida tem linha própria, com o ano e o pedido, no registo de cada mês e nas Finanças. O cartão "Apoio na Assembleia" mostra as últimas 3 causas em 6 meses (`ASR`).
+- **−10%:** apoio +10, limpa o cansaço e metade do corte mensal volta como alívio da dívida, a partir de abril. Não foi simulado. Só em caixa, um corte no primeiro ano custa cerca de US$ 6 mil milhões no mandato.
+- **Não propor:** apoio −6, para não ser saída grátis.
+- **Recusar as obras:** apoio −4, além do corte. Este valor não estava na tabela aprovada; foi dito ao dono.
+- **Receber deputados:** +5, gasta o dia, uma vez por mês, metade em meses seguidos.
+- **Obras sem dinheiro:** pergunta antes de ir à Reserva.
+- **Episódios:** lista em `episodios-assembleia.md`, por aprovar. Não estão no jogo; até lá o apoio não tem os ±12 por trimestre da simulação.
+- **Último ano:** o Orçamento votado em novembro de 2030 só valeria depois do mandato, por isso não cria dívida nem alívio.
+- **Limite:** a dívida do Orçamento é uma prestação mensal; não soma ao número "Dívida total".
+
+Proposta como foi simulada:
 Descoberta: `dvm()` é fixo (US$ 1,35 mil milhões por mês), seja qual for a dívida. Por isso pedir mais no Orçamento não custa nada.
 - **Apoio preciso (escondido):** 44 para o mesmo valor, 54 para +5%, 64 para +10%; mais 8 por cada ano seguido a pedir mais; ambiente de ±8 à sorte.
 - **Contrapartidas**, só ao pedir mais: US$ 20 milhões × (15 + pontos em falta). Quem recusa leva corte de 1,5% por ponto em falta, até 25%. Com 30 em falta: rejeitado, menos 5%, apoio −4.
@@ -209,7 +221,7 @@ Descoberta: `dvm()` é fixo (US$ 1,35 mil milhões por mês), seja qual for a d�
 - **Limites:** o jogador automático conhece o apoio preciso, menos o ambiente; ler 8 pontos por excesso tirou 1,4 pontos num ensaio. O petróleo previsto, as prioridades e o −10% não entraram.
 
 ### Abafar contra demitir: desenho registado, por implementar
-O dono parou a afinação até a Assembleia pesar. Hoje o jogo mantém os valores de `AUV`.
+O dono parou a afinação até a Assembleia pesar. A Assembleia já pesa na branch, mas o dono quer jogar primeiro. O jogo mantém os valores de `AUV`.
 - **Sucessor:** nunca garantido. O jogador escolhe entre três candidatos sorteados, cada um com dois sinais vagos (competência, lealdade ou integridade), errados 1 vez em 5, e aguenta a escolha.
 - **Aliados do ministro:** cada colega tem uma ligação escondida a ele, mais provável no mesmo cartão. A reação cresce com a soma das ligações, sem limiar: a Assembleia desce, a Oposição sobe (mais quanto mais fraca a Assembleia) e os colegas ligados perdem Lealdade.
 - **Abafar:** favores de US$ 20 milhões por mês, a subir com o tempo. O aumento está por decidir.
@@ -218,10 +230,9 @@ O dono parou a afinação até a Assembleia pesar. Hoje o jogo mantém os valore
 - **Cuidado ao simular:** duas vezes, um resultado bom nas primeiras sementes não se confirmou com mandatos novos. Validar sempre com sementes por usar.
 
 ### Orçamento anual
-- **Calendário:** proposta em outubro, votação em novembro, promulgação em dezembro, dinheiro novo em janeiro. A receita do mês é o Orçamento a dividir por 12.
-- **Votação:** 60 ou mais de apoio na Assembleia aprova; 40 a 59 aprova com corte de 5%; menos de 40 rejeita e fica o do ano anterior. Decide-se uma vez (`OGP.r`): voltar a desenhar o ecrã não a repete.
-- **Efeito medido na dificuldade** (1 000 mandatos por linha, jogador automático, os mesmos mandatos antes e depois): a reeleição sobe de 22,0% para 26,8% a propor sempre +10%, para 24,5% a propor o mesmo valor, e fica em 22,1% sem propor.
-- **Por resolver:** a Assembleia aprova 93% das vezes e nunca rejeitou, e propor +10% é sempre melhor. O apoio começa em 65 e só muda (aprovação − 55) / 20 por mês.
+- **Passos:** proposta em outubro (−10%, o mesmo, +5% ou +10%, ou não propor), votação em novembro, promulgação em dezembro. A receita mensal muda em janeiro.
+- **Só se recebe o que se pediu, ou menos.** Petróleo, prioridades, dívida e execução deixaram de mexer na autorização. O preço do petróleo continua a mexer na receita mensal (`proxEnt`), mas não na dívida.
+- **Votação:** decide-se uma vez e fica em `OGP.r` (`g` pontos em falta, `f` cansaço, `cp` preço das obras, `cf` parte do preço que vem do cansaço, `t` resultado, `L` linhas com a causa). Só vai para o registo ao carregar em "Continuar".
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
@@ -409,6 +420,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 
 - **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`). A auditoria trata-a à parte (`auW`, `AUV.ec`, `AUM`). Confirmar `DGD[k]` antes de usar `dg`.
+- **O dia 1 nunca é executado:** o tempo corre a partir do dia 2. Um acontecimento marcado para o dia 1 perde-se sem erro.
 - **Passos do Orçamento anual na agenda:** `schedDecs` guarda só a letra `q` (`p` proposta, `v` votação, `i` promulgação) e `armDec` vai buscar o ecrã a `OGF`. Uma decisão nova sem marca cai em `ogeEv` ("pedido de explicações"): foi este o defeito que escondeu a votação desde o início.
 - **`AU` é o som.** A auditoria usa `AUV`.
 - **`pagaG` vai à Reserva sem perguntar.** Usa-se nas visitas, no Conselho e no reforço às tropas. O dono decidiu que nas crises o dinheiro sai na escolha e que o jogo pergunta antes de ir à Reserva: não usar `pagaG` tal como está.

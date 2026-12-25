@@ -118,6 +118,11 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 ## Mandato: Orçamento anual
 - A proposta, a votação na Assembleia e a promulgação passam a acontecer. Antes, aparecia um "pedido de explicações" no lugar delas e o Orçamento nunca mudava.
 - O Orçamento aprovado muda a receita mensal a partir de janeiro.
+- Só recebes o que pediste, ou menos. O petróleo e as prioridades já não aumentam o Orçamento.
+- Pedir mais custa apoio, obras para os deputados, dívida mensal a partir de abril e cansaço nos anos seguintes. Cada custo aparece ligado ao pedido.
+- Podes propor um corte de 10%: ganhas apoio e aliviam-se os pagamentos da dívida.
+- Cartão novo "Apoio na Assembleia", com sinais, as últimas causas e o botão "Receber os deputados", que gasta o dia.
+- Com pouco apoio, os deputados podem bloquear leis e prejudicar Finanças e Justiça.
 
 ## Mandato: auditoria
 - O botão diz só "Mandar auditar". Custa dinheiro e o dia, sem Prestígio no clique. O resultado chega cerca de 3 meses depois.
