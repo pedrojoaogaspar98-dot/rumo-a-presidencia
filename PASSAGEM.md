@@ -198,6 +198,15 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
 - **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
 
+### Abafar contra demitir: desenho registado, por implementar
+O dono parou a afinação até a Assembleia pesar. Hoje o jogo mantém os valores de `AUV`.
+- **Sucessor:** nunca garantido. O jogador escolhe entre três candidatos sorteados, cada um com dois sinais vagos (competência, lealdade ou integridade), errados 1 vez em 5, e aguenta a escolha.
+- **Aliados do ministro:** cada colega tem uma ligação escondida a ele, mais provável no mesmo cartão. A reação cresce com a soma das ligações, sem limiar: a Assembleia desce, a Oposição sobe (mais quanto mais fraca a Assembleia) e os colegas ligados perdem Lealdade.
+- **Abafar:** favores de US$ 20 milhões por mês, a subir com o tempo. O aumento está por decidir.
+- **Recusado pelo dono:** competência mínima garantida e salto nos 60 de apoio.
+- **Critério:** simular sempre demitir, sempre abafar e decidir conforme o momento; a terceira tem de ganhar. Até aqui não ganhou: com +20 milhões por mês, empatam todas (margem de 1 ponto em 2 400 mandatos por estratégia); com +10, abafar ganha a demitir por pouco.
+- **Cuidado ao simular:** duas vezes, um resultado bom nas primeiras sementes não se confirmou com mandatos novos. Validar sempre com sementes por usar.
+
 ### Orçamento anual
 - **Calendário:** proposta em outubro, votação em novembro, promulgação em dezembro, dinheiro novo em janeiro. A receita do mês é o Orçamento a dividir por 12.
 - **Votação:** 60 ou mais de apoio na Assembleia aprova; 40 a 59 aprova com corte de 5%; menos de 40 rejeita e fica o do ano anterior. Decide-se uma vez (`OGP.r`): voltar a desenhar o ecrã não a repete.
