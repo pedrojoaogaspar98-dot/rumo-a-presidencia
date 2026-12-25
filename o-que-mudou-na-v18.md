@@ -119,7 +119,9 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - O botão diz só "Mandar auditar". Custa dinheiro e o dia, sem Prestígio no clique. O resultado chega cerca de 3 meses depois.
 - O ministro reage conforme é, e há sinais a meio, nem sempre certos.
 - Resultado: corrupção (demitir e anunciar, ou abafar), desarrumação, nada, ou o que já era público. O Prestígio mexe só no fim.
-- Um caso abafado pode vir a público. Uma auditoria em vão deixa o ministro ofendido.
+- Um caso abafado pode vir a público.
+- Uma auditoria em vão deixa o ministro ofendido: calar-te trava o trabalho dele durante 6 meses; reconhecer o erro torna-o mais cooperante durante 4.
+- Os escândalos de corrupção ficaram muito mais raros: são uma dúvida, não uma certeza adiada.
 - Um ministro corrupto passa a desperdiçar mais verba. O relatório do mês mostra as perdas dos ministérios auditados.
 - Os avisos de desperdício já não aconselham o que fazer.
 

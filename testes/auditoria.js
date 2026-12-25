@@ -1,6 +1,6 @@
 // Auditoria: nada de custos antes, dinheiro e dia no arranque, cada resultado com o seu Prestígio, abafar, falhar e desculpa.
 const L=require('./lib');(async()=>{const{b,p,errs}=await L.abrir();await L.partido(p);await p.click('#go');L.ok(await L.ateMandato(p),'não chegou ao mandato');
-await p.evaluate(()=>{window.Z=()=>{pend=[];AUD=null;AUR={};AUP={};OFN={};ABF=[];AUL={};ESC={};EXL={};AD={};DLV={};OKX={};PXP=[];TB=[];mv=null;prm=null;MVAN=0;i=4;initDays();SCH=[{k:'mk',d:1,hid:1,done:1}];dyUsed=0;tes=3;rsv=15;pres=50;cap=3;op=30;OAP=65;MLOG=[];M.forEach(m=>{s[m[0]]=60;Object.assign(MN[m[0]],{c:70,l:60,g:70});delete DG[m[0]];if(DGD[m[0]])dg(m[0])});gs='tabs';BUSY=0};
+await p.evaluate(()=>{window.Z=()=>{pend=[];AUD=null;AUR={};AUP={};OFN={};GRT={};ABF=[];AUL={};ESC={};EXL={};AD={};DLV={};OKX={};PXP=[];TB=[];mv=null;prm=null;MVAN=0;i=4;initDays();SCH=[{k:'mk',d:1,hid:1,done:1}];dyUsed=0;tes=3;rsv=15;pres=50;cap=3;op=30;OAP=65;MLOG=[];M.forEach(m=>{s[m[0]]=60;Object.assign(MN[m[0]],{c:70,l:60,g:70});delete DG[m[0]];if(DGD[m[0]])dg(m[0])});gs='tabs';BUSY=0};
 window.fecha=q=>{const e={k:'dec',t:'au',d:dy,st:0,hid:1};const m=Math.random;Math.random=()=>q;armDec(e,dy);Math.random=m;showAud(e);return e};
 window.op_=(x)=>{const y=document.querySelector('#box [data-au="'+x+'"]');if(!y)throw Error('sem botão '+x+': '+box.innerText);y.click()};
 window.lanca=(k,t)=>{Z();Object.assign(MN[k],t);if(!dgAud(k))throw Error('não arrancou')}});
@@ -20,7 +20,7 @@ const b=pres;auEv({y:'v',j:ABF[0].id},dy);o.vaz={d:+(pres-b).toFixed(1),n:ABF.le
 lanca('sa',{g:30});ESC.sa=i;const x=fecha(.99);o.pubT=AUD.res;op_('x');o.pub={p:pres,ex:EXL.sa};
 lanca('sa',{c:40,l:46});AUD.w=dgW('sa');const w2=W('sa');fecha(.1);o.dT=AUD.res;op_('x');o.des={p:pres,cz:dg('sa').cz};for(let n=0;n<3;n++)dgMonth();o.des.w=+(w2-W('sa')).toFixed(4);
 lanca('sa',{});fecha(.1);o.nT=AUD.res;op_('s');o.nada={p:pres,ofn:OFN.sa,aur:AUR.sa};o.txN=MLOG.map(x=>x.t).join('|');
-lanca('sa',{});fecha(.1);op_('d');o.desc={p:pres,ofn:OFN.sa,op,dy:dyUsed};
+lanca('sa',{});fecha(.1);op_('d');o.desc={p:pres,ofn:OFN.sa,grt:GRT.sa,l:MN.sa.l,op,dy:dyUsed};
 lanca('sa',{g:30});fecha(.99);o.hT=AUD.res;const tela=box.innerText;op_('s');o.falha={p:pres,aur:AUR.sa,okx:(OKX.sa||{}).g};o.txH=MLOG.map(x=>x.t).join('|');o.rel=auRel();
 lanca('sa',{});fecha(.1);o.igual=tela==box.innerText;op_('s');
 lanca('sa',{g:30});ocNew('sa');fecha(.1);o.sub=box.innerText;op_('x');o.subP=pres;
@@ -30,18 +30,25 @@ L.ok(R.aba.p==50&&R.aba.g&&R.aba.l>=80&&R.aba.w1<R.aba.w0&&R.aba.q&&R.aba.n==1,'
 L.ok(Math.abs(R.vaz.d-2*R.normal)<.35&&!R.vaz.n&&R.vaz.ex==4,'vazar não custa o dobro: '+JSON.stringify([R.vaz,R.normal]));
 L.ok(R.pubT=='p'&&R.pub.p==53&&R.pub.ex==4,'já público: '+JSON.stringify([R.pubT,R.pub]));
 L.ok(R.dT=='d'&&R.des.p==48&&Math.abs(R.des.w-.03)<.006,'desleixo: '+JSON.stringify([R.dT,R.des]));
-L.ok(R.nT=='n'&&R.nada.p==45&&R.nada.ofn==4&&R.nada.aur==null,'nada: '+JSON.stringify(R.nada));L.ok(R.desc.p==45&&R.desc.ofn==null&&R.desc.op==32&&R.desc.dy,'desculpa: '+JSON.stringify(R.desc));
+L.ok(R.nT=='n'&&R.nada.p==45&&R.nada.ofn==4&&R.nada.aur==null,'nada: '+JSON.stringify(R.nada));L.ok(R.desc.p==45&&R.desc.ofn==null&&R.desc.op==32&&R.desc.dy&&R.desc.grt==4&&R.desc.l==60,'desculpa: '+JSON.stringify(R.desc));
 L.ok(R.hT=='n'&&R.falha.p==45&&R.falha.aur==4&&R.falha.okx==null&&R.igual&&R.txN==R.txH,'a falha da equipa nota-se: '+JSON.stringify([R.falha,R.igual,R.txN,R.txH]));L.ok(/US\$/.test(R.rel),'o relatório não mostra as perdas');
 L.ok(/já tinha saído/.test(R.sub)&&R.subP==54,'ministro trocado a meio: '+R.subP);
 // escândalo: público a meio, risco a crescer depois de uma falha, ministério secundário
 const S=await E(()=>{const o={},m=Math.random;const corre=(k,x)=>{Math.random=()=>x;const g=execEv({k:'desv',m:k,d:dy},dy);for(let r=g.next();!r.done;r=g.next());Math.random=m};
-lanca('sa',{g:30});corre('sa',.1);o.pub=AUD.pub;o.ag=SCH.filter(x=>x.t=='au'&&!x.done).map(x=>x.d-dy);
-Z();MN.sa.g=30;corre('sa',.3);o.sem=ESC.sa;AUR.sa=i-4;const a=pres;corre('sa',.3);o.com=ESC.sa;o.d=+(pres-a).toFixed(1);o.t=MLOG.map(x=>x.t).join('|');
-Z();dg('tr').mg=30;AUR.tr=i;o.sec=buildSch().some(x=>x.k=='desv'&&x.m=='tr');corre('tr',.1);o.secE=ESC.tr;return o});
+lanca('sa',{g:30});corre('sa',.01);o.pub=AUD.pub;o.ag=SCH.filter(x=>x.t=='au'&&!x.done).map(x=>x.d-dy);
+Z();MN.sa.g=30;corre('sa',.02);o.sem=ESC.sa;AUR.sa=i-4;const a=pres;corre('sa',.02);o.com=ESC.sa;o.d=+(pres-a).toFixed(1);o.t=MLOG.map(x=>x.t).join('|');
+Z();dg('tr').mg=30;AUR.tr=i;o.sec=buildSch().some(x=>x.k=='desv'&&x.m=='tr');corre('tr',.01);o.secE=ESC.tr;return o});
 L.ok(S.pub==1&&S.ag.join()=='1','escândalo a meio não fecha a auditoria: '+JSON.stringify(S));L.ok(S.sem==null&&S.com==4&&/não viu nada/.test(S.t),'o risco não cresce: '+JSON.stringify(S));L.ok(S.sec&&S.secE==4,'secundário sem escândalo');
+// risco acumulado, depois de falhar e sem auditoria: possível, não provável
+const K=await E(()=>{const f=(h,n)=>{let q=1;for(let a=1;a<=n;a++)q*=1-(h?Math.min(AUV.riscoX,AUV.risco+AUV.riscoM*(a-1)):AUV.risco);return Math.round(100*(1-q))};return[f(1,3),f(1,6),f(1,12),f(0,12)]});
+L.ok(K.join()=='5,12,29,17','risco acumulado: '+K);
+// calar-se trava 3 vezes em 6 meses; a desculpa ajuda 2 vezes em 4; nas entregas mexe no prazo
+const O=await E(()=>{const o={},m=Math.random,corre=(nome,dl)=>{const T=nome=='OFN'?OFN:GRT;T.sa=i;const i0=i,s0=s.sa;if(dl)DLV.sa={t:'x',c:.1,ef:5,st:'c',m:5,mo:1};let n=0,lg='';for(let a=1;a<=7;a++){i=i0+a;SCH=[];MLOG=[];Math.random=()=>.5;auMes();Math.random=m;SCH.filter(e=>e.k=='aud').forEach(e=>{n++;auEv(e,dy);lg+=MLOG.map(x=>x.t).join()})}i=i0;return{n,s:+(s.sa-s0).toFixed(2),m:dl&&DLV.sa.m,fica:T.sa,num:/Prestígio|[+−]\d/.test(lg)}};
+Z();o.a=corre('OFN');Z();o.b=corre('OFN',1);Z();o.c=corre('GRT');Z();o.d=corre('GRT',1);return o});
+L.ok(JSON.stringify([O.a.n,O.a.s,O.b.m,O.b.s,O.c.n,O.c.s,O.d.m])=='[3,-3,8,0,2,2,3]'&&![O.a,O.b,O.c,O.d].some(x=>x.fica!=null||x.num),'silêncio e desculpa: '+JSON.stringify(O));
 // gravar e carregar com auditoria em curso; jogo antigo sem os campos
-const G=await E(()=>{lanca('ob',{g:30});ABF=[{k:'sa',t:'x',id:1,f:0}];const k=()=>JSON.stringify([AUD,AUR,AUP,OFN,ABF]),x=k();save();load();const ig=x==k();const d=JSON.parse(localStorage.rp_save);['AUD','AUR','AUP','OFN','ABF'].forEach(q=>delete d[q]);d.DG.sa={...dg('sa'),au:2,ae:.03};localStorage.rp_save=JSON.stringify(d);const l=load();dgMonth();return{ig,l,v:k(),au:dg('sa').au}});
-L.ok(G.ig,'gravar e carregar perde a auditoria');L.ok(G.l&&G.v=='[null,{},{},{},[]]'&&G.au==1,'jogo antigo: '+JSON.stringify(G));
+const G=await E(()=>{lanca('ob',{g:30});ABF=[{k:'sa',t:'x',id:1,f:0}];const k=()=>JSON.stringify([AUD,AUR,AUP,OFN,GRT,ABF]),x=k();save();load();const ig=x==k();const d=JSON.parse(localStorage.rp_save);['AUD','AUR','AUP','OFN','GRT','ABF'].forEach(q=>delete d[q]);d.DG.sa={...dg('sa'),au:2,ae:.03};localStorage.rp_save=JSON.stringify(d);const l=load();dgMonth();return{ig,l,v:k(),au:dg('sa').au}});
+L.ok(G.ig,'gravar e carregar perde a auditoria');L.ok(G.l&&G.v=='[null,{},{},{},{},[]]'&&G.au==1,'jogo antigo: '+JSON.stringify(G));
 // uma auditoria inteira a jogar, dia a dia, até ao resultado
 const J=await E(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));Z();newMonth();MN.sa.l=60;dgAud('sa');const i0=i;let vis=[],n=0;for(;n<2500&&AUD;n++){await w(4);op=20;mc=0;OCUP='';pres=Math.max(pres,40);if($('pzu')){$('pzu').click();continue}if(BUSY)continue;if(pend.length){const q=document.querySelector('#box [data-au]');if(q){vis.push(box.innerText);q.click();continue}pend=[];SCH.forEach(e=>{if(e.k=='dec'&&e.st==1)e.st=2});continue}const dm=diasM(i);dy<dm?goTo(dy+1):fechar()}
 return{n,meses:i-i0,vis,fim:!AUD}});

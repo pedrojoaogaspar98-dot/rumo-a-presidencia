@@ -33,7 +33,7 @@ Atualizado a 25 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
 | Auditoria a ministérios, nova regra | **Implementada na branch** (25 de dezembro), à espera do teste do dono. É o molde das outras ações (secção 4, Molde das ações) |
 | Médicos, professores e polícia como forças com memória | **Lógica aprovada, não implementada.** Só depois de o dono jogar a auditoria |
-| Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde |
+| Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
 O que foi feito até aqui:
@@ -188,8 +188,11 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Corrupção** (integridade abaixo de 35), provada 4 em 5 vezes, 3 em 5 com papéis escondidos. O jogador escolhe: demitir e anunciar (Prestígio +8, Assembleia −4, Oposição +3) ou abafar (fica leal e deixa de roubar; 3% por mês de vazar, 6% se já saiu, e aí perde-se o dobro de um escândalo normal).
 - **Já era pública:** Prestígio +3 e o ministro cai sozinho.
 - **Desleixo** (desperdício acima de 12%): Prestígio −2, desperdício −3 pontos em 3 meses.
-- **Nada:** Prestígio −5. Pedir desculpa gasta o dia e dá Oposição +2; calar deixa o ministro ofendido 6 meses (atrasos, 5% por mês de se demitir).
-- **A equipa falhou e havia corrupção:** ecrã e registo iguais aos de "nada". O jogador não sabe. O risco de escândalo passa de 20% e sobe 4 pontos por mês, até 60%, e o escândalo custa mais 5.
+- **Nada:** Prestígio −5, e escolhe-se. Nunca mexe na Lealdade, que é traço da pessoa.
+  - **Pedir desculpa** (`GRT`): gasta o dia e dá Oposição +2. O ministro fica grato 4 meses: no 1.º e no 3.º, a entrega em curso chega um mês mais cedo ou, sem entrega, o ministério sobe 1.
+  - **Calar** (`OFN`): ofendido 6 meses. No 1.º, no 3.º e no 5.º, a entrega atrasa um mês ou o ministério desce 1. Em cada mês, 5% de hipótese de se demitir.
+- **A equipa falhou e havia corrupção:** ecrã e registo iguais aos de "nada". O jogador não sabe. O escândalo, se vier, custa mais 5.
+- **Risco mensal de escândalo de um corrupto:** 1,5% se nunca foi auditado; depois de uma auditoria falhada, começa em 1,5% e sobe 0,25 por mês, até 4% (5%, 12% e 29% acumulados em 3, 6 e 12 meses). A regra antiga era 20% fixo, ou seja, 93% num ano. As duas desceram juntas: se só uma descesse, falhar uma auditoria protegia o corrupto.
 - **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
 - **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
 
@@ -378,7 +381,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 
-- **`dg(k)` rebenta em `ec`, `fi` e `pg`:** não têm gavetas (`DGD`), por isso não podem ser auditados. Confirmar `DGD[k]` antes.
+- **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`), por isso ainda não pode ser auditada, mas o ministro pode ser corrupto. Finanças e Petróleo podem. Confirmar `DGD[k]` antes.
+- **O Orçamento anual nunca se vota (defeito antigo, também na `main`, por corrigir):** `schedDecs` marca a proposta, a votação e a promulgação como `t:"o"`, e `armDec` abre sempre `ogeEv` ("pedido de explicações") para esse tipo. O Orçamento fica em US$ 36,4 mil milhões o mandato todo e o apoio na Assembleia não decide nada.
 - **`AU` é o som.** A auditoria usa `AUV`.
 - **`pagaG` vai à Reserva sem perguntar.** Usa-se nas visitas, no Conselho e no reforço às tropas. O dono decidiu que nas crises o dinheiro sai na escolha e que o jogo pergunta antes de ir à Reserva: não usar `pagaG` tal como está.
 - **A sobra do Disponível vai para o Fundo Soberano** no último dia do mês.
