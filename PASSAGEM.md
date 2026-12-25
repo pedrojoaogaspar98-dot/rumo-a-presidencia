@@ -198,6 +198,16 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
 - **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
 
+### Assembleia a pesar mais: proposta simulada, por aprovar e por implementar
+Descoberta: `dvm()` é fixo (US$ 1,35 mil milhões por mês), seja qual for a dívida. Por isso pedir mais no Orçamento não custa nada.
+- **Apoio preciso (escondido):** 44 para o mesmo valor, 54 para +5%, 64 para +10%; mais 8 por cada ano seguido a pedir mais; ambiente de ±8 à sorte.
+- **Contrapartidas**, só ao pedir mais: US$ 20 milhões × (15 + pontos em falta). Quem recusa leva corte de 1,5% por ponto em falta, até 25%. Com 30 em falta: rejeitado, menos 5%, apoio −4.
+- **Depois do voto:** apoio −12 (+10%), −6 (+5%), +3 (mesmo valor). Com corte, −2.
+- **Dívida:** a partir de abril, 30% do aumento mensal da receita vai para a dívida, até ao fim do mandato.
+- **Apoio:** (aprovação − 55) / 10 por mês, 3% de volta aos 60, contas por pagar −1 por mês, escândalo −4, episódio de ±12 por trimestre, receber deputados +5 (metade em meses seguidos). Abaixo de 60, 2% por ponto e por mês de bloqueio (Finanças −4, Justiça −2).
+- **Validado com 6 000 mandatos novos por estratégia** (pontuação e reeleição): sempre +10%, 22,7 e 22,7%; mesmo valor, 23,1 e 22,8%; sempre +5%, 23,6 e 23,8%; conforme o apoio, 24,2 e 24,3%. As três diferenças para a última estão fora da margem de erro.
+- **Limites:** o jogador automático conhece o apoio preciso, menos o ambiente; ler 8 pontos por excesso tirou 1,4 pontos num ensaio. O petróleo previsto, as prioridades e o −10% não entraram.
+
 ### Abafar contra demitir: desenho registado, por implementar
 O dono parou a afinação até a Assembleia pesar. Hoje o jogo mantém os valores de `AUV`.
 - **Sucessor:** nunca garantido. O jogador escolhe entre três candidatos sorteados, cada um com dois sinais vagos (competência, lealdade ou integridade), errados 1 vez em 5, e aguenta a escolha.
