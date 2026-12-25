@@ -42,6 +42,7 @@ Opções da dificuldade: `node testes/dificuldade.js 1000 dificil '{"NV":0.05}'`
 | `mapa.js` | Cor, líder, vantagem e janela de cada província batem com a sondagem, sem percentagens dos rivais |
 | `observadores.js` | Legitimidade conforme os observadores convidados |
 | `mandato.js` | 16 meses de mandato sem parar nem dar erros |
+| `auditoria.js` | Sem custos à vista antes, dinheiro e dia no arranque, Prestígio de cada resultado, abafar, falha que não se nota, escândalo e uma auditoria inteira |
 | `discursos.js` | Cada discurso abre só nas suas datas |
 | `apresentacao.js` | A 320 px, em todos os separadores e ministérios: barra fixa no fundo, valor e unidade na mesma linha, faixa com o texto inteiro, dinheiro com um só formato, milhares que não partem, promessa e avisos completos |
 | `ecras.js` | Estilos, janelas da sondagem, substituição de cargo, crise e cartões do Painel |

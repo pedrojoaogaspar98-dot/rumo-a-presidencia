@@ -1395,9 +1395,9 @@ if(ap<25)a.push(["ap","O apoio ao governo desceu para "+ap+"%, abaixo do mínimo
 if(op>=100)a.push(["op","A oposição chegou à força máxima (100 em 100) e aprovou uma moção de censura."]);return a}
 const causaT=a=>a[0][1]+(a.length>1?"<br><br>Ao mesmo tempo: "+a.slice(1).map(x=>x[1].charAt(0).toLowerCase()+x[1].slice(1)).join(" "):"");
 /* ===== LIMITES DAS ACÇÕES QUE O JOGADOR PODE REPETIR ===== */
-/* RQL: mês do último pedido tratado por ministério · VIS: deslocações [mês, província] · AUL: meses com auditoria por ministério · EXL: mês da última mudança por cargo · RFL: meses com reforço às tropas · IVL: meses com investimento · ORL: meses em que impôs ordem */
+/* RQL: mês do último pedido tratado por ministério · VIS: deslocações [mês, província] · AUL: mês da última auditoria por ministério · EXL: mês da última mudança por cargo · RFL: meses com reforço às tropas · IVL: meses com investimento · ORL: meses em que impôs ordem */
 let RQL={},VIS=[],AUL={},EXL={},RFL=[],IVL=[],ORL=[];
-const LIM={vis:2,visR:6,aud:12,trans:3,rfx:1.5,ord:4,ordI:1.5,audF:.005,audQ:.7};
+const LIM={vis:2,visR:6,aud:12,trans:3,rfx:1.5,ord:4,ordI:1.5,audF:.005};
 /* custo político sem fundo falso: o que o Prestígio já não paga passa para a Oposição */
 function polit(pts){const m=1+(cap-3)*.12,q=Math.abs(pts*(2-m)*1.25),b=pres;PT(pts);cap=Math.round(Math.max(0,cap+pts/10)*10)/10;const f=q-(b-pres);if(f>=1)op=cl(op+Math.round(f/2),0,100)}
 const polTx=pts=>{const b=[pres,cap,PHIST.slice(),MOV.pre,op];polit(pts);const a=nfx(pres-b[0]),o=Math.round(op-b[4]);pres=b[0];cap=b[1];PHIST=b[2];MOV.pre=b[3];op=b[4];return[a?"Prestígio "+sgx(a):"",o?"Oposição "+sgx(o):""].filter(Boolean).join(" · ")||"sem custo político"};
@@ -1405,13 +1405,76 @@ const mais=(n,m)=>rvMes(m+n);
 /* deslocações: até 2 por mês, a segunda custa o dobro, repetir a província em 6 meses rende metade */
 const visN=()=>VIS.filter(x=>x[0]==i).length,visCusto=()=>3*FI_PONTO*(visN()+1),visGanho=n=>VIS.some(x=>x[1]==n&&i-x[0]<LIM.visR)?5:10;
 function visitaP(n){if(dyUsed){nota(diaTx());return false}if(visN()>=LIM.vis){nota("Já fizeste "+LIM.vis+" deslocações este mês.");return false}const b=snp(),g=visGanho(n);if(pv[n]<45){PCZ="a visita a uma província em dificuldade";cg(.3)}pagaG(visCusto(),"Deslocação à província");pv[n]=cl(pv[n]+g);VIS.push([i,n]);VIS=VIS.filter(x=>i-x[0]<LIM.visR);usaDia("Deslocação a "+n);const t="Visitaste "+n+fxT(b)+".";logE(dy,"🗓️ "+t,"Deslocação a "+n);resLin();return true}
-/* auditorias: uma nova por mês em todo o governo e uma por ano em cada ministério */
-const audMes=()=>Object.values(AUL).some(m=>m==i);
-/* cada auditoria nos últimos 12 meses tira força à seguinte (9 pontos na primeira) */
-const audEf=()=>Math.round(90*Math.pow(LIM.audQ,Object.values(AUL).filter(m=>i-m<12).length))/10;
 /* impor ordem: o custo político sobe a cada uso nos últimos 12 meses */
 const ordP=()=>LIM.ord+LIM.ordI*ORL.filter(m=>i-m<12).length;
-const audPq=k=>dg(k).au>0?"Auditoria já em curso.":audMes()?"Só há meios para uma auditoria por mês.":AUL[k]!=null&&i-AUL[k]<LIM.aud?"Este ministério já foi auditado. Nova auditoria a partir de "+mais(LIM.aud,AUL[k])+".":"";
+/* ===== AUDITORIA: paga-se em dinheiro e tempo, o resultado depende de quem lá está, o Prestígio só mexe no fim =====
+   AUD: auditoria em curso {k ministério, g integridade e w desperdício no arranque, hd papéis escondidos, re reação, sub ministro já trocado, pub já era público, ev datas, res resultado}
+   AUR: mês em que uma auditoria falhou perante um ministro corrupto (o jogador não sabe) · AUP: mês do último resultado, para o relatório
+   OFN: mês em que um ministro ofendido ficou sem desculpa · ABF: casos abafados {k, t cargo, f já saiu} */
+let AUD=null,AUR={},AUP={},OFN={},ABF=[];
+const AUV={q:.2,min:.01,max:.04,d0:80,d1:100,cor:35,rou:.04,des:.12,ve:.8,veH:.6,eng:.2,ok:8,pub:3,des_:2,nada:5,lemb:5,corte:.01,risco:.2,riscoM:.04,riscoX:.6,vaz:.03,vazF:.06,ofM:6,dem:.05,oap:4,op:3};
+const auCor=k=>{const o=ocG(k);return!!o&&o.g<AUV.cor},auCusto=k=>Math.round(cl(dgV(k)*AUV.q,AUV.min,AUV.max)*1000)/1000,auDe=k=>"d"+gbArt(k),auEm=k=>"n"+gbArt(k);
+const auAbf=k=>ABF.some(x=>x.k==k&&!x.f);
+const audPq=k=>AUD?(AUD.k==k?"Auditoria em curso.":"A equipa de auditoria está ocupada "+auEm(AUD.k)+"."):dg(k).au>0?"Auditoria em curso.":auAbf(k)?"Já sabes o que há nesta casa.":AUL[k]!=null&&i-AUL[k]<LIM.aud?"Este ministério já foi auditado. Nova auditoria a partir de "+mais(LIM.aud,AUL[k])+".":"";
+function ganhoP(n,c){const b=pres;pres=Math.round(Math.min(100,pres+n)*10)/10;cap=Math.round(Math.min(5,cap+n/20)*10)/10;if(pres!=b){MOV.pre=1;PHIST.push({m:i,d:pres-b,c});if(PHIST.length>40)PHIST.shift()}}
+const auDia=n=>{let m=i,d=dy+n;while(d>diasM(m)){d-=diasM(m);m++}return{m,d:Math.max(3,Math.min(d,diasM(m)-2))}};
+/* põe na agenda deste mês o que lhe cabe; as datas não aparecem ao jogador */
+function auAg(){if(AUD)AUD.ev.forEach(x=>{if(x.m!=i||x.p)return;x.p=1;SCH.push(x.y=="f"?{k:"dec",t:"au",d:x.d,st:0,hid:1}:{k:"aud",y:x.y,d:x.d,hid:1})})}
+/* no início de cada mês: casos abafados que podem vazar e ministros ofendidos que podem sair */
+function auMes(){auAg();const dm=diasM(i),d=()=>rnd(3,dm-3);
+ABF.forEach((x,j)=>{if(Math.random()<(x.f?AUV.vazF:AUV.vaz))SCH.push({k:"aud",y:"v",j:x.id,d:d(),hid:1})});
+Object.keys(OFN).forEach(k=>{if(i-OFN[k]>=AUV.ofM)delete OFN[k];else if(Math.random()<AUV.dem)SCH.push({k:"aud",y:"d",r:k,d:d(),hid:1})})}
+function dgAud(k){if(audPq(k)||dyUsed)return false;const c=auCusto(k);if(tes<c-1e-9)return false;const o=ocG(k),l=o.l;
+AUD={k,g:o.g,w:dgW(k),pub:ESC[k]!=null?1:0,re:l>68?"b":l>=45?"f":Math.random()<.5?"i":"h",sub:0,ev:[]};AUD.hd=AUD.re=="h"?1:0;
+const n=rnd(AUV.d0,AUV.d1);AUD.ev=[{y:"r",...auDia(rnd(4,9))},{y:"s",...auDia(Math.round(n*rnd(45,65)/100))},{y:"f",...auDia(n)}];
+AUL[k]=i;gabAct(k,"aud");tes-=c;PAIDM+=c;usaDia("Auditoria "+auEm(k));auAg();logE(dy,"🔍 Auditoria pedida "+auEm(k)+": −"+fm(c)+".","Auditoria "+auEm(k));resLin();return true}
+/* o ministro ressente-se: atrasa a entrega em curso ou, sem entregas, o trabalho da casa */
+function auTrava(k){if(DLV[k]&&DLV[k].st!="n")DLV[k].m++;else adPor(k,-1)}
+/* sai do cargo sem ser uma exoneração tua */
+function auCai(k){gabAct(k,"min");if(AD[k])adPor(k,-AD[k].q);ocNew(k);dgNew(k);dg(k).tr=0;AD[k]={n:adMs(),q:adPor(k,-SB.ad)};EXL[k]=i;delete ESC[k];OCF=""}
+/* chamada sempre que um cargo muda de mãos */
+function auNovo(r){if(AUD&&AUD.k==r)AUD.sub=1;delete AUR[r];delete AUP[r];delete OFN[r];ABF.forEach(x=>{if(x.k==r)x.f=1})}
+function auEv(e,d){if(e.y=="v"){const x=ABF.find(z=>z.id==e.j);if(!x)return;const b=snp(),p=pres;ABF=ABF.filter(z=>z!==x);PCZ="o caso que abafaste";pg(-.4);cg(-.4);custoP(Math.round((p-pres)*10)/10,"o caso que abafaste");const fx=fxT(b);if(!x.f)auCai(x.k);
+logE(d,"📰 Soube-se que abafaste a corrupção do "+(x.f?"ex-":"")+x.t+". Foste tu que o protegeste."+(x.f?"":" Teve de sair.")+fx,"O caso abafado veio a público");return}
+if(e.y=="d"){const k=e.r;if(OFN[k]==null)return;const t=ocT(k);auCai(k);logE(d,"🚪 O "+t+" demitiu-se. Não esqueceu a auditoria.","Demissão do "+t);return}
+if(!AUD||AUD.sub)return;const k=AUD.k,t=ocT(k),A=auDe(k),N=auEm(k);
+if(e.y=="r"){const L={b:"🔍 O "+t+" abriu todas as portas à equipa de auditoria.",f:"🔍 O "+t+" recebeu a equipa de auditoria com duas frases e a cadeira dele ficou vazia na reunião seguinte. O trabalho "+N+" abranda.",i:"📰 O "+t+" queixou-se numa entrevista: diz que o governo desconfia dos seus.",h:"🔍 Mudaram as fechaduras do arquivo "+A+". Ninguém assume a ordem."};
+if(AUD.re=="f")auTrava(k);else if(AUD.re=="i")op=cl(op+2,0,100);if(AUD.re!="f"){OKX[k]=OKX[k]||{};OKX[k].l=AUD.re=="b"?1:-1}
+logE(d,L[AUD.re],"Auditoria "+N);return}
+if(e.y=="s"){let v=AUD.g<AUV.cor?"c":AUD.w>AUV.des?"d":"n";if(Math.random()<AUV.eng){const z=["c","d","n"].filter(x=>x!=v);v=z[rnd(0,1)]}
+const L={c:["Um diretor "+A+" pediu férias de repente.","Um fornecedor "+A+" deixou de atender o telefone."],d:["A equipa encontrou faturas guardadas em caixas "+N+". Ninguém sabe quem assinou.",cap1(N)+", a mesma compra aparece paga duas vezes. Chamam-lhe distração."],n:["O "+t+" deu uma entrevista de cabeça erguida.","A equipa de auditoria pediu mais uma semana "+N+"."]};
+logE(d,"🔍 "+L[v][rnd(0,1)],"Auditoria "+N)}}
+/* escândalo a meio da auditoria: já não há nada para descobrir, a equipa fecha no dia seguinte */
+function auPub(k,d){if(!AUD||AUD.k!=k||AUD.sub)return;AUD.pub=1;AUD.ev=[];SCH=SCH.filter(x=>x.done||!(x.k=="aud"&&(x.y=="r"||x.y=="s")||x.k=="dec"&&x.t=="au"));SCH.push({k:"dec",t:"au",d:d+1,st:0,hid:1})}
+/* a verdade já lá estava; a sorte só decide se a equipa a consegue provar */
+function auRes(){const a=AUD;if(!a||a.res)return;const c=a.g<AUV.cor,v=Math.random()<(c&&a.hd?AUV.veH:AUV.ve);if(!a.sub&&ESC[a.k]!=null)a.pub=1;a.res=c?(a.pub?"p":v?"c":"n"):a.w>AUV.des&&v?"d":"n"}
+function showAud(e){hud();if(!AUD||!AUD.res){pend=pend.filter(f=>f!==e.fn);return}if(!e.vis){e.vis=1;sfx("al");if(gs=="tabs"&&tab!="dec"){tab="dec";vw();window.scrollTo(0,0)}}
+const a=AUD,k=a.k,t=ocT(k),q=a.sub?"s"+(a.res=="p"?"c":a.res):a.res;
+const T={c:["A equipa encontrou o buraco","Contratos pagos a empresas que não existem, todos com a assinatura do "+t+". Só tu e a equipa sabem.",[["a","Demitir e anunciar"],["b","Abafar"]]],
+p:["Confirmou-se o que o país já sabia","As provas estão no relatório. O "+t+" não tem como ficar.",[["x","Continuar"]]],
+d:["Desarrumação, não roubo","Faturas em caixas, compras repetidas, ninguém a conferir. O "+t+" fica, envergonhado.",[["x","Continuar"]]],
+n:["A equipa não encontrou nada","Meses de trabalho, dinheiro gasto e um relatório sem culpados. O "+t+" ficou ofendido.",[["d","Reconhecer o erro em público"],["s","Não dizer nada"]]],
+sc:["O culpado já tinha saído","Havia contratos falsos, assinados pelo ministro anterior. O atual nada teve com isso.",[["x","Continuar"]]],
+sd:["Desarrumação antiga","Faturas em caixas e compras repetidas, tudo do tempo do ministro anterior.",[["x","Continuar"]]],
+sn:["A equipa não encontrou nada","Meses de trabalho para um relatório sem culpados sobre um ministro que já saiu.",[["x","Continuar"]]]}[q];
+box.innerHTML='<div class="rvw" style="animation:none"><div class="tag">Auditoria '+auEm(k)+"</div><h2>"+T[0]+"</h2><p>"+T[1]+"</p>"+T[2].map(b=>'<button data-au="'+b[0]+'">'+b[1]+"</button>").join("")+"</div>";
+box.querySelectorAll("[data-au]").forEach(b=>b.onclick=()=>auFim(e,q,b.dataset.au))}
+function auFim(e,q,o){const a=AUD,k=a.k,t=ocT(k),b=snp(),N=auEm(k);AUD=null;let x="";
+if(q=="c"&&o=="a"){ganhoP(AUV.ok,"a corrupção que descobriste");OAP=cl(OAP-AUV.oap,0,100);op=cl(op+AUV.op,0,100);const f=fxT(b);auCai(k);x="⚖️ Demitiste o "+t+" e contaste ao país o que a auditoria encontrou: «mexeu com os seus». Os aliados dele não perdoam"+f+"."}
+else if(q=="c"){const w=ocG(k);ABF.push({k,t,id:i*100+dy,f:0});if(NMX[k])dg(k).mg=60;else w.g=60;if(NMX[k])dg(k).ml=Math.max(80,dg(k).ml);else w.l=Math.max(80,w.l);OKX[k]=OKX[k]||{};OKX[k].l=1;OKX[k].g=-1;x="🤐 Guardaste o relatório na gaveta. O "+t+" fica, e sabe que tu sabes."}
+else if(q=="p"){ganhoP(AUV.pub,"a auditoria a um escândalo");const f=fxT(b);auCai(k);x="⚖️ O "+t+" caiu com as provas da auditoria: «trancou a porta depois do assalto»"+f+"."}
+else if(q=="d"||q=="sd"){custoP(AUV.des_,"uma auditoria que só achou desarrumação");if(q=="d"){dg(k).cz=3;AUP[k]=i}x="🗂️ A auditoria "+N+" só encontrou desarrumação: «tanto barulho para isto»"+fxT(b)+"."}
+else if(q=="sc"){ganhoP(a.pub?2:AUV.ok/2,"a corrupção que descobriste");x="⚖️ A auditoria "+N+" provou a corrupção do ministro anterior"+fxT(b)+"."}
+else{custoP(AUV.nada,"uma auditoria em vão");if(q=="n"){AUP[k]=i;if(a.g<AUV.cor)AUR[k]=i;
+if(o=="d"){usaDia("Pedido de desculpa ao "+t);op=cl(op+2,0,100);x="🗣️ Reconheceste em público que a auditoria "+N+" foi em vão. O "+t+" voltou ao trabalho, a oposição repete a frase"+fxT(b)+"."}
+else{OFN[k]=i;auTrava(k);x="🔍 A auditoria "+N+" não encontrou nada: «gastou, demorou e acusou em vão». O "+t+" não esquece"+fxT(b)+"."}}
+else x="🔍 A auditoria "+N+" não encontrou nada: «gastou, demorou e acusou em vão»"+fxT(b)+"."}
+evFim(e,x,"Resultado da auditoria")}
+/* relatório do mês: o que continua a perder-se nos ministérios auditados há menos de 6 meses */
+function auRel(){return Object.keys(AUP).filter(k=>i-AUP[k]<6).map(k=>"<br>🕳️ "+dgN(k).split(",")[0]+": "+money(dgCalc(k).lost)+" perderam-se pelo caminho este mês.").join("")}
+function auAsk(k){const q=audPq(k);if(q){nota(q);return}if(dyUsed){nota(diaTx());return}if(tes<auCusto(k)-1e-9){nota("Não há dinheiro no Disponível para pagar a equipa.");return}
+fechaFolha();const o=document.createElement("div");o.id="avf";o.innerHTML='<div class="avb"></div><div class="avs sbs" role="dialog" aria-label="Confirmar auditoria"><h2>Mandar auditar '+gbArt(k)+'?</h2><div class="sbb"><button data-sno="1">Cancelar</button><button class="pri" data-sim="1">Sim</button></div></div>';
+document.body.appendChild(o);o.querySelector(".avb").onclick=fechaFolha;o.querySelector("[data-sno]").onclick=fechaFolha;o.querySelector("[data-sim]").onclick=()=>{fechaFolha();if(dgAud(k)){save();if(tab=="mi")renderMi();hud()}}}
 /* ===== DESEMPENHO DOS 10 MINISTÉRIOS SECUNDÁRIOS ===== */
 /* DSX: desempenho de cada um · DSN: último nível registado · DSQ: mudanças de nível à espera de registo */
 let DSX={},DSN={},DSQ=[];
@@ -1520,7 +1583,7 @@ li("Custo político",custoTx(n),n>SB.p1?"Já mudaste "+subN()+(subN()>1?" cargos
 li("Adaptação",adL(r)+" −"+SB.ad+" · "+mesP(adMs()),"Durante "+mesP(adMs())+", enquanto o novo ocupante aprende a casa."+(dsLv("es")?" Ensino Superior em "+eT(DSX.es)+": "+(adMs()>SB.adN?"demora mais.":"demora menos."):""))+
 (isChefe(r)?li("Risco de golpe","+"+pcT(goR(r))+" por mês","Durante "+mesP(adMs())+", com a cadeia de comando instável."):"")+
 li("Risco político","Oposição +"+SB.op+" ou Prestígio −"+SB.pr,"Quem sai pode reagir mal nos 2 meses seguintes. "+(k==1?"Este é leal: sai em silêncio.":k==-1?"A lealdade dele é duvidosa: a hipótese passa dos 40%.":"Não sabes se é leal: a hipótese vai de 0% a 75%."))+
-(d&&(d.wr>0||d.au>0)?li("Auditoria","perde o efeito","O desperdício que a auditoria cortou volta."):"")+
+(d&&(d.wr>0||d.au>0||d.cz>0)?li("Auditoria","perde o efeito","O desperdício que a auditoria cortou volta."):"")+
 li("Bloqueio",mesP(LIM.trans),"Este cargo fica "+mesP(LIM.trans)+" sem poder mudar. O novo ocupante é uma incógnita.")+
 '<button class="sbv" data-sde="1" aria-expanded="false">Ver detalhes</button><div class="sbd">'+D.join("")+'</div><div class="sbb"><button data-sno="1">Cancelar</button><button class="pri" data-sok="'+r+'">'+(min?"Exonerar":"Substituir")+'</button></div></div>';
 document.body.appendChild(o);o.querySelector(".avb").onclick=fechaFolha;o.querySelector("[data-sno]").onclick=fechaFolha;
@@ -1552,7 +1615,7 @@ const ocG=r=>{if(NMX[r]){const d=dg(r);return{c:d.mc,l:d.ml,g:d.mg}}return isMin
 const ocRoles=()=>{const a=ROFIX.map(x=>x[0]);M.forEach(m=>a.push(m[0]));Object.keys(NMX).forEach(k=>a.push(k));P.forEach(p=>{a.push("g:"+p[0]);a.push("c:"+p[0])});return a};
 const ocRnd=()=>({c:rnd(25,90),l:rnd(25,90),g:rnd(25,90)});
 function ocInit(){if(!MN||typeof MN!="object")return;OCX=OCX||{};OKX=OKX||{};DG=DG||{};ocRoles().forEach(r=>{if(NMX[r]){const d=dg(r);if(d.mg==null)d.mg=rnd(25,90)}else if(isMin(r)){const t=MN[r];if(t){if(t.g==null)t.g=rnd(25,90);t.n=ocT(r)}}else if(!OCX[r])OCX[r]=ocRnd()})}
-function ocNew(r){delete OKX[r];delete RM[r];if(NMX[r]){dgNew(r);dg(r).mg=rnd(25,85)}else if(isMin(r))Object.assign(MN[r],{n:ocT(r),c:rnd(35,80),l:rnd(35,80),g:rnd(25,85)});else OCX[r]=ocRnd()}
+function ocNew(r){auNovo(r);delete OKX[r];delete RM[r];if(NMX[r]){dgNew(r);dg(r).mg=rnd(25,85)}else if(isMin(r))Object.assign(MN[r],{n:ocT(r),c:rnd(35,80),l:rnd(35,80),g:rnd(25,85)});else OCX[r]=ocRnd()}
 /* efeitos com número */
 function snp(){return{p:pres,t:tes,r:rsv,o:op,a:SAT,s:{...s},v:{...pv},z:{...DSX}}}
 function fxN(b,sk){const o=[],dp=nfx(pres-b.p);if(dp)o.push("Prestígio "+sgx(dp));
@@ -1643,7 +1706,7 @@ XC="";CMA=Math.max(0,T-n);CMN=0;cmEnd(e,t)}
 
 function appoint(){
 TB=[];TBH=[];QT=0;TBL=null;snapS=null;snapG=null;mc=0;att={};LA={};EX={};ig={};po={};popSel=null;mode="gov";gs="appoint";pres=50;wm=-9;cq=[];tab="pnl";fund={};tes=3.2-(EL.custo||0);rsv=15.15;OGE=36.4;OGN=null;OGP=null;OAP=65;OGB=0;OGM=0;OGL=-1;OGC=[35,27.5,20.5,17];FS=4.714;fsU=0;fsB=4.714;dex=0;fsel=null;fmsg="";SAT=58;dstr=0;rsvU=0;MOV={};PM=.9355;RQ={};PXP=[];FA=0;DGSF=0;DLV={};DONE={};GHS=[];GHN=[];gsel=null;rsel=0;ENT=[["Petróleo",1.62],["Impostos + Outros",1.41]];wmod={t:"Janeiro de 2027: contas fixas, sem surpresas."};WHYL=[wmod.t];lg="";REL=null;DXT=null;DSO=-1;pend=[];op=cl((dif?30:20)+legOp(),0,100);cap=dif?2:3;PHIST=[];PH=[];SH=[];prOpen=0;mv=null;MN={};DG={};GBA={};cand={};dipl=null;pat={};prm=null;dsc=0;dpz=0;dpx=0;ivm=-1;fq=0;sp=-9;
-M.forEach(m=>{fund[m[0]]=1;cand[m[0]]=[0,1,2].map(()=>({n:ocT(m[0]),c:rnd(35,90),l:rnd(25,90),g:rnd(25,90)}));MN[m[0]]=cand[m[0]][0]});OCX={};OKX={};CMA=0;CMN=0;TRVD=0;OCUP="";CMS=null;OCF="";ALC={};RVP={};RVF={};RM={};RVL=-1;RVD=null;RQL={};VIS=[];AUL={};EXL={};RFL=[];IVL=[];ORL=[];AD={};TRC=[];SAI=[];ESC={};VPV=null;DSX={...DSI};DSN={};DSQ=[];ocInit();
+M.forEach(m=>{fund[m[0]]=1;cand[m[0]]=[0,1,2].map(()=>({n:ocT(m[0]),c:rnd(35,90),l:rnd(25,90),g:rnd(25,90)}));MN[m[0]]=cand[m[0]][0]});OCX={};OKX={};CMA=0;CMN=0;TRVD=0;OCUP="";CMS=null;OCF="";ALC={};RVP={};RVF={};RM={};RVL=-1;RVD=null;RQL={};VIS=[];AUL={};AUD=null;AUR={};AUP={};OFN={};ABF=[];EXL={};RFL=[];IVL=[];ORL=[];AD={};TRC=[];SAI=[];ESC={};VPV=null;DSX={...DSI};DSN={};DSQ=[];ocInit();
 legPosse();initDays();newMonth();if(EL.reg){regRes(EL.reg);EL.reg=""}plan()}
 const PIC={Estudantes:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',Camponeses:'<path d="M12 21V8M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4z"/>',Trabalhadores:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',Militares:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',Empresários:'<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/>'};
 const ico=p=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5b6784" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+"</svg>";
@@ -1671,8 +1734,8 @@ const g=mode=="gov",t=g&&gs=="tabs",fl2=g&&gs=="flow",c=mode=="camp",sh=(id,b)=>
 sh("top",t||fl2);sh("nav",t||fl2);sh("pnl",t&&tab=="pnl");sh("dt",t&&tab=="det");sh("sm",(c&&!elQuiet())||(t&&tab=="prov"));sh("mn",t&&tab=="min");sh("mw",t&&tab=="mw");
 sh("box",!t||tab=="dec");sh("vb",t&&tab=="dec");sh("ocd",t&&tab=="dec");if(t&&tab=="mi")requestAnimationFrame(bandRun);if(!VBg)renderVB();sh("opp",g&&((t&&tab=="dec")||fl2));sh("mi",t&&tab=="mi");sh("bn",c||mode=="party"||(t&&tab=="pnl"));$("bn").classList.toggle("thin",g);document.body.classList.toggle("pty",mode=="party");$("top").style.marginBottom=(t&&tab=="pnl")?"0":"";sh("gen",false);sh("sub",c||(t&&tab=="pnl"));{const cu=t?tab:"";if(cu=="pnl"&&vTab!="pnl"){vDone=null;typeV()}vTab=cu}
 document.querySelectorAll("#nav div").forEach(d=>{d.classList.toggle("al",d.dataset.t=="dec"&&pend.length>0);d.classList.toggle("pu",d.dataset.t=="dec"&&op>=60);d.classList.toggle("on",d.dataset.t==(fl2?"dec":tab=="det"?(det=="pop"?"pop":"pnl"):tab))})}
-function save(){syncDec();try{localStorage.setItem("rp_save",JSON.stringify({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,LD,NS,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem("rp_save"));if(!d||d.rsv==null)return false;({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ}=d);DSX=DSX||{...DSI};DSN=DSN||{};DSQ=DSQ||[];AD=AD||{};TRC=TRC||[];SAI=SAI||[];ESC=ESC||{};VPV=VPV||null;ORL=ORL||[];RQL=RQL||{};VIS=VIS||[];AUL=AUL||{};EXL=EXL||{};RFL=RFL||[];IVL=IVL||[];att=att||{};ALC=ALC||{};RVP=RVP||{};RVF=RVF||{};RM=RM||{};RVL=RVL==null?-1:RVL;mc=mc||0;RVD=null;M.forEach(m=>fund[m[0]]=1);DG=DG||{};dyUsed=dyUsed||0;dyWhy=dyWhy||"";DXT=DXT||null;DSO=DSO==null?-1:DSO;LGT=LGT==null?null:LGT;LGX=LGX||0;REL=REL||null;RB=RB||null;OCX=OCX||{};OKX=OKX||{};CMA=CMA||0;CMN=CMN||0;TRVD=0;OCUP="";CMS=null;OCF="";ocInit();TB=TB||[];TBH=TBH||[];QT=QT||0;TBL=TBL||null;MVAN=MVAN||0;MVDX=MVDX||0;PXP=PXP||[];FA=FA||0;if(d.dy==null||!d.SCH){dy=1;SCH=buildSch();MLOG=[];RECM=0;PAIDM=0;if(i>0)tes=Math.max(0,tes-(ENT||[]).reduce((a,x)=>a+x[1],0))}else{SCH=SCH||[];MLOG=MLOG||[];RECM=RECM||0;PAIDM=PAIDM||0}PHIST=PHIST||[];PH=PH||[];SH=SH||[];fsU=fsU||0;fsB=fsB||FS;dex=dex||0;DG=DG||{};GBA=GBA||{};PO=PO==null?null:PO;EV=EV||null;OGE=OGE||36.4;OGN=OGN==null?null:OGN;OGP=OGP||null;OAP=OAP==null?65:OAP;OGB=OGB||0;OGM=OGM||0;OGL=OGL==null?-1:OGL;FS=FS==null?4.714:FS;SAT=SAT==null?58:SAT;OGC=OGC||[35,27.5,20.5,17];if(OGC[0]==34&&OGC[1]==30)OGC=[35,27.5,20.5,17];DLV=DLV||{};DONE=DONE||{};GHS=GHS||[];GHN=GHN||[];gsel=null;dipl=dipl||null;pat=pat||{};prm=prm||null;dsc=dsc||0;dpz=dpz||0;dpx=dpx||0;ivm=ivm==null?-1:ivm;fq=fq||0;sp=sp==null?-9:sp;mode="gov";lgSeen=lg="";return true}catch(e){return false}}
+function save(){syncDec();try{localStorage.setItem("rp_save",JSON.stringify({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,LD,NS,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ,AUD,AUR,AUP,OFN,ABF}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("rp_save"));if(!d||d.rsv==null)return false;({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ,AUD,AUR,AUP,OFN,ABF}=d);AUD=AUD||null;AUR=AUR||{};AUP=AUP||{};OFN=OFN||{};ABF=ABF||[];DSX=DSX||{...DSI};DSN=DSN||{};DSQ=DSQ||[];AD=AD||{};TRC=TRC||[];SAI=SAI||[];ESC=ESC||{};VPV=VPV||null;ORL=ORL||[];RQL=RQL||{};VIS=VIS||[];AUL=AUL||{};EXL=EXL||{};RFL=RFL||[];IVL=IVL||[];att=att||{};ALC=ALC||{};RVP=RVP||{};RVF=RVF||{};RM=RM||{};RVL=RVL==null?-1:RVL;mc=mc||0;RVD=null;M.forEach(m=>fund[m[0]]=1);DG=DG||{};dyUsed=dyUsed||0;dyWhy=dyWhy||"";DXT=DXT||null;DSO=DSO==null?-1:DSO;LGT=LGT==null?null:LGT;LGX=LGX||0;REL=REL||null;RB=RB||null;OCX=OCX||{};OKX=OKX||{};CMA=CMA||0;CMN=CMN||0;TRVD=0;OCUP="";CMS=null;OCF="";ocInit();TB=TB||[];TBH=TBH||[];QT=QT||0;TBL=TBL||null;MVAN=MVAN||0;MVDX=MVDX||0;PXP=PXP||[];FA=FA||0;if(d.dy==null||!d.SCH){dy=1;SCH=buildSch();MLOG=[];RECM=0;PAIDM=0;if(i>0)tes=Math.max(0,tes-(ENT||[]).reduce((a,x)=>a+x[1],0))}else{SCH=SCH||[];MLOG=MLOG||[];RECM=RECM||0;PAIDM=PAIDM||0}PHIST=PHIST||[];PH=PH||[];SH=SH||[];fsU=fsU||0;fsB=fsB||FS;dex=dex||0;DG=DG||{};GBA=GBA||{};PO=PO==null?null:PO;EV=EV||null;OGE=OGE||36.4;OGN=OGN==null?null:OGN;OGP=OGP||null;OAP=OAP==null?65:OAP;OGB=OGB||0;OGM=OGM||0;OGL=OGL==null?-1:OGL;FS=FS==null?4.714:FS;SAT=SAT==null?58:SAT;OGC=OGC||[35,27.5,20.5,17];if(OGC[0]==34&&OGC[1]==30)OGC=[35,27.5,20.5,17];DLV=DLV||{};DONE=DONE||{};GHS=GHS||[];GHN=GHN||[];gsel=null;dipl=dipl||null;pat=pat||{};prm=prm||null;dsc=dsc||0;dpz=dpz||0;dpx=dpx||0;ivm=ivm==null?-1:ivm;fq=fq||0;sp=sp==null?-9:sp;mode="gov";lgSeen=lg="";return true}catch(e){return false}}
 const PL=[["srv","Social e Capital Humano",["ed","sa","es","ap","as","jd","cu"],"o social preocupa","o social"],["seg","Soberania, Defesa e Justiça",["de","in","at","ju","re","tc"],"a soberania preocupa","a soberania"],["inf","Infraestrutura, Obras e Energia",["ob","en","tr"],"as infraestruturas preocupam","as infraestruturas"],["eco","Economia, Finanças e Setor Produtivo",["ag","fi","pg","ic","pe","pl","am","tu"],"a economia preocupa","a economia"]];
 const NMX={es:"Ensino Superior, Ciência e Tecnologia",ap:"Administração Pública, Trabalho e Segurança Social",jd:"Juventude e Desportos",at:"Administração do Território",tc:"Telecomunicações, TI e Comunicação Social",tr:"Transportes",ic:"Indústria e Comércio",pl:"Planeamento",am:"Ambiente",pe:"Pescas e Recursos Marinhos"};
 const PCT={ed:12,sa:11.5,es:4,ap:3,as:2.5,jd:1,cu:1,de:10,in:8.5,at:3,ju:2.5,re:2,tc:1.5,ob:8,en:7.5,tr:5,ag:4.5,fi:3.5,pg:3.5,ic:2,pe:1.5,pl:1,am:.5,tu:.5},CARD0=[35,27.5,20.5,17],MBASE=()=>OGE/12-1.35,pct1=x=>(Math.round(x*10)/10).toFixed(1).replace(".",",")+"%";
@@ -1876,7 +1939,7 @@ const inc=INC(),b4={...s};apply(fx);
 const d=M.map(m=>[m,s[m[0]]-b4[m[0]]]).sort((a,c)=>c[1]-a[1]);
 L+="📋 Relatório: "+d[0][0][1]+(d[0][1]>0?" avança "+sgx(d[0][1])+"; ":" sem avanço; ")+d[M.length-1][0][1]+(d[M.length-1][1]<0?" recua "+sgx(d[M.length-1][1]):" sem queda")+".";
 
-const bad=M.some(m=>MN[m[0]].c<35&&s[m[0]]<35);fq=bad?fq+1:0;if(fq>=2){PCZ="ministérios a falhar sem consequência";const _p=pres;pg(-.3);L+="<br>🧑‍💼 Há ministérios a falhar sem mudança de liderança: Prestígio "+pdn(_p)+"."}L+=dgMonth();L+=dsMes();OCFG=0;L+=ocMonth();L+=rvMonth();L+=esMes();const f3=fluxo(),pgo=closeMoney();if(dpz==1)dpz=2;else if(dpz>=2)dpz=0;PH.push(pres);SH.push(SAT);if(SH.length>12)SH.shift();if(PH.length>12)PH.shift();{const bad=M.filter(m=>s[m[0]]<50).length;if(bad>=4)PT(-3,"vários ministérios em dificuldade ao mesmo tempo")}dsc=0;{ec.d=Math.max(0,ec.d-.5*72/80.5)}const ngp=PXPtot()>1e-9;PCZ=!ngp?"as contas pagas em dia":"as contas por pagar";if(!ngp){dstr++;pg(.4);if(dstr%3==0){PCZ="o país estável há 3 meses";pg(.6);PCZ="as contas pagas em dia"}if(!rsvU&&tes<.15){PCZ="não ter usado a reserva";pg(.3)}}else{dstr=0;pg(-.6)}rsvU=0;if(i>=1&&hum(G[2])<40){PCZ="a greve dos trabalhadores";cg(-.4)}L+=pgo+"<br>💰 Entrou "+fm(RECM)+", pagaste "+fm(lastPaid)+". "+(ngp?"Ficou por pagar "+fm(PXPtot())+".":"Saldo final: "+fm(tes)+".");
+const bad=M.some(m=>MN[m[0]].c<35&&s[m[0]]<35);fq=bad?fq+1:0;if(fq>=2){PCZ="ministérios a falhar sem consequência";const _p=pres;pg(-.3);L+="<br>🧑‍💼 Há ministérios a falhar sem mudança de liderança: Prestígio "+pdn(_p)+"."}L+=dgMonth();L+=auRel();L+=dsMes();OCFG=0;L+=ocMonth();L+=rvMonth();L+=esMes();const f3=fluxo(),pgo=closeMoney();if(dpz==1)dpz=2;else if(dpz>=2)dpz=0;PH.push(pres);SH.push(SAT);if(SH.length>12)SH.shift();if(PH.length>12)PH.shift();{const bad=M.filter(m=>s[m[0]]<50).length;if(bad>=4)PT(-3,"vários ministérios em dificuldade ao mesmo tempo")}dsc=0;{ec.d=Math.max(0,ec.d-.5*72/80.5)}const ngp=PXPtot()>1e-9;PCZ=!ngp?"as contas pagas em dia":"as contas por pagar";if(!ngp){dstr++;pg(.4);if(dstr%3==0){PCZ="o país estável há 3 meses";pg(.6);PCZ="as contas pagas em dia"}if(!rsvU&&tes<.15){PCZ="não ter usado a reserva";pg(.3)}}else{dstr=0;pg(-.6)}rsvU=0;if(i>=1&&hum(G[2])<40){PCZ="a greve dos trabalhadores";cg(-.4)}L+=pgo+"<br>💰 Entrou "+fm(RECM)+", pagaste "+fm(lastPaid)+". "+(ngp?"Ficou por pagar "+fm(PXPtot())+".":"Saldo final: "+fm(tes)+".");
 if(wm<i-3)pres=Math.max(0,pres-1);if(s.tu>=60&&i%2==0)pres=cl(pres+1);if(s.cu>=60&&i%3==0)pres=cl(pres+1);
 L+=atrasoFx();
 PO=ec.o;ec.o=cl(ec.o+rnd(-5,5),30,130);wmod=WEV[rnd(0,WEV.length-1)];ec.o=cl(ec.o+(wmod.oil||0),30,130);PM=Math.max(.7,Math.min(1.3,PM+(wmod.pp||0)));{const rd=FS*.004;FS+=rd;L+="<br>📈 O Fundo Soberano rendeu "+fm(rd)+" (0,4% ao mês)."}if(i%12==11){if(OGN!=null){OGE=OGN;OGN=null}OGB=0;OGM=0;fsU=0;fsB=FS}ENT=proxEnt();L+="<br>🌍 "+wmod.t+(wmod.cost&&dsLv("am")?" Com Ambiente em "+eT(DSX.am)+", custa "+fm(wmod.cost*(1+dsV("am",DSF.am)))+".":"");
@@ -1952,7 +2015,7 @@ let lgSeen="",ntTm=0,dy=1,SCH=[],MLOG=[],RECM=0,PAIDM=0,ADV=null,BUSY=0,CLOSED=0
 function nota(t){const e=$("nota");if(!e||!t)return;notify(t);e.textContent=t;e.classList.add("on");clearTimeout(ntTm);ntTm=setTimeout(()=>e.classList.remove("on"),4000);e.onclick=()=>{e.classList.remove("on");clearTimeout(ntTm)}}
 function chkNota(){if(lg===lgSeen)return;lgSeen=lg;if(!lg||BUSY||mode!="gov")return;const t=String(lg).replace(/<br>/g," ").replace(/<[^>]+>/g,"").trim();lgSeen=lg="";if(t){regRes(t);resLin()}}
 {const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{chkNota()}catch(_){}return r}}
-const KO={dis:.5,inf:8.7,reag:8.6,sec:8.65,rec:0,desv:1,div:2,tb:2.5,fix:3,fol:4,fs:5,prm:6,oppx:7,opp:8,oppw:8.5,rqx:7.5,dec:9},SH4=["Social","Soberania","Infraestrutura","Economia"],WD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const KO={dis:.5,inf:8.7,reag:8.6,sec:8.65,aud:8.62,rec:0,desv:1,div:2,tb:2.5,fix:3,fol:4,fs:5,prm:6,oppx:7,opp:8,oppw:8.5,rqx:7.5,dec:9},SH4=["Social","Soberania","Infraestrutura","Economia"],WD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
 const recPend=()=>SCH.reduce((a,e)=>a+(e.k=="rec"&&!e.done?e.a:0),0);
 function estEv(e,f){f=f||fluxo();const W=OGC.reduce((a,x)=>a+x,0);return e.k=="rec"||e.k=="tb"?e.a:e.k=="div"?f.sai[1][1]:e.k=="fix"?f.sai.slice(2).reduce((a,x)=>a+x[1],0):e.k=="fol"?f.sai[0][1]*OGC[e.g]/W:0}
 function pendS(){const f=fluxo();return SCH.reduce((a,e)=>a+(!e.done&&(e.k=="div"||e.k=="fix"||e.k=="fol"||e.k=="tb")?estEv(e,f):0),0)}
@@ -1962,7 +2025,7 @@ if(i>0){const po=ENT.find(x=>x[0]=="Petróleo"),o=po?po[1]:0,ot=ENT.filter(x=>x[
 S.push({d:r(5,7),k:"rec",n:"Petróleo (1.ª tranche)",a:o*.6});
 S.push({d:r(13,15),k:"rec",n:ot.map(x=>x[0]).join(" + "),a:ot.reduce((a,x)=>a+x[1],0)});
 S.push({d:r(17,18),k:"rec",n:"Petróleo (resto)",a:o*.4});
-M.forEach(m=>S.push({d:r(3,17),k:"desv",m:m[0],hid:1}))}
+M.forEach(m=>S.push({d:r(3,17),k:"desv",m:m[0],hid:1}));Object.keys(AUR).forEach(k=>{if(NMX[k])S.push({d:r(3,17),k:"desv",m:k,hid:1})})}
 const dd=r(20,25);S.push({d:dd,k:"div"});S.push({d:Math.max(dd,r(26,28)),k:"fix"});
 for(let g=0;g<4;g++)S.push({d:dm<=29?dm:Math.min(dm,28+g),k:"fol",g:g});
 TB.filter(b=>b.m==i).forEach(b=>S.push({d:Math.min(b.d,dm),k:"tb",a:b.a+b.r,id:b.id}));S.push({d:dm,k:"fs"});DSD.forEach(x=>{if(x[0]==i%12&&x[1]>1)S.push({d:x[1],k:"dis",n:x[3]})});return S}
@@ -1979,7 +2042,7 @@ function resLin(){clearTimeout(rsTm);const b=CSN;rsTm=setTimeout(()=>{if(mode!="
 function logM(d,txt,sh,h){if(MLOG.some(x=>x.d==d&&x.t=="📅 "+fmtD(d)+" · "+txt+" → Disponível "+fm(tes)+"."))return;MLOG.push({d:d,t:"📅 "+fmtD(d)+" · "+txt+" → Disponível "+fm(tes)+".",s:sh||txt,h:h||sh||txt});hud();mvToast(d+" "+MS[i%12].slice(0,3)+" · "+(sh||txt))}
 function logE(d,txt,sh){if(MLOG.some(x=>x.d==d&&x.t=="📅 "+fmtD(d)+" · "+txt))return;MLOG.push({d:d,t:"📅 "+fmtD(d)+" · "+txt,s:sh||txt.replace(/^[^\p{L}]+/u,"")});hud();mvToast(d+" "+MS[i%12].slice(0,3)+" · "+(sh||txt.replace(/^[^\p{L}]+/u,"")))}
 function oppExec(d){const t=mv.t;XC="Jogada da oposição: "+t;apply(mv.fx);XC="";const zo=dsV("tc",DSF.tc);op=cl(op+2+zo,0,100);mv=null;MVAN=0;logE(d,"⚠️ A oposição executou: "+t+(zo?" (Oposição +"+(2+zo)+", com Telecomunicações em "+eT(DSX.tc)+")":" (Oposição +2)")+".")}
-function armDec(e,d,re){let f,lab;if(e.t=="c"){f=()=>showC(e.ev);lab="Crise: "+e.ev.t;if(!re)schedEm(d)}else if(e.t=="r"){e.st=2;e.done=1;const r=RQ[e.rk];if(!r)return;const dl=Math.min(diasM(i),d+8);r.av=d;r.dl=dl;SCH.push({k:"rqx",d:dl,rk:e.rk,hid:1});logE(d,"📩 O ministério «"+mn1(e.rk)+"» pede audiência. Prazo: "+fmtD(dl)+".","Audiência: Ministério "+mn1(e.rk));return}else if(e.t=="a"){f=()=>showAg(e);lab=e.ag.ti}else if(e.t=="rv"){f=()=>showRV(e);lab="Revisão do Orçamento"}else if(e.t=="mil"){f=()=>showMil(e);lab="Aviso dos militares"}else if(e.t=="vp"){f=()=>showVP(e);lab="Demissão do Vice-Presidente"}else{f=ogeEv;lab="Pedido de explicações sobre os gastos"}
+function armDec(e,d,re){let f,lab;if(e.t=="c"){f=()=>showC(e.ev);lab="Crise: "+e.ev.t;if(!re)schedEm(d)}else if(e.t=="r"){e.st=2;e.done=1;const r=RQ[e.rk];if(!r)return;const dl=Math.min(diasM(i),d+8);r.av=d;r.dl=dl;SCH.push({k:"rqx",d:dl,rk:e.rk,hid:1});logE(d,"📩 O ministério «"+mn1(e.rk)+"» pede audiência. Prazo: "+fmtD(dl)+".","Audiência: Ministério "+mn1(e.rk));return}else if(e.t=="a"){f=()=>showAg(e);lab=e.ag.ti}else if(e.t=="rv"){f=()=>showRV(e);lab="Revisão do Orçamento"}else if(e.t=="mil"){f=()=>showMil(e);lab="Aviso dos militares"}else if(e.t=="vp"){f=()=>showVP(e);lab="Demissão do Vice-Presidente"}else if(e.t=="au"){if(!AUD){e.st=2;e.done=1;return}auRes();f=()=>showAud(e);lab="Resultado da auditoria"}else{f=ogeEv;lab="Pedido de explicações sobre os gastos"}
 e.fn=f;e.st=1;e.done=1;pend.push(f);if(!re)logE(d,"⚡ "+lab)}
 const PAISES=["Portugal","Brasil","Angola","China","França","Emirados Árabes Unidos","Japão","Índia"];
 function schedEm(d){if(d+2>diasM(i)-1||SCH.some(e=>e.t=="a"&&e.ag.y=="em"&&e.st<2&&!e.done))return;const w=M.map(m=>[m[0],m[1],s[m[0]]]).sort((a,b)=>a[2]-b[2])[0];if(!w||w[2]>=45)return;SCH.push({k:"dec",t:"a",d:d+2,st:0,ag:{y:"em",k:w[0],nm:w[1],ti:"Reunião de emergência · "+w[1],tx:"A crise afeta este setor. O ministro pede ao Presidente que acompanhe a reunião.",ef:"o setor melhora",rf:"o setor piora e Prestígio ↓"}})}
@@ -2007,7 +2070,7 @@ function rearm(){pend=[];SCH.forEach(e=>{if(e.k=="dec"&&e.st==1)armDec(e,0,1)})}
 function schedDecs(){const dm=diasM(i),used=new Set(),pk=(a,b)=>{for(let t=0;t<40;t++){const d=rnd(a,b);if(!used.has(d)){used.add(d);return d}}return rnd(a,b)};
 pend.forEach(f=>{const e={k:"dec",hid:1,d:pk(3,dm-3),st:0};if(f.rk){e.t="r";e.rk=f.rk}else if(f.ev){e.t="c";e.ev=f.ev}else e.t="o";SCH.push(e)});pend=[];
 if(mv){const dx=pk(Math.min(12,dm-3),dm-2),da=Math.max(2,dx-rnd(5,8));SCH.push({k:"opp",d:da,hid:1},{k:"oppw",d:Math.max(da+1,dx-1)},{k:"oppx",d:dx,hid:1});MVDX=dx;MVAN=0}
-if(prm&&prm.at-1==i)SCH.push({k:"prm",d:dm-1});if(i==0&&(PROM||[]).some(p=>p.id=="trv"||p.id=="sub"))SCH.push({k:"dec",t:"c",ev:FUEL,hid:1,d:pk(6,dm-4),st:0});SCH.push({k:"inf",d:pk(5,dm-2),hid:1});if(i>0&&i%6==0&&RVL!=i){SCH.push({k:"dec",t:"rv",d:2,st:0,g:-5});used.add(2)}if(mc>0&&hum(G[3])<ML_LIM)SCH.push({k:"dec",t:"mil",d:2,st:0,g:-6});if(VPV)SCH.push({k:"dec",t:"vp",d:2,st:0,g:-7});reaMes();dsAg();schedAg(dm,pk)}
+if(prm&&prm.at-1==i)SCH.push({k:"prm",d:dm-1});if(i==0&&(PROM||[]).some(p=>p.id=="trv"||p.id=="sub"))SCH.push({k:"dec",t:"c",ev:FUEL,hid:1,d:pk(6,dm-4),st:0});SCH.push({k:"inf",d:pk(5,dm-2),hid:1});if(i>0&&i%6==0&&RVL!=i){SCH.push({k:"dec",t:"rv",d:2,st:0,g:-5});used.add(2)}if(mc>0&&hum(G[3])<ML_LIM)SCH.push({k:"dec",t:"mil",d:2,st:0,g:-6});if(VPV)SCH.push({k:"dec",t:"vp",d:2,st:0,g:-7});reaMes();auMes();dsAg();schedAg(dm,pk)}
 function payOld(d){}
 function* payG(n,a,d,fl){if(a<=1e-9)return 0;let q=Math.min(tes,a),sh=a-q;
 while(sh>1e-9&&rsv>.005){const u=Math.min(rsv,.5),ch=yield{pausa:1,n:n,sh:sh,dia:d,u:u,mes:MS[i%12]};if(ch!=="r")break;rsv-=u;tes+=u;rsvU=1;RB&&(RB.u=(RB.u||0)+u);logM(d,"Reserva −"+fm(u),"Reserva −"+fm(u),"Reserva");q=Math.min(tes,a);sh=a-q}
@@ -2028,10 +2091,11 @@ else if(e.k=="rqx"){const r=RQ[e.rk];if(r&&r.av!=null){const k=e.rk;r.av=null;r.
 else if(e.k=="oppw"){if(mv&&MVAN)logE(d,"⏳ Último dia para responder à oposição.","Prazo: resposta à oposição")}
 else if(e.k=="oppx"){if(mv)oppExec(d)}
 else if(e.k=="inf"){ocInf(d)}
+else if(e.k=="aud"){auEv(e,d)}
 else if(e.k=="reag"){reaFaz(d,e.x)}
 else if(e.k=="sec"){dsReg(d,e.q)}
 else if(e.k=="dec"){armDec(e,d)}
-else if(e.k=="desv"){if(MN[e.m]&&MN[e.m].g<35&&Math.random()<.2){const m=M.find(x=>x[0]==e.m),_b=snp();ESC[e.m]=i;PCZ="o escândalo de corrupção";const q=Math.min(tes,.3);tes-=q;if(q<.3-1e-9)PXP.push({n:"Desvios de verbas",a:.3-q,m:i,f:0});pg(-.4);cg(-.4);apply({ju:-1});const _w=ocClue(e.m,"g");logM(d,"Escândalo de corrupção: o "+ocT(e.m)+" desviou verbas −"+fm(.3)+fxT(_b,1)+(_w?" 🕵️ "+_w:""),"Desvio de verbas −"+fm(.3),"Desvio de verbas")}}
+else if(e.k=="desv"){if(auCor(e.m)&&Math.random()<(AUR[e.m]!=null?Math.min(AUV.riscoX,AUV.risco+AUV.riscoM*(i-AUR[e.m])):AUV.risco)){const _b=snp(),_l=AUR[e.m]!=null;ESC[e.m]=i;PCZ="o escândalo de corrupção";const q=Math.min(tes,.3);tes-=q;if(q<.3-1e-9)PXP.push({n:"Desvios de verbas",a:.3-q,m:i,f:0});pg(-.4);cg(-.4);if(_l){custoP(AUV.lemb,"o escândalo que a auditoria não viu");delete AUR[e.m]}apply({ju:-1});auPub(e.m,d);const _w=ocClue(e.m,"g");logM(d,"Escândalo de corrupção: o "+ocT(e.m)+" desviou verbas −"+fm(.3)+fxT(_b,1)+(_l?" A imprensa lembra que a auditoria não viu nada.":"")+(_w?" 🕵️ "+_w:""),"Desvio de verbas −"+fm(.3),"Desvio de verbas")}}
 if(e.k!="dec")e.done=1}
 function* execDayG(d){const evs=SCH.filter(e=>e.d==d&&!e.done).sort((a,b)=>KO[a.k]-KO[b.k]||(a.g||0)-(b.g||0));for(const e of evs)yield* execEv(e,d)}
 function dayHdr(){const m=48-i,ex=m>1?"Faltam "+m+" meses para as eleições":"Eleições este mês";$("sub").textContent=dy+" de "+MS[i%12]+" de "+(2027+Math.floor(i/12))+" · "+ex;const t=$("tira");if(t)t.innerHTML=tiraHtml()}
@@ -2154,7 +2218,7 @@ const DGD={sa:["Médicos e enfermeiros","Medicamentos e material clínico","Hosp
 const dg=k=>DG[k]||(DG[k]={p:[DGD[k][4],DGD[k][5],DGD[k][6]],st:100,ob:0,n:0,ed:70,arr:0,wr:0,tr:0,au:0,mv:0,mc:rnd(35,80),ml:rnd(35,80)});
 const dgN=k=>{const m=M.find(x=>x[0]==k);return m?m[1]:NMX[k]};
 const dgV=k=>{const g=PL.findIndex(p=>p[2].includes(k));return PCT[k]==null||g<0?0:MBASE()*(OGC[g]/CARD0[g])*PCT[k]/100*(ALC[k]||1)};
-const dgW=k=>{const d=dg(k),q=MN[k]?[MN[k].c,MN[k].l]:[d.mc,d.ml];return cl(.40-(q[0]+q[1])/2*.0048+(d.tr>0?.05:0)-d.wr,.01,.4)};
+const dgW=k=>{const d=dg(k),q=MN[k]?[MN[k].c,MN[k].l]:[d.mc,d.ml];return cl(.40-(q[0]+q[1])/2*.0048+(d.tr>0?.05:0)+(auCor(k)?AUV.rou:0)-d.wr,.01,.4)};
 function dgCalc(k){const d=dg(k),D=DGD[k],V=Math.max(0,dgV(k)+FX[fund[k]!=null?fund[k]:1]),B=MBASE()*PCT[k]/100,W=dgW(k),lost=Math.min(V*.9,V*W+rvFuga(k)),P=d.p;
 let sal=V*P[0]/100-lost*P[0]/100,fu=V*P[1]/100-lost*P[1]/100,inf=V*P[2]/100-lost*P[2]/100;
 const fol=B*D[4]/100,rm=Math.max(0,B*(1-.12)-fol),f0=rm*D[5]/(D[5]+D[6]),i0=rm*D[6]/(D[5]+D[6]);
@@ -2191,7 +2255,7 @@ function dgData(k){const A=DAD[k];if(!A)return"";const d=dg(k);if(!d.x)d.x=A.map
 const arM=k=>i<1||!snapS||snapS[k]==null?arH(sgn(pred(k))):arw(s[k],snapS[k]);
 const mEst=k=>{const n=NMX[k],v=n?dgSt(k):s[k],x=E5(v);return '<div class="mest"><div class="st2" style="color:'+x[1]+'">'+eT(v)+' '+(n?arN(k):arM(k))+'</div>'+bar2(v,x[1],1)+'</div>'};
 const mTop=k=>{const vo=vOGE(k);return vo!="—"?'<div class="tag" style="text-align:left;margin:4px 0 12px">Verba '+vo+"</div>":""};
-function dgAudBtn(k){if(!DGD[k])return"";const q=audPq(k);if(q)return'<div class="news">'+q+"</div>";return '<button class="gh" data-dg="au" data-k="'+k+'"'+""+'>Mandar auditar este ministério<small>'+("Desperdício −"+String(audEf()).replace(".",",")+" pontos em 3 meses · "+polTx(-3))+'</small></button>'}
+function dgAudBtn(k){if(!DGD[k])return"";const q=audPq(k);if(q)return'<div class="news">'+q+"</div>";return '<button class="gh" data-dg="au" data-k="'+k+'">Mandar auditar</button>'}
 const DGS={sa:"Stock de medicamentos a acabar",ed:"Livros e material escolar a acabar",de:"Combustível e munições a acabar",in:"Viaturas paradas por falta de combustível",ag:"Sementes e adubos a acabar"};
 const dgStk=k=>DGS[k]||(DGD[k][1]+" a faltar"),dgAli=k=>DGD[k][3].replace(/ \(.*\)/,"")+" em falta";
 /* ===== GABINETE PRESIDENCIAL: a voz informa, a ficha age ===== */
@@ -2213,8 +2277,8 @@ if(c.st<60){const l=c.st<20?3:c.st<40?2:1,v=Math.round(c.st);add("fun",l,sh+" a 
 if(c.ci<.25){const l=ip>=3?3:2;add("inf",l,ip>=1?"obra parada há "+gbMes(ip):"obra parada por falta de verba","Obra parada por falta de verba em "+wh+(ip>=1?" há "+gbMes(ip):""),"🏗️ <b>Obra parada por falta de verba</b>"+(l==3?" · há vários meses.":"."))}
 else if(ia>=2&&c.ci<.85)add("inf",1,"obra atrasada há "+gbMes(ia),"Obra atrasada há "+gbMes(ia)+" em "+wh+" · a verba de infraestrutura chega a "+Math.round(c.ci*100)+"% do necessário","🏗️ <b>Obra atrasada</b> · a verba de infraestrutura não chega.")}
 {const W=c.W,wu=d.wu||0,pc=Math.round(W*100);
-if(W>.25||(wu>=3&&W>=.1))add("des",3,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":"")+" · auditoria ou novo ministro ajudam","🕳️ <b>Perdas muito elevadas</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho. Uma auditoria ou a troca do ministro podem ajudar.");
-else if(W>.15)add("des",2,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":"")+" · auditoria ou novo ministro ajudam","🕳️ <b>Perdas elevadas</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho. Uma auditoria ou a troca do ministro podem ajudar.");
+if(W>.25||(wu>=3&&W>=.1))add("des",3,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":""),"🕳️ <b>Perdas muito elevadas</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho.");
+else if(W>.15)add("des",2,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":""),"🕳️ <b>Perdas elevadas</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho.");
 else if(W>=.1)add("des",1,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":"")+" em "+dgN(k),"🕳️ <b>Perdas a vigiar</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho.")}
 return a}
 /* ordem: Alimentação sempre ao topo; depois gravidade; em empate Salários primeiro */
@@ -2223,16 +2287,15 @@ const gabTop=k=>gabAl(k).sort(gabCmp)[0]||null;
 function dgAlerts(k){return gabAl(k).filter(a=>!(a.d=="des"&&a.l==1)).sort(gabCmp).map(a=>'<div class="news">'+a.q+"</div>").join("")}
 /* ---- registo de ações da ficha ---- */
 function gabAct(k,t){(GBA[k]=GBA[k]||[]).push(t)}
-function dgAud(k){const d=dg(k);if(audPq(k))return false;gabAct(k,"aud");d.ae=audEf()/300;d.au=3;AUL[k]=i;PCZ="uma auditoria ao ministério";const _b=snp();polit(-3);lg="🔍 Auditoria lançada em "+dgN(k)+": o desperdício baixa ao longo de 3 meses. Custo político: "+(fxN(_b)||"nenhum")+".";return true}
-function dgNew(k){if(!DGD[k])return;const d=dg(k);d.tr=3;d.wr=0;d.au=0;d.wu=0;d.wl=null;if(MN[k]){d.mc=MN[k].c;d.ml=MN[k].l}else{d.mc=rnd(35,80);d.ml=rnd(35,80)}}
+function dgNew(k){if(!DGD[k])return;const d=dg(k);d.tr=3;d.wr=0;d.au=0;d.cz=0;d.wu=0;d.wl=null;if(MN[k]){d.mc=MN[k].c;d.ml=MN[k].l}else{d.mc=rnd(35,80);d.ml=rnd(35,80)}}
 function dgMonth(){const ms=[];Object.keys(DGD).forEach(k=>{const d=dg(k),c=dgCalc(k),nm=dgN(k);
 d.arr=c.arr?d.arr+1:0;d.ia=c.ci<.85?(d.ia||0)+1:0;d.ip=c.ci<.25?(d.ip||0)+1:0;if(d.wl!=null&&c.W>d.wl+.0005)d.wu=(d.wu||0)+1;else d.wu=0;d.wl=c.W;if(d.pay>0)d.pay--;if(c.arr&&s[k]!=null&&!RQ[k]&&!DLV[k])RQ[k]={t:"Reforço para pagar os salários em atraso",c:Math.max(.02,Math.round(c.fol*.4*1000)/1000),n:0,sal:1};d.st=c.st;d.mv=0;d.ob+=c.inf;let nb=0;const cost=Math.max(c.i0*6,1e-6);while(d.ob>=cost){d.ob-=cost;d.n++;nb++;d.ed=Math.min(100,d.ed+8);ms.push("🏗️ "+nm+": obra concluída.")}
-d.ed=cl(d.ed+(c.ci-1)*5,0,100);if(d.tr>0)d.tr--;if(d.au>0){d.au--;d.wr=Math.min(.12,d.wr+(d.ae==null?.03:d.ae))}else if(d.wr>0)d.wr=Math.max(0,d.wr-LIM.audF)
+d.ed=cl(d.ed+(c.ci-1)*5,0,100);if(d.tr>0)d.tr--;if(d.au>0){d.au--;d.wr=Math.min(.12,d.wr+(d.ae==null?.03:d.ae))}else if(d.cz>0){d.cz--;d.wr=Math.min(.12,d.wr+AUV.corte)}else if(d.wr>0)d.wr=Math.max(0,d.wr-LIM.audF)
 dgEvo(k,c,nb);let dl=0;if(c.arr){dl-=3;ms.push("💸 "+nm+": Salários em atraso ("+d.arr+(d.arr>1?" meses":" mês")+"). Greve e descontentamento a crescer.")}if(d.arr>=2)DGSF=1;
 if(c.st<40){dl-=2;ms.push("📉 "+nm+": "+dgStk(k)+".")}else if(c.st<70)dl-=1;
 if(!c.aOk){dl-=2;ms.push("🍽️ "+nm+": "+dgAli(k)+".")}if(c.W>.2)dl-=1;
 if(!dl&&c.W<.1&&c.st>=85)dl=1;if(dl&&s[k]!=null)apply({[k]:dl})});return ms.length?"<br>"+ms.slice(0,4).join("<br>"):""}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dg]");if(!b||b.disabled)return;const a=b.dataset.dg,k=b.dataset.k;if(a=="au"){const q=audPq(k);if(q){nota(q);return}dgAud(k)}save();renderMi();hud()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dg]");if(!b||b.disabled)return;const a=b.dataset.dg,k=b.dataset.k;if(a=="au")auAsk(k)});
 function fimMes(){ldUpd();
 let igC=0;const pt={...pat};G.forEach((q,j)=>{if(hum(q)<40&&!att[j]){const f={};q[2].forEach(k=>f[k]=-2);apply(f);if(!igC){PCZ="grupos abaixo de 40 ignorados";cg(-.5);igC=1}}});att={};ig={};po={};pat={};popSel=null;mc=hum(G[3])<ML_LIM&&!pt[3]?mc+1:0;const cz=causas(),z=cz.length?cz[0][0]:"";
 hud();if(z)return over("💥",z=="go"?"Golpe de Estado":"Fim de governo",causaT(cz));

@@ -1,6 +1,6 @@
 # Passagem de trabalho: Rumo à Presidência
 
-Atualizado a 24 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
+Atualizado a 25 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
 
 ## 1. Estado atual
 
@@ -31,7 +31,10 @@ Atualizado a 24 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Auditoria ortográfica | **Feita na branch**, com as dúvidas decididas pelo dono. Lista completa em `correcoes-de-lingua.md` |
 | Junção à `main` | **Não autorizada** |
 | Equilíbrio das províncias (custo, resistência, saturação) | **Por decidir**. A proposta de valores está na secção 4, Visitas |
-| Governação | **Adiada**. Não se toca |
+| Auditoria a ministérios, nova regra | **Implementada na branch** (25 de dezembro), à espera do teste do dono. É o molde das outras ações (secção 4, Molde das ações) |
+| Médicos, professores e polícia como forças com memória | **Lógica aprovada, não implementada.** Só depois de o dono jogar a auditoria |
+| Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde |
+| Resto da governação | Muda ação a ação, com ordem do dono |
 
 O que foi feito até aqui:
 
@@ -52,7 +55,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: texto do mandato outra vez à esquerda |
+| o mais recente da branch | Só na branch: auditoria com resultado e teste `auditoria` |
+| `846dc8f` | Só na branch: texto do mandato outra vez à esquerda |
 | `2add615` | Só na branch: unidades, relatório, promessa e textos do mandato; teste `apresentacao` |
 | `79442b2` | Só na branch: leituras fáceis sem explicação; botões ao centro |
 | `30daa69` | Só na branch: cartões do Painel sem "Desempenho" |
@@ -170,6 +174,24 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Faixa dos ministérios:** texto inteiro, em várias linhas se for preciso. Já não desliza.
 - **Relatório do mês:** do saldo inicial ao saldo final, com todas as parcelas (`RB.t`, `RB.u` reserva, `RB.f` Fundo). Em janeiro não entra receita: é regra do jogo (`buildSch`), não erro.
 - **Promessa** (`prmTx`): texto, meta, ponto atual, prazo e custo. Falhar custa **Prestígio**, não aprovação. `prmCt` repete a conta de `prmChk`: se uma mudar, muda a outra.
+
+### Molde das ações (decidido pelo dono)
+- **O botão cala-se.** Sem custos nem avisos antes. O preço aparece depois, no aviso que some sozinho.
+- **O jogo mostra o estado, não dá a receita.** Sinais e consequências, nunca conselhos.
+- **O Prestígio não é taxa no clique.** Mexe no fim, conforme o resultado. No clique paga-se dinheiro, dia e tempo.
+- **Alguém se ressente** e reage à sua maneira. Não fazer nada também tem preço. Não pode haver botão grátis.
+
+### Auditoria (valores em `AUV`)
+- **Arranque:** dia e um quinto da verba mensal (US$ 10 a 40 milhões), só do Disponível. Uma de cada vez no governo, uma por ano em cada ministério. Resultado em 80 a 100 dias.
+- **Reação do ministro**, pela lealdade: acima de 68 colabora; 45 a 68 abranda o trabalho; abaixo de 45 fala à imprensa ou esconde papéis.
+- **Sinal a meio:** engana 1 vez em 5.
+- **Corrupção** (integridade abaixo de 35), provada 4 em 5 vezes, 3 em 5 com papéis escondidos. O jogador escolhe: demitir e anunciar (Prestígio +8, Assembleia −4, Oposição +3) ou abafar (fica leal e deixa de roubar; 3% por mês de vazar, 6% se já saiu, e aí perde-se o dobro de um escândalo normal).
+- **Já era pública:** Prestígio +3 e o ministro cai sozinho.
+- **Desleixo** (desperdício acima de 12%): Prestígio −2, desperdício −3 pontos em 3 meses.
+- **Nada:** Prestígio −5. Pedir desculpa gasta o dia e dá Oposição +2; calar deixa o ministro ofendido 6 meses (atrasos, 5% por mês de se demitir).
+- **A equipa falhou e havia corrupção:** ecrã e registo iguais aos de "nada". O jogador não sabe. O risco de escândalo passa de 20% e sobe 4 pontos por mês, até 60%, e o escândalo custa mais 5.
+- **Porquê o desperdício do corrupto (+4 pontos):** antes, a corrupção não mexia no desperdício, e o sinal que o dono pediu não existia. O relatório do mês mostra as perdas dos ministérios auditados durante 6 meses.
+- **Medido em 20 000 auditorias:** às cegas rende em média −2,6 de Prestígio; seguindo a pista dos serviços de informação, +0,5. "Nada" com perdas ainda altas é corrupção em 1 de cada 4 casos.
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
@@ -320,7 +342,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 2. Depois do teste, dizer se o voto útil fica e se o Difícil está fácil de mais para quem segue os avisos. Só então se recalibra.
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
-5. Dizer o que quer na governação, que está adiada.
+5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
+6. Dizer que frases com receita saem do resto do jogo. Já decidido e por aplicar: frase da ajuda entre ministérios, cartão "Perdas elevadas" com valor, botões das províncias só com o nome, botões de uma linha.
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
@@ -354,6 +377,11 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **A promessa escolhe-se depois de o Painel estar desenhado:** é preciso `renderPn()` a seguir, ou o Gabinete não a mostra no primeiro dia.
 
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
+
+- **`dg(k)` rebenta em `ec`, `fi` e `pg`:** não têm gavetas (`DGD`), por isso não podem ser auditados. Confirmar `DGD[k]` antes.
+- **`AU` é o som.** A auditoria usa `AUV`.
+- **`pagaG` vai à Reserva sem perguntar.** Usa-se nas visitas, no Conselho e no reforço às tropas. O dono decidiu que nas crises o dinheiro sai na escolha e que o jogo pergunta antes de ir à Reserva: não usar `pagaG` tal como está.
+- **A sobra do Disponível vai para o Fundo Soberano** no último dia do mês.
 
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.

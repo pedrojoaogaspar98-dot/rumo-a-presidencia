@@ -115,5 +115,13 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - O aviso "país a piorar" diz em quê. A ajuda entre ministérios e os botões de verba têm texto novo.
 - Alinhamento, regras e valores iguais.
 
+## Mandato: auditoria
+- O botão diz só "Mandar auditar". Custa dinheiro e o dia, sem Prestígio no clique. O resultado chega cerca de 3 meses depois.
+- O ministro reage conforme é, e há sinais a meio, nem sempre certos.
+- Resultado: corrupção (demitir e anunciar, ou abafar), desarrumação, nada, ou o que já era público. O Prestígio mexe só no fim.
+- Um caso abafado pode vir a público. Uma auditoria em vão deixa o ministro ofendido.
+- Um ministro corrupto passa a desperdiçar mais verba. O relatório do mês mostra as perdas dos ministérios auditados.
+- Os avisos de desperdício já não aconselham o que fazer.
+
 ## v18.1
 - A Marginal substitui a savana na campanha e na faixa fina do Painel. Regras, textos e calibração iguais.
