@@ -39,7 +39,7 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. Guardado no GitHub na branch **`passo-1-aprovado`**, que não se mexe (o ambiente recusa etiquetas) |
 | O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
-| Passo 2: um só dinheiro | **Desenho aprovado com condições** (26 de dezembro). O corte foi medido outra vez e **espera o sim do dono**. Nada implementado. Secção 4, «Um só dinheiro» |
+| Passo 2: um só dinheiro | **Implementado só na branch, à espera do teste do dono no telemóvel** (26 de dezembro). E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
 | Passos 3 a 8 | **Não iniciados.** 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -62,6 +62,7 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
+| «Passo 2: um só dinheiro» | Só na branch, a seguir a `5cca708`: Orçamento que só autoriza, corte pelo desperdício, verba para imprevistos, Tribunal de Contas, conta inteira nas Finanças; teste `dinheiro` |
 | `6fa1e67` | **Passo 1 aprovado.** Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
 | `8a2a093` | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
 | `d83624b` | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
@@ -209,14 +210,14 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Notas do teste do passo 1, a cumprir nos passos seguintes:**
   - **Dinheiro é facto e mostra-se antes.** O subsídio aos combustíveis só dizia os 60 milhões depois de aceite. Vale para todas as crises (passo 4).
   - **«O governador do Banco Central reagiu»** aparece em «Hoje» logo abaixo da fala dele. É repetição: sai com os Recados, ou antes se o dono quiser.
-  - **Finanças:** o «faltam» não batia com o Disponível e o «a pagar», porque a receita prevista não aparece. O cartão «Por pagar» mostrava a falta. Resolve-se no passo 2.
+  - **Finanças:** o «faltam» não batia com o Disponível e o «a pagar», porque a receita prevista não aparece. O cartão «Por pagar» mostrava a falta. **Resolvido no passo 2.**
 - **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. **Foi acrescento do Claude, não pedido pelo dono, e está em teste.** Se os sinais precisam de um sítio, esse sítio decide-se com o dono, como os outros ecrãs. Até lá, não pôr lá vozes novas.
 
 ### Fecho do mês, Reserva e atraso (passo 1)
 - **Sobra (`SBR`, `levaSobra`):** no fecho, `pagaAtr` paga primeiro os atrasos, do mais antigo para o mais recente. O resto fica no Tesouro, salvo escolha no "Resumo do mês". A escolha não passa para o mês seguinte: nada vai para o Fundo sozinho. Amortizar baixa a prestação 0,5% do valor por mês, a mesma regra do Fundo.
 - **Reserva (`pedeCx`, `payG`, `contas`):** ordem do dono, "nunca ir à Reserva sem eu saber". Antes de gastar mostra a falta e a Reserva antes e depois. **Sai só o que falta, ao milhão, sem blocos**: a sobra do fecho nunca é dinheiro da Reserva. O texto do Prestígio saiu do botão, sem substituto. Nas Finanças, o cartão só aparece quando falta mesmo dinheiro (`rsvF`). No Conselho delegado não há volta: o Vice-Presidente já decidiu.
 - **Uma pergunta por conta:** sem blocos, cada conta sem cobertura pergunta por si. Em meses com receita cortada, 2,4 perguntas em média e 6 no máximo.
-- **Duodécimo:** compara o que saiu no mês (`gasM`, sem atrasos antigos) com Orçamento ÷ 12 mais a folga herdada. O pedido de explicações por passar o limite está suspenso (ver abaixo). Investimento, viagens e pedidos dos ministérios ainda não entram em "Pagaste": é do passo 2.
+- **Limite do mês:** `gasM` (tudo o que saiu, sem atrasos antigos) contra Orçamento ÷ 12 (`gasL`). Desde o passo 2 contam também viagens, pedidos dos ministérios e desvios.
 - **Apoio da Assembleia:** fora do resultado do voto, só `asPal()`, "subiu" e "desceu". Sem barra, porque a largura entregava o valor.
 - **Posse (`POSC`):** está ao lado de `causas()`. **Só se promete na posse o que o motor faz.** Quando o passo 4 mudar a derrota por Finanças, muda-se a posse na mesma tarefa.
 - **Dificuldade, mesmos mandatos de antes, com a escada:** Normal, de 20,9 para 22,4 meses e de 2,9 para 4,0% de reeleições; outro jogador automático, de 19,6 para 21,0 e de 2,4 para 3,4%; Difícil, de 17,8 para 19,0 e de 2,1 para 2,4%. Um pouco mais fácil. Não se afinou nada.
@@ -240,14 +241,14 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
   | Hoje | 72,8% | 61,3% |
 
   **O salto vem da Reserva exata**, e escapou na altura porque não se voltou a medir: repondo só os lotes de US$ 500 milhões, volta a 63% e 49%. O troco de cada lote era dinheiro no bolso. As decisões de hoje mexem cerca de 1 ponto. 
-- **BASE NOVA, decidida pelo dono a 26 de dezembro: 73% (deve 3 meses) e 61% (paga sempre).** A de 60/50 morreu. A causa foi a Reserva exata tirar o troco dos lotes. A Reserva exata fica e não se afina nada agora, porque o passo 2 volta a mexer no dinheiro. **O passo 2 compara-se com 73/61, nunca com 60/50.**
+- **BASE NOVA, decidida pelo dono a 26 de dezembro: 73% (deve 3 meses) e 61% (paga sempre).** A de 60/50 morreu. A causa foi a Reserva exata tirar o troco dos lotes. A Reserva exata fica e não se afina nada agora, porque o passo 2 volta a mexer no dinheiro. O passo 2 comparou-se com 73/61 e criou a base seguinte, **69/57**.
 - **Aliados:** o atraso não aciona a cobrança do aliado (`ALK`), para não haver Oposição escondida por cima.
 
-**Folga herdada (`folga`, `herd`), TEMPORÁRIA por decisão do dono:** salários, dívida herdada e despesas fixas não contam contra o duodécimo até ao passo 2. **Morre no passo 2**, quando o Orçamento e o Tesouro forem um só dinheiro; nesse passo, mostrar outra vez os meses acima do limite. **Atenção:** ela só cobre as contas fixas. Sem viagens, decisões pagas nem greve, 1% dos meses passa o limite; com qualquer uma delas, 95 a 99%, porque o Orçamento não deixa margem.
+**Folga herdada: MORREU no passo 2**, como decidido.
 
 **Para o passo 5 (decisão do dono, não mexer antes):** a greve tira Satisfação, que é decorativa (E7). Ou a Satisfação passa a contar, ou a greve tira Aprovação.
 
-**Pedido de explicações SUSPENSO por decisão do dono, até ao passo 2 (`PEX`=0):** passar o duodécimo não dá pedido nem castigo enquanto houver dois dinheiros. Suspende-se a acusação, não a informação: o relatório do mês mostra «Pagaste» (e «Gasto deste mês», se também pagou atrasos) e «Limite do Orçamento»; as Finanças mostram o mesmo durante o mês. **No passo 2:** mostrar os meses acima do limite e decidir com o dono como o pedido volta. O ecrã (`ogeEv`) ficou no código para isso.
+**Pedido de explicações:** voltou no passo 2, pelo Tribunal de Contas. O antigo (`PEX`, `ogeEv`) saiu do código.
 
 **Governador do Banco Central (`BCR`, `bcUsou`, `bcFecho`, `bcMes`):** entrou no lugar do prémio por não usar a Reserva, que saiu. Porquê: prémio que se perde sem saber é cálculo escondido. Reage **depois** da escolha, sem números, e **não mexe em nada**.
 - **Usou:** fala no dia seguinte, uma vez por mês. A sós, na rádio ao 2.º mês seguido, falta à cerimónia ao 3.º; com a Reserva quase vazia, entra sem bater.
@@ -272,15 +273,15 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 
 ### Assembleia a pesar mais: implementada na branch, à experiência
 Aprovada pelo dono a 25 de dezembro para ele jogar. **Não afinar mais em simulação** até ele dizer como correu. Valores em `ASV`.
-- **Causa à vista (condição do dono):** o ecrã da votação lista o que veio do pedido (obras, apoio, corte, cansaço, dívida). A dívida tem linha própria, com o ano e o pedido, no registo de cada mês e nas Finanças. O cartão "Apoio na Assembleia" mostra as últimas 3 causas em 6 meses (`ASR`).
-- **−10%:** apoio +10, limpa o cansaço e metade do corte mensal volta como alívio da dívida, a partir de abril. Não foi simulado. Só em caixa, um corte no primeiro ano custa cerca de US$ 6 mil milhões no mandato.
+- **Causa à vista (condição do dono):** o ecrã da votação lista o que veio do pedido (obras, apoio, corte, cansaço, Tribunal de Contas). A dívida automática do pedido saiu no passo 2. O cartão "Apoio na Assembleia" mostra as últimas 3 causas em 6 meses (`ASR`).
+- **−5%** (o −10% saiu no passo 2): apoio +10 e limpa o cansaço, os valores que o −10% tinha. Foi assim que se mediu.
 - **Não propor:** apoio −6, para não ser saída grátis.
 - **Recusar as obras:** apoio −4, além do corte. Este valor não estava na tabela aprovada; foi dito ao dono.
 - **Receber deputados:** +5, gasta o dia, uma vez por mês, metade em meses seguidos.
 - **Obras sem dinheiro:** pergunta antes de ir à Reserva.
 - **Episódios:** lista em `episodios-assembleia.md`, por aprovar. Não estão no jogo; até lá o apoio não tem os ±12 por trimestre da simulação.
-- **Último ano:** o Orçamento votado em novembro de 2030 só valeria depois do mandato, por isso não cria dívida nem alívio.
-- **Limite:** a dívida do Orçamento é uma prestação mensal; não soma ao número "Dívida total".
+- **Último ano:** o Orçamento votado em novembro de 2030 só valeria depois do mandato.
+- **Tudo o que vem abaixo sobre dívida do pedido é história:** a regra saiu no passo 2.
 
 Proposta como foi simulada:
 Descoberta: `dvm()` é fixo (US$ 1,35 mil milhões por mês), seja qual for a dívida. Por isso pedir mais no Orçamento não custa nada.
@@ -302,55 +303,63 @@ O dono parou a afinação até a Assembleia pesar. A Assembleia já pesa na bran
 - **Cuidado ao simular:** duas vezes, um resultado bom nas primeiras sementes não se confirmou com mandatos novos. Validar sempre com sementes por usar.
 
 ### Orçamento anual
-- **Passos:** proposta em outubro (−10%, o mesmo, +5% ou +10%, ou não propor), votação em novembro, promulgação em dezembro. A receita mensal muda em janeiro.
+- **Passos:** proposta em outubro (−5%, o mesmo, +5% ou +10%, ou não propor), votação em novembro, promulgação em dezembro. Em janeiro muda o que se pode gastar, nunca a receita. Cada opção mostra antes o que se paga por mês e o que falta ou sobra com a receita de hoje.
 - **Só se recebe o que se pediu, ou menos.** Petróleo, prioridades, dívida e execução deixaram de mexer na autorização. O preço do petróleo continua a mexer na receita mensal (`proxEnt`), mas não na dívida.
 - **Votação:** decide-se uma vez e fica em `OGP.r` (`g` pontos em falta, `f` cansaço, `cp` preço das obras, `cf` parte do preço que vem do cansaço, `t` resultado, `L` linhas com a causa). Só vai para o registo ao carregar em "Continuar".
 
-### Um só dinheiro (passo 2): aprovado com condições, nada implementado
-Medido num protótipo fora do repositório. Valores por mês, em mil milhões de dólares.
+### Um só dinheiro (passo 2): implementado na branch, à espera do teste
+Valores por mês, em mil milhões de dólares.
 
-- **As verbas substituem «Salários + Pensões» (1,05) e «Despesas fixas» (0,80).** O total pago fica igual, 3,20: dívida 1,35 · salários dos ministérios 0,69 · pensões 0,17 · funcionamento e obras 0,99. O 0,17 é o que sobra de 1,85 depois das verbas (1,68); chamar-lhe pensões é proposta.
-- **Desperdício:** faz parte da verba. Sai do Tesouro e não chega ao serviço (cerca de 0,20). Auditar não devolve dinheiro: faz chegar mais.
-- **Não pagar tem efeito real:** o que ficar por pagar em funcionamento e obras não chega ao ministério nesse mês.
-- **As necessidades dos ministérios deixam de crescer com o Orçamento.** Hoje verba e necessidade sobem juntas, e por isso pedir mais não muda nenhum ministério.
-- **O Orçamento deixa de multiplicar a receita.** Pedir mais aumenta o que se paga; a diferença é o jogador que a tapa (Bilhetes, Reserva, Fundo ou atraso). A dívida automática do pedido (`ODL`) sai, para não se pagar duas vezes; o alívio por cortar também.
-- **Orçamento de abertura:** de 36,40 para 40,32 por ano (3,36 por mês): os 3,20 que já se pagam mais 0,16 (5%) para imprevistos. Sem os imprevistos o limite rebenta em 95% dos meses.
-- **Explicações:** por trimestre, com a conta somada desde janeiro, pelo presidente do Tribunal de Contas, em quatro sinais. A consequência é no voto de novembro.
-- **Os 41%** são o peso da prestação no que se paga no mês, não a dívida face ao PIB. A dívida em % do PIB usa um PIB fixo e passa a usar o do ecrã.
-- **Jogos guardados:** Orçamento +3,92; dívida de pedidos antigos sai; mês a meio continua com o mesmo total.
+- **O Orçamento (`OGE`) só autoriza.** Não mexe na receita. Abre em 40,32 por ano (`OG0`): dívida 1,35 (`DVB`) + verbas dos ministérios 1,85 (`NB`) + **verba para imprevistos** 0,16 (`IMP`).
+- **O que se paga** continua em 3,20: dívida 1,35, salários 0,76, funcionamento e obras 1,09. A linha «Pensões» saiu e o 0,17 está dentro das verbas, sem nome inventado (decisão do dono).
+- **As necessidades dos ministérios não seguem o Orçamento** (`NB` fixo). Pedir mais dá-lhes mais; cortar tira-lhes.
+- **O corte cai primeiro no desperdício** (`dgCalc`), que não passa abaixo de 1% da verba. Só vale para o Orçamento anual, não para a revisão semestral.
+- **O que ficar por pagar** em funcionamento e obras não chega aos ministérios nesse mês (`chega`). A previsão da Revisão não conta com isso (`dgCalc(k,1)`).
+- **Sem −10%, e chão de 95% (`OGMIN`).** O corte dos deputados podia chegar a 25% e condenava o mandato; fica no mesmo limite do corte do Presidente. **O chão foi acrescento do Claude**, dito ao dono.
+- **Toda a despesa passa por uma porta** (`pagaG`) e conta para o Orçamento. `RB.mx` guarda o nome de cada gasto e o relatório mostra viagens, pedidos dos ministérios, desvios, investimento. «Outros movimentos» deve ficar vazio.
+- **Finanças (`fiCards`):** três cartões. A conta do mês (há + entra − paga = falta ou sobra), o Orçamento do ano e a dívida. A dívida em % do PIB usa agora o PIB verdadeiro. O peso da prestação nos pagamentos do mês é outra percentagem, com nome próprio.
 
-| Medida (cai até ao mês 20; 567 mandatos) | Hoje | Protótipo |
+**Tribunal de Contas (`TCO`, `tcFecho`, `tcEv`, `tcVoto`):** soma gasto e autorizado desde janeiro. No fim de cada trimestre acima, sobe um sinal; dentro do limite, volta ao zero.
+- 1.º em privado · 2.º pedido público (explicar gasta o dia, ou não responder) · 3.º anuncia o relatório para o voto de novembro · 4.º a consequência.
+- **Consequência:** só depois do 3.º sinal e se em novembro ainda estiver acima. Apoio na Assembleia −4 a quem explicou, −8 a quem não respondeu (`ASV.tcR`, `ASV.tcI`). Valores do Claude, por aprovar.
+- **Nada mexe no clique.** Os ecrãs dizem os factos, nunca o castigo. Dezembro acima abre o ano seguinte com o 1.º sinal.
+
+**Medido no jogo implementado (26 de dezembro).** Quedas até ao mês 20:
+
+| Caso | Base do passo 1 | Protótipo | Jogo (991 mandatos) |
+| --- | --- | --- | --- |
+| Deve 3 meses | 73% | 69% | 67% |
+| Paga sempre | 61% | 57% | 57% |
+
+- **BASE DESTE PASSO: 69/57**, registada por ordem do dono. O passo 3 compara-se com ela.
+
+Tribunal de Contas, por cada 100 anos completos (400 mandatos por linha, pedindo o mesmo valor):
+
+| Jogador simulado | Trimestres acima | 1.º | 2.º | 3.º | Consequência |
+| --- | --- | --- | --- | --- | --- |
+| Não olha para o limite, comum | 83% | 164 | 117 | 88 | 75 |
+| Não olha para o limite, bom governo | 70% | 135 | 89 | 65 | 55 |
+| Só gasta se couber, comum | 49% | 139 | 65 | 28 | 20 |
+| Só gasta se couber, bom governo | 28% | 84 | 28 | 10 | 6 |
+
+- **É mais do que se disse no desenho (47% e 23%).** O protótipo não contava pedidos dos ministérios, cimeiras nem desvios. Contadas todas as portas, quem não olha para o limite gasta 3,45 e quem olha gasta 3,36, contra 3,36 autorizados.
+- **Os 5% não se mexeram:** não se afina em simulação. O dono decide depois de jogar.
+- **Ignorar o Tribunal** baixa o apoio na Assembleia cerca de 4 pontos ao fim de 24 meses (60 para 56) e não muda as quedas.
+
+**Caminhos, medidos no protótipo** (chega ao fim do mandato; 800 mandatos nas linhas com *, 400 nas outras):
+
+| Caminho | Comum | Bom governo |
 | --- | --- | --- |
-| Deve 3 meses | 73% | 71% |
-| Paga sempre | 61% | 59% |
+| −5% uma vez, depois o mesmo * | 9% | 16% |
+| −5% todos os anos | 1% | 3% |
+| O mesmo * | 5% | 11% |
+| +5% todos os anos * | 10% | 22% |
+| +10% todos os anos | 7% | 20% |
 
-| Pedido (chega ao fim do mandato; 400 mandatos por valor) | Hoje, comum | Protótipo, comum | Hoje, bom governo | Protótipo, bom governo |
-| --- | --- | --- | --- | --- |
-| −10% | 4,5% | 0% | 7,5% | 0% |
-| O mesmo | 5,5% | 6,0% | 10,5% | 10,5% |
-| +5% | 5,2% | 9,5% | 11,2% | 21,8% |
-| +10% | 5,0% | 6,8% | 12,8% | 16,2% |
-
-- **Dois problemas à vista, não afinados:** cortar condena o mandato (−5% também dá 0%), porque dívida, salários e pensões não descem e o corte cai todo no funcionamento e nas obras; e +5% é a melhor escolha, porque a dívida só pesa no passo 3.
-- **Condições do dono (26 de dezembro):**
-  - Sim aos 5%, com nome próprio no Orçamento: «Verba para imprevistos».
-  - As explicações entram já neste passo, trimestrais, pelo presidente do Tribunal de Contas. **Medem-se antes de fechar o passo.**
-  - O corte cai primeiro no desperdício e só depois no funcionamento e nas obras. Têm de existir pelo menos dois caminhos viáveis, um de poupança e um de gasto.
-  - **DÍVIDA DE DESENHO:** +5% ser a melhor escolha aceita-se só até ao passo 3. Se depois dele continuar a ganhar sempre, volta-se a isto.
-  - Pensões: nome e valor próprios só se forem mesmo pensões. **Não são:** os 0,17 são a diferença entre os 3,20 que o Tesouro pagava e os 3,03 que o Orçamento de 36,4 autorizava. Proposta: entram nas verbas, que passam de 1,68 para 1,85, com as necessidades a subir na mesma proporção.
-- **Corte pelo desperdício, medido (já sem o resto de 0,17).** Os problemas acima são de antes desta regra. Chega ao fim do mandato, 800 mandatos nas linhas com *, 400 nas outras:
-
-  | Caminho | Comum | Bom governo |
-  | --- | --- | --- |
-  | −10% uma vez, depois o mesmo | 0% | 0% |
-  | −5% uma vez, depois o mesmo * | 9% | 16% |
-  | −5% todos os anos | 1% | 3% |
-  | O mesmo * | 5% | 11% |
-  | +5% todos os anos * | 10% | 22% |
-  | +10% todos os anos | 7% | 20% |
-
-  O desperdício é cerca de 0,18 por mês; −5% tira 0,17, −10% tira 0,34. Por isso o primeiro −5% quase não toca no serviço e −10% tira-lhe 19%. A regra vale para o corte do Orçamento anual, não para a revisão semestral. Dificuldade com isto: deve 3 meses 69%, paga sempre 57%.
-- **Por medir:** explicações, revisão semestral com dinheiro a sério e jogador humano.
+- No jogo implementado, −5% uma vez deu 10 e 16%, o mesmo 5 e 11%, +5% 10 e 24%, +10% 8 e 22% (400 mandatos por valor).
+- **DÍVIDA DE DESENHO, ordem do dono:** +5% ser a melhor escolha aceita-se só até ao passo 3. Rever depois dele; se continuar a ganhar sempre, volta-se a isto.
+- **Jogos guardados (`umDin`, marca `UMD`):** Orçamento +3,92, nunca abaixo do chão; pedido de −10% a meio passa a −5%; a dívida dos pedidos antigos sai.
+- **Por medir:** revisão semestral com dinheiro a sério e jogador humano.
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
@@ -503,7 +512,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
 6. Ler o mapa em conjunto e decidir cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
-7. **Aprovar ou corrigir o desenho do passo 2** (secção 4, «Um só dinheiro»).
+7. **Testar o passo 2 no telemóvel:** a conta inteira nas Finanças, o Orçamento a autorizar sem criar receita, a verba para imprevistos com nome, o Tribunal de Contas. Só depois abre o passo 3.
 8. No passo 7, fechar o desenho da aba «Recados» (secção 4), para onde vai o «Disseram-te».
 
 **Sugestões, ainda não pedidas**
@@ -545,7 +554,10 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 
 - **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`). A auditoria trata-a à parte (`auW`, `AUV.ec`, `AUM`). Confirmar `DGD[k]` antes de usar `dg`.
 - **O dia 1 nunca é executado:** o tempo corre a partir do dia 2. Um acontecimento marcado para o dia 1 perde-se sem erro.
-- **Passos do Orçamento anual na agenda:** `schedDecs` guarda só a letra `q` (`p` proposta, `v` votação, `i` promulgação) e `armDec` vai buscar o ecrã a `OGF`. Uma decisão nova sem marca cai em `ogeEv` ("pedido de explicações"; com `PEX` a 0, desaparece sem aviso): foi este o defeito que escondeu a votação desde o início.
+- **Passos do Orçamento anual na agenda:** `schedDecs` guarda só a letra `q` (`p` proposta, `v` votação, `i` promulgação) e `armDec` vai buscar o ecrã a `OGF`. Uma decisão nova sem marca desaparece sem aviso: foi este o defeito que escondeu a votação desde o início.
+- **Dinheiro novo passa sempre por `pagaG` (sai) ou `entraD` (entra).** Mexer em `tes` à mão tira a despesa do Orçamento e do relatório. Exceções: `payG`, `pagaAtr`, `levaSobra` e as obras dos deputados.
+- **A ordem de `fluxo().sai` importa:** 0 salários, 1 dívida, do 2 em diante funcionamento. `estEv`, `chega` e as Finanças contam com ela.
+- **Um protótipo mede o que conta.** O do passo 2 não contava todas as portas de despesa e deu metade dos trimestres acima do limite. Medir outra vez no jogo implementado.
 - **`AU` é o som.** A auditoria usa `AUV`.
 - **`pagaG` só toca na Reserva com o modo `"r"`.** Um gasto novo do jogador, crises incluídas, chama primeiro `pedeCx` e passa-lhe o modo escolhido. Só `usaRsv`, `payG`, `ogeDec` e o botão manual mexem em `rsv`.
 - **A janela de `pedeCx` é o `avf`, que `hud()` fecha.** Quem a abrir não pode chamar `hud()` a seguir.
