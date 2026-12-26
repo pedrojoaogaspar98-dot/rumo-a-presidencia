@@ -128,7 +128,8 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - No fecho pagam-se primeiro as contas em atraso. A sobra fica no Tesouro, ou vai para o Fundo Soberano ou para a dívida, se o escolheres.
 - A Reserva só sai com um botão que o diz. Se faltar dinheiro numa visita, no Conselho ou no reforço às tropas, vês a falta, o custo e as saídas.
 - O Tesouro mostra o total em atraso e há quantos meses.
-- O pedido de explicações só aparece quando os gastos passam mesmo o duodécimo. As contas herdadas não contam contra ti.
+- O pedido de explicações por passar o duodécimo está suspenso, sem castigo. O relatório do mês mostra quanto gastaste e qual era o limite.
+- Usar a Reserva deixou de renovar o prémio de Prestígio de não a usar.
 - Dever custa mais quanto maior e mais antigo for o atraso: Prestígio, greve e desempenho nos ministérios sem salário, multa sobre a prestação da dívida, obras paradas e apoio na Assembleia. Ao fim de 3 meses, a Oposição sobe e a Assembleia não aceita pedidos novos.
 - Pagos os salários, os ministérios recuperam aos poucos o que perderam, nunca mais do que isso. Pára se os salários voltarem a atrasar.
 - Falhar um mês e pagar no seguinte deixou de render mais Prestígio do que pagar sempre.
