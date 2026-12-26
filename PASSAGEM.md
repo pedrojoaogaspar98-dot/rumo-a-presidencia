@@ -36,7 +36,9 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
 | Inventário da base (31 defeitos) e 8 passos | **Ordem aprovada pelo dono** (26 de dezembro). Para no fim de cada passo para ele ver |
-| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. À espera do teste do dono no telemóvel; o passo 2 só abre depois |
+| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. **Testado e aprovado pelo dono no telemóvel** (26 de dezembro). Segunda ronda feita: Reserva exata e botão calado. À espera de novo teste dele; o passo 2 só abre depois |
+| O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 17 forças e 56 crises em `mapa-das-acoes.html` |
+| Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
 | Passos 2 a 8 | **Não iniciados.** 2 um só dinheiro · 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -59,7 +61,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: passo 1, pedido de explicações suspenso, prémio da Reserva corrigido, gasto e limite no relatório |
+| o mais recente da branch | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
+| `f75c62f` | Só na branch: passo 1, pedido de explicações suspenso, prémio da Reserva corrigido, gasto e limite no relatório |
 | `c77bf30` | Só na branch: passo 1, limite da recuperação, prémios que não se renovam por falhar, folga herdada temporária |
 | `4026503` | Só na branch: passo 1, escada do atraso |
 | `8f9eea6` | Só na branch: passo 1, fecho do mês, Reserva e textos falsos; teste `fecho` |
@@ -184,14 +187,20 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Promessa** (`prmTx`): texto, meta, ponto atual, prazo e custo. Falhar custa **Prestígio**, não aprovação. `prmCt` repete a conta de `prmChk`: se uma mudar, muda a outra.
 
 ### Molde das ações (decidido pelo dono)
-- **O botão cala-se.** Sem custos nem avisos antes. O preço aparece depois, no aviso que some sozinho.
-- **O jogo mostra o estado, não dá a receita.** Sinais e consequências, nunca conselhos.
-- **O Prestígio não é taxa no clique.** Mexe no fim, conforme o resultado. No clique paga-se dinheiro, dia e tempo.
-- **Alguém se ressente** e reage à sua maneira. Não fazer nada também tem preço. Não pode haver botão grátis.
+**O jogo cala-se antes e reage depois.** O jogador decide por raciocínio, não por cálculo: quem agradar, quem é mais perigoso irritado, quem se consegue conter.
+- **O botão cala-se.** Sem custos políticos, números ou avisos. Fica **revogada** a exceção «o preço da escolha fica, mostrado no botão».
+- **Dinheiro é facto e mostra-se:** quanto devo, quanto falta, quanto sai da Reserva.
+- **O Prestígio não é taxa no clique.** Mexe no fim, pelo que aconteceu.
+- **O aviso vem de pessoas e instituições,** nunca do sistema: ministro, sindicato, general, pais, oposição. Diz factos («segundo mês em atraso», «greve para dia 15»), nunca consequências calculadas, setas, cores de perigo ou contagens.
+- **A irritação sobe em quatro sinais:** murmúrio em privado, pressão pública, ameaça com data, consequência. Só no quarto mexe o Prestígio.
+- **Cada um soa à sua maneira.** Professores fazem greve; militares calam-se, e o silêncio é o aviso. Nenhum ecrã ordena os perigos por tamanho.
+- **Alguém se ressente** sempre. Não fazer nada também tem preço. Não pode haver botão grátis.
+- **Por decidir com o dono, antes do passo 7:** o Prestígio que a escada do atraso tira logo no 1.º fecho; o prémio escondido da Reserva (`PRR`); quem diz os prazos; notas, cores e «Crítico».
 
 ### Fecho do mês, Reserva e atraso (passo 1)
 - **Sobra (`SBR`, `levaSobra`):** no fecho, `pagaAtr` paga primeiro os atrasos, do mais antigo para o mais recente. O resto fica no Tesouro, salvo escolha no "Resumo do mês". A escolha não passa para o mês seguinte: nada vai para o Fundo sozinho. Amortizar baixa a prestação 0,5% do valor por mês, a mesma regra do Fundo.
-- **Reserva (`pedeCx`):** ordem do dono, "nunca ir à Reserva sem eu saber". Antes de gastar mostra a falta, a Reserva antes e depois, o custo em Prestígio, "Usar a Reserva", "Deixar por pagar" e "Voltar atrás". No Conselho delegado não há volta: o Vice-Presidente já decidiu. É a exceção pedida pelo dono à regra do botão calado.
+- **Reserva (`pedeCx`, `payG`, `contas`):** ordem do dono, "nunca ir à Reserva sem eu saber". Antes de gastar mostra a falta e a Reserva antes e depois. **Sai só o que falta, ao milhão, sem blocos**: a sobra do fecho nunca é dinheiro da Reserva. O texto do Prestígio saiu do botão, sem substituto. Nas Finanças, o cartão só aparece quando falta mesmo dinheiro (`rsvF`). No Conselho delegado não há volta: o Vice-Presidente já decidiu.
+- **Uma pergunta por conta:** sem blocos, cada conta sem cobertura pergunta por si. Em meses com receita cortada, 2,4 perguntas em média e 6 no máximo.
 - **Duodécimo:** compara o que saiu no mês (`gasM`, sem atrasos antigos) com Orçamento ÷ 12 mais a folga herdada. O pedido de explicações por passar o limite está suspenso (ver abaixo). Investimento, viagens e pedidos dos ministérios ainda não entram em "Pagaste": é do passo 2.
 - **Apoio da Assembleia:** fora do resultado do voto, só `asPal()`, "subiu" e "desceu". Sem barra, porque a largura entregava o valor.
 - **Posse (`POSC`):** está ao lado de `causas()`. **Só se promete na posse o que o motor faz.** Quando o passo 4 mudar a derrota por Finanças, muda-se a posse na mesma tarefa.
@@ -418,7 +427,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
-6. Dizer que frases com receita saem do resto do jogo. Já decidido e por aplicar: frase da ajuda entre ministérios, cartão "Perdas elevadas" com valor, botões das províncias só com o nome, botões de uma linha.
+6. Dizer se saem já, ou no passo 7, os textos decididos e ainda vivos. **Frases:** cartão "Perdas elevadas" com valor; "Desperdício a X%" no aviso (o conselho já saiu); frase da equipa local; razões das sugestões e "visitada há pouco" nos botões das províncias. **Custos em botões:** Impor ordem, Reforço às tropas, Visitar, tabela da exoneração, Fundo Soberano, promessa.
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
@@ -462,6 +471,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **`livre0` arredonda à 9.ª casa.** Sem isso, 3,20 − 3,20 dava negativo e o primeiro dia dizia "Por pagar US$ 0".
 - **Nos simuladores, substituir `pedeCx`.** Sem resposta, o gasto não acontece.
 - **Conspirações nos testes do mandato:** cerca de 1 em 200 mandatos acaba à sorte por chefia desleal. `orcamento.js` fixa a lealdade por isso.
+
+- **`rsvU` fica a 1 depois de usar a Reserva** e só volta a 0 no fecho. Um teste que corra vários casos seguidos tem de o repor.
 
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.

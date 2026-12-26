@@ -1387,9 +1387,7 @@ const faz=(b,md)=>{const q=snp();let t;if(b.dataset.w=="s"&&!md){pedeCx({t:"Refo
 /* A RESERVA NUNCA SAI SOZINHA. pagaG paga do Disponível; só toca na Reserva com md "r", que vem de um botão que o diz.
    pedeCx: antes de gastar, se faltar dinheiro mostra a falta e as saídas. {t título, v custo, ok(md), volta, el: onde se mostra; sem el abre por cima} */
 function usaRsv(u){rsv-=u;tes+=u;rsvU=1;RB&&(RB.u=(RB.u||0)+u);logM(dy,"Reserva −"+fm(u),"Reserva −"+fm(u),"Reserva")}
-const rsvPt=()=>{const n=prN("não ter usado a reserva");return Math.min(100-pres,Math.round(6*(1+(cap-3)*.12)*Math.pow(.5,n)*10)/10)},
-rsvTx=()=>rsvU?"A Reserva já foi usada este mês.":"Custo: no fecho do mês deixas de ganhar +"+String(rsvPt()).replace(".",",")+" de Prestígio.";
-function pedeCx(o){if(tes>=o.v-1e-9)return o.ok("t");const f=o.v-tes,h='<div class="tag">'+o.t+"</div><h2>Faltam "+fm(f)+"</h2><p>Custa "+fm(o.v)+" e o Disponível tem "+fm(tes)+".</p>"+(rsv>=f-1e-9?"<p>Reserva: <b>"+fm(rsv)+" → "+fm(rsv-f)+"</b><br>"+rsvTx()+'</p><button class="pri" data-cx="r">Usar a Reserva</button>':"")+'<button data-cx="d">Deixar por pagar</button>'+(o.volta?'<button class="gh" data-cx="n">Voltar atrás</button>':"");
+function pedeCx(o){if(tes>=o.v-1e-9)return o.ok("t");const f=o.v-tes,h='<div class="tag">'+o.t+"</div><h2>Faltam "+fm(f)+"</h2><p>Custa "+fm(o.v)+" e o Disponível tem "+fm(tes)+".</p>"+(rsv>=f-1e-9?"<p>Reserva: <b>"+fm(rsv)+" → "+fm(rsv-f)+"</b></p>"+'<button class="pri" data-cx="r">Usar a Reserva</button>':"")+'<button data-cx="d">Deixar por pagar</button>'+(o.volta?'<button class="gh" data-cx="n">Voltar atrás</button>':"");
 let el=o.el;if(el)el.innerHTML=h;else{fechaFolha();el=document.createElement("div");el.id="avf";el.innerHTML='<div class="avb"></div><div class="avs sbs" role="dialog" aria-label="Falta de dinheiro">'+h+"</div>";document.body.appendChild(el);el.querySelector(".avb").onclick=fechaFolha}
 el.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{const m=b.dataset.cx;if(!o.el)fechaFolha();m=="n"?o.volta():o.ok(m)})}
 function pagaG(v,n,md){if(md=="r"&&v>tes+1e-9)usaRsv(Math.min(rsv,v-tes));const q=Math.min(tes,v);tes-=q;v-=q;PAIDM+=q;if(v>1e-9)PXP.push({n:n||"Despesas do governo",a:v,m:i,f:0})}
@@ -1552,8 +1550,6 @@ function dsReg(d,q){q.forEach(x=>{const k=x[0];logE(d,(x[1]?"📈 ":"📉 ")+dsN
 /* página do secundário: o que faz agora e o que muda */
 function dsBox(k){const l=dsLv(k),A=dsAmpN(k),up=l>0?"":"<br><b>Em Bom:</b> "+dsTx(k,1)+". "+A+(dsAmp(k).length>1?" recuperam":" recupera")+" +"+DSC.am+" por mês quando "+(dsAmp(k).length>1?"estão":"está")+" abaixo de "+DSC.te+".";
 return'<div class="news"><b>O que muda no país:</b> '+(l?dsTx(k)+".":"em Razoável não há efeito.")+(l>0?" "+A+(dsAmp(k).length>1?" recuperam":" recupera")+" +"+(DSC.am+l-1)+" por mês quando "+(dsAmp(k).length>1?"estão":"está")+" abaixo de "+DSC.te+".":"")+(l<0?"":"<br><b>Se cair para Fraco:</b> "+dsTx(k,-1)+".")+up+"</div>"}
-/* página do principal: quem o ampara */
-function dsQuem(q){const k=DSA[q];if(!k||DSX[k]==null||s[q]>=DSC.te)return"";const l=dsLv(k),nt=eT(DSX[k]).replace(" · "," · ");return'<div class="news">'+(l>0?"Com a ajuda de "+dsNm(k)+" ("+nt+"), recupera +"+(DSC.am+l-1)+" por mês até aos "+DSC.te+".":"Sem a ajuda de "+dsNm(k)+" ("+nt+"; precisava de Bom), não recupera +"+DSC.am+" por mês até aos "+DSC.te+".")+"</div>"}
 /* ===== MUDAR O OCUPANTE DE UM CARGO: custo político, nunca dinheiro ===== */
 /* AD: adaptação por cargo {n meses que faltam, q pontos tirados} · TRC: meses das mudanças · SAI: reacções marcadas de quem saiu · ESC: mês do escândalo por cargo · VPV: demissão do Vice-Presidente à espera de substituto */
 let AD={},TRC=[],SAI=[],ESC={},VPV=null;
@@ -1839,7 +1835,7 @@ function renderMi(){if(NMX[mk]){renderNm(mk);return}const k=mk,m=M.find(x=>x[0]=
 const T=(l,val,c)=>'<div class="tl"><div class="tag">'+l+'</div><b><i class="fd" style="background:'+(c||"#9aa3b5")+'"></i>'+val+"</b></div>";
 const MIN=mfrom!="det";
 const up=fund[k]<2,dn=fund[k]>0,d1=up?FX[fund[k]+1]-cu:0,d2=dn?cu-FX[fund[k]-1]:0;
-$("mi").innerHTML='<button class="bk" id="bk2">‹ '+bk+'</button>'+hdrK(k,m)+mEst(k)+adMin(k)+dsQuem(k)+mTop(k)+secInfo2(k,MIN)+(MIN?dgAlerts(k):"")+(k=="fi"?"":dgFolds(k))+(MIN?gestMi(k):"")+(k=="fi"?tesouro()+contas():"")+mband(k);bindC();
+$("mi").innerHTML='<button class="bk" id="bk2">‹ '+bk+'</button>'+hdrK(k,m)+mEst(k)+adMin(k)+mTop(k)+secInfo2(k,MIN)+(MIN?dgAlerts(k):"")+(k=="fi"?"":dgFolds(k))+(MIN?gestMi(k):"")+(k=="fi"?tesouro()+contas():"")+mband(k);bindC();
 $("bk2").onclick=miBack;bindMi(k);$("mi").querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.classList.toggle("on",o);FO[b.dataset.fo]=o});}
 function bindF(r){r.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>openMi(b.dataset.m,"min"));r.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>openMi(b.dataset.n,"min"))}
 function openDt(k){det=k;if(k=="pop")gsel=null;tab="det";renderDt();vw();window.scrollTo(0,0)}
@@ -2040,7 +2036,7 @@ $("nx").onclick=()=>{lg="🏛️ Orçamento de "+(2028+y)+" "+R.t.toLowerCase()+
 function ogeOb(){const R=OGP.r,q=R.cp;box.innerHTML='<div class="tag">Assembleia Nacional</div><h2>Os deputados põem condições</h2><p>Pediste '+oga(OGP.a)+". Para votarem a favor, querem "+(q<.2?"uma estrada e duas escolas nas terras deles":q<.4?"obras em várias províncias":"obras em meio país")+"."+(R.f?" "+asCan():"")+'</p><button data-o="1">Aceitar as obras</button><button data-o="0">Recusar</button>';
 box.querySelector('[data-o="0"]').onclick=()=>{ogeDec(0);ogeV()};
 box.querySelector('[data-o="1"]').onclick=()=>{if(tes>=q-1e-9){ogeDec(1);ogeV();return}if(tes+rsv<q){nota("Não há dinheiro que chegue para as obras.");return}
-box.innerHTML='<div class="tag">Assembleia Nacional</div><h2>O Disponível não chega</h2><p>Faltam '+fm(q-tes)+' para as obras que os deputados pediram.</p><p>Reserva: <b>'+fm(rsv)+' → '+fm(rsv-q+tes)+'</b><br>'+rsvTx()+'</p><button data-o="1">Tirar da Reserva</button><button data-o="0">Voltar atrás</button>';
+box.innerHTML='<div class="tag">Assembleia Nacional</div><h2>O Disponível não chega</h2><p>Faltam '+fm(q-tes)+' para as obras que os deputados pediram.</p><p>Reserva: <b>'+fm(rsv)+' → '+fm(rsv-q+tes)+'</b></p><button data-o="1">Tirar da Reserva</button><button data-o="0">Voltar atrás</button>';
 box.querySelector('[data-o="0"]').onclick=ogeOb;box.querySelector('[data-o="1"]').onclick=()=>{ogeDec(1);ogeV()}}}
 const AsD="Apoio na Assembleia, depois do voto";
 function ogeDec(pago){const P=OGP,R=P.r,a=P.a,L=[],q=oga(a),ap=(d,c,t)=>{const v=asb(d,c);L.push([t,asN(v)])},rej=R.g>=ASV.rej,x=pago||rej?0:Math.min(ASV.corM,Math.max(0,R.g)*ASV.cor);P.v=1;
@@ -2152,7 +2148,8 @@ if(mv){const dx=pk(Math.min(12,dm-3),dm-2),da=Math.max(2,dx-rnd(5,8));SCH.push({
 if(prm&&prm.at-1==i)SCH.push({k:"prm",d:dm-1});if(i==0&&(PROM||[]).some(p=>p.id=="trv"||p.id=="sub"))SCH.push({k:"dec",t:"c",ev:FUEL,hid:1,d:pk(6,dm-4),st:0});SCH.push({k:"inf",d:pk(5,dm-2),hid:1});if(i>0&&i%6==0&&RVL!=i){SCH.push({k:"dec",t:"rv",d:2,st:0,g:-5});used.add(2)}if(mc>0&&hum(G[3])<ML_LIM)SCH.push({k:"dec",t:"mil",d:2,st:0,g:-6});if(VPV)SCH.push({k:"dec",t:"vp",d:2,st:0,g:-7});reaMes();auMes();dsAg();schedAg(dm,pk)}
 function payOld(d){}
 function* payG(n,a,d,fl){if(a<=1e-9)return 0;let q=Math.min(tes,a),sh=a-q;
-while(sh>1e-9&&rsv>.005){const u=Math.min(rsv,.5),ch=yield{pausa:1,n:n,sh:sh,dia:d,u:u,mes:MS[i%12]};if(ch!=="r")break;rsv-=u;tes+=u;rsvU=1;RB&&(RB.u=(RB.u||0)+u);logM(d,"Reserva −"+fm(u),"Reserva −"+fm(u),"Reserva");q=Math.min(tes,a);sh=a-q}
+/* sai só o que falta, ao milhão certo; se a Reserva não chegar, sai o que houver e o resto fica por pagar */
+if(sh>1e-9&&rsv>1e-9){const u=Math.min(rsv,sh);if((yield{pausa:1,n:n,sh:sh,dia:d,u:u,mes:MS[i%12]})==="r"){usaRsv(u);q=Math.min(tes,a);sh=a-q}}
 tes-=q;PAIDM+=q;if(q>=.3)sfx("ex");if(sh>1e-9)PXP.push({n:n,a:sh,m:i,f:fl});
 {const z=q<1e-4,t=z?n+": sem caixa":n+" −"+fm(q);logM(d,t+(sh>1e-9?" · por pagar "+fm(sh):""),t+(sh>1e-9?" (faltam "+fm(sh)+")":""),n)}
 const nm2=n=>n.startsWith("Bilhetes")?"o vencimento dos Bilhetes do Tesouro":n.startsWith("Dívida do Orç")?"a dívida do Orçamento":n==DVN?"o pagamento da dívida":n.startsWith("Despesas")?"as despesas fixas":"a folha salarial";
@@ -2185,7 +2182,7 @@ function drive(v){if(!ADV)return;try{let r=ADV.next(v);while(!r.done){const y=r.
 ADV=null;BUSY=0;if(!CLOSED){save();refresh()}}
 function goTo(t){if(BUSY)return;if(pend.length){nota("Há uma decisão pendente.");return}BUSY=1;CLOSED=0;ADV=advG(t);drive()}
 function fechar(){if(BUSY)return;BUSY=1;CLOSED=0;ADV=fecharG();drive()}
-function showPausa(p){$("pn").innerHTML='<div class="card"><div class="tag">Falta de caixa · '+p.dia+' de '+p.mes+'</div><h2>'+p.n+': faltam '+fm(p.sh)+'</h2><p>O Disponível não chega para pagar hoje.</p><p>Reserva: <b>'+fm(rsv)+' → '+fm(rsv-p.u)+'</b><br>Disponível: <b>'+fm(tes)+' → '+fm(tes+p.u)+'</b><br>'+rsvTx()+'</p>'+(pxT(p)=="div"?'<p>'+mtTx()+'</p>':'')+'<button class="pri" id="pzu">Usar a Reserva</button><button id="pzn">Deixar por pagar</button></div>';$("pzu").onclick=()=>drive("r");$("pzn").onclick=()=>drive("n")}
+function showPausa(p){$("pn").innerHTML='<div class="card"><div class="tag">Falta de caixa · '+p.dia+' de '+p.mes+'</div><h2>'+p.n+': faltam '+fm(p.sh)+'</h2><p>O Disponível não chega para pagar hoje.</p><p>Reserva: <b>'+fm(rsv)+' → '+fm(rsv-p.u)+'</b><br>Disponível: <b>'+fm(tes)+' → '+fm(tes+p.u)+'</b></p>'+(pxT(p)=="div"?'<p>'+mtTx()+'</p>':'')+'<button class="pri" id="pzu">Usar a Reserva</button><button id="pzn">Deixar por pagar</button></div>';$("pzu").onclick=()=>drive("r");$("pzn").onclick=()=>drive("n")}
 function closeMoney(){let out=MLOG.map(x=>"<br>"+x.t).join("");FA=PXP.some(x=>x.f)?FA+1:0;lastPaid=PAIDM;
 if(PXP.length){const g={};PXP.forEach(x=>{g[x.n]=g[x.n]||{a:0,m:x.m};g[x.n].a+=x.a;g[x.n].m=Math.min(g[x.n].m,x.m)});out+="<br>🔴 Por pagar "+fm(PXPtot())+": "+Object.keys(g).map(k=>k+" "+fm(g[k].a)+(g[k].m<i?" ("+(i-g[k].m)+(i-g[k].m>1?" meses":" mês")+")":"")).join("; ")+"."}
 return out}
@@ -2543,12 +2540,14 @@ const bl=[...TB].sort((a,b)=>a.m-b.m||a.d-b.d);
 if(bl.length||TBL)h+='<div class="news" style="margin:10px 0">'+(bl.length?"Bilhetes do Tesouro em circulação:<br>"+bl.map(b=>fm(b.a)+" a "+(b.rt*100).toFixed(1).replace(".",",")+"% · vence "+Math.min(b.d,diasM(b.m))+" "+MS[b.m%12].slice(0,3)+" (a pagar "+fm(b.a+b.r)+")").join("<br>"):"Sem Bilhetes do Tesouro em circulação.")+(TBL?"<br>Última emissão: "+(TBL.ok?fm(TBL.a)+" a "+(TBL.rt*100).toFixed(1).replace(".",",")+"%":"sem procura")+" · emissões nos últimos 30 dias: "+tbRec():"")+"</div>";
 return h+'<button class="pri" data-tp="tb" style="margin-top:6px">Emitir Bilhetes do Tesouro</button></div>'}
 function bindT(){document.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const t=b.dataset.tp;if(t=="tb")tbEmit();else payT(t)})}
-function contas(){const f=fluxo(),lv=livre(),em=lv<.1&&rsv>0,a=Math.min(rsv,.5);if(!em&&!rsel)return"";
-let h='<div class="card"><h2 style="margin-bottom:8px">Reserva de emergência</h2><div class="tag">Depois das obrigações do mês ('+fm(f.s)+") "+(lv<0?"faltam "+fm(-lv):"restam só "+fm(lv))+".</div>";
-if(rsel)h+='<div class="news" style="margin-top:10px">Usar reserva'+(livre0()<0?"":" · ⚠️ Ainda consegues pagar tudo: "+polTx(-10)+" se usares")+'<br>Reserva: <b>'+fm(rsv)+" → "+fm(rsv-a)+"</b><br>Disponível: <b>"+fm(tes)+" → "+fm(tes+a)+'</b></div><button class="pri" id="rsc">Confirmar</button><button class="gh" id="rsn">Cancelar</button>';
+/* o que se pode tirar da Reserva nas Finanças: só o que falta para fechar o mês */
+const rsvF=()=>Math.min(rsv,Math.max(0,-livre()));
+function contas(){const f=fluxo(),lv=livre(),a=rsvF();if(a<=1e-9)return"";
+let h='<div class="card"><h2 style="margin-bottom:8px">Reserva de emergência</h2><div class="tag">Depois das obrigações do mês ('+fm(f.s)+") "+"faltam "+fm(-lv)+".</div>";
+if(rsel)h+='<div class="news" style="margin-top:10px">Usar reserva<br>Reserva: <b>'+fm(rsv)+" → "+fm(rsv-a)+"</b><br>Disponível: <b>"+fm(tes)+" → "+fm(tes+a)+'</b></div><button class="pri" id="rsc">Confirmar</button><button class="gh" id="rsn">Cancelar</button>';
 else h+='<button class="gh" id="rsb" style="margin-top:10px">Usar reserva</button>';return h+"</div>"}
 function rfC(){renderPn();if(tab=="mi"&&typeof mk!="undefined"&&mk=="fi")renderMi()}
-function bindC(){bindT();const a=Math.min(rsv,.5),b=$("rsb");if(b)b.onclick=()=>{rsel=1;rfC()};const c=$("rsc");if(c)c.onclick=()=>{const em=lvr()<0;rsv-=a;tes+=a;rsel=0;rsvU=1;RB&&(RB.u=(RB.u||0)+a);const _b={...snp(),t:tes,r:rsv};if(!em){PCZ="o uso da reserva sem emergência";polit(-10)}lg="🔒 Usaste "+money(a)+" da reserva"+fxT(_b)+".";rfC();hud()};const n=$("rsn");if(n)n.onclick=()=>{rsel=0;rfC()}}
+function bindC(){bindT();const b=$("rsb");if(b)b.onclick=()=>{rsel=1;rfC()};const c=$("rsc");if(c)c.onclick=()=>{const a=rsvF();rsel=0;if(a<=1e-9)return rfC();usaRsv(a);lg="🔒 Usaste "+money(a)+" da reserva.";rfC();hud()};const n=$("rsn");if(n)n.onclick=()=>{rsel=0;rfC()}}
 let dstr=0,rsvU=0,MOV={},ICN=0;
 let PHIST=[],PH=[],SH=[],PCZ="",prOpen=0;
 /* os prémios mensais valem metade por cada repetição nos últimos 3 meses. Um mês com contas em atraso conta como repetição: falhar não os devolve ao valor inteiro.

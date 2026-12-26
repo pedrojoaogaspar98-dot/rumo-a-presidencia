@@ -30,6 +30,14 @@ const mil=cx=>{limpa(4);tes=.01;s.de=s.in=s.ju=30;mc=1;const e={k:'dec',t:'mil',
 o.mr=mil('r');o.mn=mil('n');
 const ag=cx=>{limpa(4);tes=.01;const e={k:'dec',t:'a',d:dy,st:1,ag:{y:'pv',nm:'Bié',ti:'Deslocação a Bié',tx:'x'}};e.fn=()=>showAg(e);pend=[e.fn];showAg(e);bt(box,'[data-a=y]');const x={t:box.innerText,a:S(),v:pv['Bié']};bt(box,'[data-cx='+cx+']');x.d=S();x.v2=pv['Bié'];x.u=dyUsed;x.p=pend.length;return x};
 o.gr=ag('r');o.gn=ag('n');
+// a Reserva tira só o que falta, ao milhão certo, e nenhum ecrã dela fala de Prestígio
+const conta=(n,v,t0,r0,ch)=>{limpa(4);rsvU=0;tes=t0;rsv=r0;const g=payG(n,v,dy,0),L=[];let y=g.next();while(!y.done){const q=y.value;L.push(+q.u.toFixed(6));showPausa(q);o.rtx=(o.rtx||'')+$('pn').innerText;y=g.next(ch)}return{L,tes:+tes.toFixed(6),saiu:+(r0-rsv).toFixed(6),px:+PXPtot().toFixed(6),u:rsvU,rb:+(RB.u||0).toFixed(6)}};
+o.x1=conta('x',.5,.4,15,'r');o.x2=conta('x',1.35,.123,15,'r');o.x3=conta('x',.5,.4,.03,'r');o.x4=conta('x',.5,.4,15,'n');o.x5=conta('x',.5,.4,0,'r');o.x6=conta('x',.5,.5,15,'r');
+{limpa(4);tab='mi';const z=v=>{limpa(4);tes=0;tes=v-livre();tab='mi';openMi('fi','gab')};z(.05);o.c0=!!$('rsb');z(-.1);const a=S();bt($('mi'),'#rsb');o.ctx=$('mi').innerText;bt($('mi'),'#rsc');o.c1=[a.rsv-S().rsv,livre(),!!$('rsb'),pres];o.aj=/ajuda de/.test((s.fi=40,openMi('fi','gab'),$('mi').innerText));}
+// meses a sério, a pagar sempre com a Reserva: cada saída cobre a falta e nem um dólar mais, e a sobra não traz dinheiro dela
+{const mr=Math.random;let sd=5;Math.random=()=>(sd=(sd*16807)%2147483647)/2147483647;const us=usaRsv;let n=0,mau=0,sj=0,per=0;usaRsv=function(u){n++;const x=tes+u;us(u);if(Math.abs(tes-x)>1e-9)mau++};o.mes=[];for(let k=0;k<120;k++){limpa(4);tes=rnd(0,250)/100;rsv=15;SCH=buildSch();SCH.forEach(e=>{if(e.k=='rec')e.a*=rnd(20,100)/100});dy=1;n=0;const r0=rsv,gr=[];let g=0;
+for(let d=1;d<=diasM(i);d++){dy=d;for(const it=execDayG(d);;){let y=it.next(it.v);while(!y.done){g++;const z=y.value,f=z.sh;y=it.next('r');gr.push([f,z.u]);if(Math.abs(f-z.u)>1e-9)mau++}break}}
+sj=Math.max(sj,g);per+=g;if(Math.abs(r0-rsv-gr.reduce((a,x)=>a+x[1],0))>1e-9||PXPtot()>1e-9)mau++}o.mes=[mau,sj,+(per/120).toFixed(1)];usaRsv=us;Math.random=mr;pend=[]}
 // duodécimo: 300 meses cumpridos sem pedido; um mês acima pode dar pedido e diz os valores
 const ped=(g,at)=>{let n=0;for(let k=0;k<300;k++){limpa(5);OAP=65;GUL={m:4,g,l:gasL()};pend=[];OGL=-1;oge();n+=pend.includes(ogeEv)}return n};
 o.p1=ped(3.6);
@@ -79,8 +87,10 @@ L.ok(r.sf.d.tes==0&&q(r.sf.d.FS,6.024)&&/Fundo Soberano−US\$\s2,00/.test(r.sf.
 for(const k of['s','sf','sd'])L.ok(!/Outros movimentos/.test(r[k].rel),'o relatório não fecha: '+r[k].rel);L.ok(r.marca[0]=='t'&&/201, 162, 74/.test(r.marca[1]),'a escolha não se vê marcada: '+r.marca);L.ok(r.volta=='t','a escolha passou para o mês seguinte');
 L.ok(/Em atraso: US\$\s800\smilhões há 2 meses/.test(r.tes),'atraso num sítio só: '+r.tes);L.ok(r.at.d.px==0&&/US\$\s800\smilhões/.test(r.at.t)&&/Sobram US\$\s1,20/.test(r.at.t)&&q(r.at.d.FS,5.2*1.004),'atraso primeiro: '+J(r.at));
 L.ok(r.at2.p=='nova0.20'&&!/Sobram/.test(r.at2.t)&&r.at2.d.rsv==15,'ordem do atraso: '+J(r.at2));
-L.ok(/Faltam US\$/.test(r.v.t)&&/Reserva: /.test(r.v.t)&&/Prestígio/.test(r.v.t)&&r.v.a.rsv==15&&r.v.n==0,'visita: '+J(r.v));L.ok(r.vn[0].rsv==15&&r.vn[0].tes==.01&&!r.vn[1]&&!r.vn[2],'voltar atrás: '+J(r.vn));
+L.ok(/Faltam US\$/.test(r.v.t)&&/Reserva: /.test(r.v.t)&&!/Prestígio/.test(r.v.t+r.ctx+r.rtx+r.cr.t+r.mr.t+r.gr.t)&&r.v.a.rsv==15&&r.v.n==0,'visita: '+J(r.v));L.ok(r.vn[0].rsv==15&&r.vn[0].tes==.01&&!r.vn[1]&&!r.vn[2],'voltar atrás: '+J(r.vn));
 L.ok(r.vd[0].rsv==15&&q(r.vd[0].px,.05)&&r.vd[1]==1,'por pagar: '+J(r.vd));L.ok(q(r.vr[0].rsv,14.95)&&r.vr[0].px==0&&r.vr[1]==1&&r.vr[2]==1&&q(r.vr[3],.05)&&r.vr[4],'com Reserva: '+J(r.vr));
+L.ok(J(r.x1)=='{"L":[0.1],"tes":0,"saiu":0.1,"px":0,"u":1,"rb":0.1}','faltam 100, saem 100: '+J(r.x1));L.ok(r.x2.saiu==1.227&&!r.x2.tes&&!r.x2.px&&r.x2.L.length==1,'ao milhão: '+J(r.x2));L.ok(r.x3.saiu==.03&&q(r.x3.px,.07)&&!r.x3.tes,'Reserva curta: '+J(r.x3));L.ok(!r.x4.saiu&&q(r.x4.px,.1)&&!r.x4.u&&!r.x5.L.length&&q(r.x5.px,.1)&&!r.x6.L.length,'sem usar: '+J([r.x4,r.x5,r.x6]));
+L.ok(!r.c0&&q(r.c1[0],.1)&&q(r.c1[1],0)&&!r.c1[2]&&r.c1[3]==60&&/faltam US\$\s100\smilhões/.test(r.ctx),'Reserva nas Finanças: '+J([r.c0,r.c1,r.ctx]));L.ok(!r.aj,'a frase da ajuda voltou');L.ok(!r.mes[0]&&r.mes[1],'meses com a Reserva: '+r.mes);if(process.env.VER)console.log('perguntas por mês, máximo e média:',r.mes);
 L.ok(r.v0&&r.v1[0].rsv==15&&q(r.v1[0].tes,.94)&&!r.v1[2],'sem Reserva ou com dinheiro: '+J([r.v0,r.v1]));
 L.ok(r.cr.a.rsv==15&&r.cr.d.rsv<15&&r.cr.d.px==0&&!r.cr.p,'Conselho com Reserva: '+J(r.cr));L.ok(r.cn.d.rsv==15&&r.cn.p==1&&/assunto 1/i.test(r.cn.q),'Conselho, voltar atrás: '+J(r.cn));L.ok(r.cd.d.rsv==15&&r.cd.d.px>0&&!/Voltar atrás/.test(r.cd.t)&&!r.cd.p,'Conselho delegado: '+J(r.cd));
 L.ok(r.mr.a.rsv==15&&r.mr.de==30&&q(r.mr.d.rsv,14.86)&&r.mr.de2==35&&!r.mr.p,'tropas: '+J(r.mr));L.ok(r.mn.d.rsv==15&&r.mn.de2==30&&r.mn.p==1,'tropas, voltar atrás: '+J(r.mn));
