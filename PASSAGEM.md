@@ -220,7 +220,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Assembleia:** −1 por mês de atraso, até −5. A partir do 3.º mês não recebe o Presidente nem aceita pedidos de aumento.
 - **Oposição**, a partir do 3.º mês: n − 1 + 2g, até +8, contando só o que não é salário. Os salários somam só +1.
 - **Porquê a recuperação:** o dono queria 3 meses de salários recuperáveis (eram 77% de quedas até ao mês 20, contra 49% de quem paga). Tirar só a Oposição deixava 76%: o que condenava era a queda dos ministérios nunca voltar. Alvo aprovado: 60%, mais ou menos 5. Medido então: 61%, contra 50% de quem paga.
-- **Medição de 26 de dezembro** (3 meses sem pagar salários; quedas até ao mês 20; os mesmos 569 mandatos):
+- **Medição de 26 de dezembro** (3 meses sem pagar salários; quedas até ao mês 20; 569 mandatos, os mesmos nas duas últimas linhas; 452 na primeira):
 
   | Versão | Deve 3 meses | Paga sempre |
   | --- | --- | --- |
