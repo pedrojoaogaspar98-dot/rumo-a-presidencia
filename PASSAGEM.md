@@ -36,8 +36,8 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
 | Inventário da base (31 defeitos) e 8 passos | **Ordem aprovada pelo dono** (26 de dezembro). Para no fim de cada passo para ele ver |
-| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. **Testado e aprovado pelo dono no telemóvel** (26 de dezembro). Segunda ronda feita: Reserva exata e botão calado. À espera de novo teste dele; o passo 2 só abre depois |
-| O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 17 forças e 56 crises em `mapa-das-acoes.html` |
+| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. **Testado e aprovado pelo dono no telemóvel** (26 de dezembro). Terceira ronda feita: primeiro mês de atraso só com murmúrio, reação do Banco Central em vez do prémio, frases retiradas. À espera do teste dele à Reserva. **Se passar:** etiqueta `passo-1-aprovado` no commit, confirmar que branch e etiqueta estão no GitHub, e só então abre o passo 2 |
+| O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
 | Passos 2 a 8 | **Não iniciados.** 2 um só dinheiro · 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
@@ -61,7 +61,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
+| o mais recente da branch | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
+| `d83624b` | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
 | `f75c62f` | Só na branch: passo 1, pedido de explicações suspenso, prémio da Reserva corrigido, gasto e limite no relatório |
 | `c77bf30` | Só na branch: passo 1, limite da recuperação, prémios que não se renovam por falhar, folga herdada temporária |
 | `4026503` | Só na branch: passo 1, escada do atraso |
@@ -195,7 +196,10 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **A irritação sobe em quatro sinais:** murmúrio em privado, pressão pública, ameaça com data, consequência. Só no quarto mexe o Prestígio.
 - **Cada um soa à sua maneira.** Professores fazem greve; militares calam-se, e o silêncio é o aviso. Nenhum ecrã ordena os perigos por tamanho.
 - **Alguém se ressente** sempre. Não fazer nada também tem preço. Não pode haver botão grátis.
-- **Por decidir com o dono, antes do passo 7:** o Prestígio que a escada do atraso tira logo no 1.º fecho; o prémio escondido da Reserva (`PRR`); quem diz os prazos; notas, cores e «Crítico».
+- **Por decidir com o dono, com o mapa à frente:** quem diz os prazos; notas, cores e «Crítico».
+- **Só depois de decidir o mapa ação a ação:** botões com custo ou ganho, tabela da exoneração e «Se falhares: −N» na promessa. Porquê: tirar números antes de haver sinais deixava o jogador cego.
+- **Decisão tomada não espera** pelo passo 7: as frases de desperdício e das províncias saíram logo.
+- **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. As vozes dos próximos passos entram por aqui.
 
 ### Fecho do mês, Reserva e atraso (passo 1)
 - **Sobra (`SBR`, `levaSobra`):** no fecho, `pagaAtr` paga primeiro os atrasos, do mais antigo para o mais recente. O resto fica no Tesouro, salvo escolha no "Resumo do mês". A escolha não passa para o mês seguinte: nada vai para o Fundo sozinho. Amortizar baixa a prestação 0,5% do valor por mês, a mesma regra do Fundo.
@@ -207,14 +211,24 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Dificuldade, mesmos mandatos de antes, com a escada:** Normal, de 20,9 para 22,4 meses e de 2,9 para 4,0% de reeleições; outro jogador automático, de 19,6 para 21,0 e de 2,4 para 3,4%; Difícil, de 17,8 para 19,0 e de 2,1 para 2,4%. Um pouco mais fácil. Não se afinou nada.
 
 **Escada do atraso (E10), implementada. Valores em `ATV`, conta em `atrPr` e `atrasoFx`.** `n` = meses de atraso, `g` = total em atraso ÷ US$ 3,20 mil milhões. Tudo soma, por ordem do dono de ver o total:
-- **Prestígio:** −(1 + 3g + n − 1), até −15. Com dívida vencida, mais −2, **fora do teto** (máximo 17). Perdem-se também os prémios de contas em dia: cerca de 1,5 num mês normal e mais 6 no mês em que saía o de estabilidade.
+- **1.º mês: só murmúrio** (`atMur`). O ministro do setor, o das Finanças ou o banco perguntam em privado; o Prestígio não mexe. Dinheiro (multa) e desempenho mexem. **Regra do dono:** o Prestígio mexe na consequência, não no atraso, e não se fura a regra para salvar a dificuldade.
+- **Prestígio, a partir do 2.º mês:** −(1 + 3g + n − 1), até −15. Com dívida vencida, mais −2, **fora do teto** (máximo 17). Perdem-se também os prémios de contas em dia: cerca de 1,5 num mês normal e mais 6 no mês em que saía o de estabilidade.
 - **Prémios (`PRB` em `PT`):** valem metade por cada repetição em 3 meses. Falhar devolvia-os ao valor inteiro e falhar um mês em quatro rendia mais do que pagar sempre (5,1 contra 3,8 por mês). Agora um mês com atraso conta como repetição, e nenhum padrão testado rende mais.
 - **Salários:** ministérios do setor −2, −2, −3 por mês; greve a partir do 2.º mês (Satisfação −2 por setor). Sem nenhum salário em atraso, recuperam 2 por mês até voltar o que perderam, nunca acima; as províncias voltam na mesma proporção (`GRV`). Pára se algum setor voltar a atrasar.
 - **Multa por atraso:** 2, 3, 4, 5, 6% ao mês, só sobre a prestação vencida, nunca sobre a dívida total nem sobre multas. O ecrã compara-a com os Bilhetes.
 - **Fornecedores:** obras paradas e −1, −2, −3.
 - **Assembleia:** −1 por mês de atraso, até −5. A partir do 3.º mês não recebe o Presidente nem aceita pedidos de aumento.
 - **Oposição**, a partir do 3.º mês: n − 1 + 2g, até +8, contando só o que não é salário. Os salários somam só +1.
-- **Porquê a recuperação:** o dono queria 3 meses de salários recuperáveis (eram 77% de quedas até ao mês 20, contra 49% de quem paga). Tirar só a Oposição deixava 76%: o que condenava era a queda dos ministérios nunca voltar. Alvo aprovado: 60%, mais ou menos 5. Medido: 61%, contra 50% de quem paga.
+- **Porquê a recuperação:** o dono queria 3 meses de salários recuperáveis (eram 77% de quedas até ao mês 20, contra 49% de quem paga). Tirar só a Oposição deixava 76%: o que condenava era a queda dos ministérios nunca voltar. Alvo aprovado: 60%, mais ou menos 5. Medido então: 61%, contra 50% de quem paga.
+- **Medição de 26 de dezembro** (3 meses sem pagar salários; quedas até ao mês 20; os mesmos 569 mandatos):
+
+  | Versão | Deve 3 meses | Paga sempre |
+  | --- | --- | --- |
+  | Aprovada (`4026503`) | 60% | 50% |
+  | `d83624b`, Reserva exata | 71,5% | 60,6% |
+  | Hoje | 72,8% | 61,3% |
+
+  **O salto vem da Reserva exata**, e escapou na altura porque não se voltou a medir: repondo só os lotes de US$ 500 milhões, volta a 63% e 49%. O troco de cada lote era dinheiro no bolso. As decisões de hoje mexem cerca de 1 ponto. Está fora do alvo (60 ± 5), à espera do dono. Não se afinou nada.
 - **Aliados:** o atraso não aciona a cobrança do aliado (`ALK`), para não haver Oposição escondida por cima.
 
 **Folga herdada (`folga`, `herd`), TEMPORÁRIA por decisão do dono:** salários, dívida herdada e despesas fixas não contam contra o duodécimo até ao passo 2. **Morre no passo 2**, quando o Orçamento e o Tesouro forem um só dinheiro; nesse passo, mostrar outra vez os meses acima do limite. **Atenção:** ela só cobre as contas fixas. Sem viagens, decisões pagas nem greve, 1% dos meses passa o limite; com qualquer uma delas, 95 a 99%, porque o Orçamento não deixa margem.
@@ -223,7 +237,10 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 
 **Pedido de explicações SUSPENSO por decisão do dono, até ao passo 2 (`PEX`=0):** passar o duodécimo não dá pedido nem castigo enquanto houver dois dinheiros. Suspende-se a acusação, não a informação: o relatório do mês mostra «Pagaste» (e «Gasto deste mês», se também pagou atrasos) e «Limite do Orçamento»; as Finanças mostram o mesmo durante o mês. **No passo 2:** mostrar os meses acima do limite e decidir com o dono como o pedido volta. O ecrã (`ogeEv`) ficou no código para isso.
 
-**Prémio «não ter usado a reserva» (`PRR` em `prN`):** desce só com o tempo de mandato (metade por mês, até 3). Antes, usar a Reserva renovava-o: 486 de 501 padrões rendiam mais do que nunca a usar. Agora nenhum, nem misturado com atrasos.
+**Governador do Banco Central (`BCR`, `bcUsou`, `bcFecho`, `bcMes`):** entrou no lugar do prémio por não usar a Reserva, que saiu. Porquê: prémio que se perde sem saber é cálculo escondido. Reage **depois** da escolha, sem números, e **não mexe em nada**.
+- **Usou:** fala no dia seguinte, uma vez por mês. A sós, na rádio ao 2.º mês seguido, falta à cerimónia ao 3.º; com a Reserva quase vazia, entra sem bater.
+- **Recusou a Reserva e deixou por pagar:** fala no dia 2 do mês seguinte.
+- **Voltou a não a usar** depois de a ter usado, ou 3 meses seguidos sem lhe tocar (depois, uma vez por ano): elogia. Nos outros meses cala-se.
 
 ### Auditoria (valores em `AUV`)
 - **Arranque:** dia e um quinto da verba mensal (US$ 10 a 40 milhões), só do Disponível. Uma de cada vez no governo, uma por ano em cada ministério. Resultado em 80 a 100 dias.
@@ -427,7 +444,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
-6. Dizer se saem já, ou no passo 7, os textos decididos e ainda vivos. **Frases:** cartão "Perdas elevadas" com valor; "Desperdício a X%" no aviso (o conselho já saiu); frase da equipa local; razões das sugestões e "visitada há pouco" nos botões das províncias. **Custos em botões:** Impor ordem, Reforço às tropas, Visitar, tabela da exoneração, Fundo Soberano, promessa.
+6. Ler o mapa em conjunto: prazos, notas e cores, e cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
+7. Dizer o que fazer à dificuldade, que subiu com a Reserva exata (secção 4, escada do atraso).
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
@@ -460,6 +478,10 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **Capturas de página inteira enganam:** com `fullPage: true`, a barra de baixo aparece a meio da página. Capturar só o que se vê no ecrã.
 - **A promessa escolhe-se depois de o Painel estar desenhado:** é preciso `renderPn()` a seguir, ou o Gabinete não a mostra no primeiro dia.
 
+- **Medir a dificuldade em cada ronda que mexa em dinheiro,** mesmo que pareça só um acerto. A Reserva exata subiu as quedas 11 pontos sem ninguém dar por isso.
+- **Medir o atraso exige injetar a dívida antes do fecho das contas** (logo a seguir a `levaSobra()`). Injetada depois, o motor não a vê e todos os casos dão o mesmo.
+- **Um mês com atraso fica marcado em `PHIST` com valor 0** no 1.º mês. Sem essa marca, falhar e pagar voltava a renovar os prémios (`prN`).
+- **Teste que falha por acaso:** o `auditoria` falhava cerca de 1 vez em 50 porque deitava fora a fila inteira de decisões, com o resultado da auditoria lá dentro. O defeito era do teste. Tirar da fila só a primeira decisão.
 - **O título de uma crise é também chave** da tabela `DSE`. Mudar o título obriga a mudar a chave, ou a crise perde os efeitos nos ministérios.
 
 - **`dg(k)` rebenta em `ec`:** a Economia não tem verba nem gavetas (`DGD`). A auditoria trata-a à parte (`auW`, `AUV.ec`, `AUM`). Confirmar `DGD[k]` antes de usar `dg`.

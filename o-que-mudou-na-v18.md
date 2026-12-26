@@ -61,7 +61,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Uma visita aos municípios também conta: dá 5 dias de prazo. A visita à cidade continua a dar 10.
 
 ## Leitura política em vez de números (em teste)
-- "Relatórios das equipas locais" dizem por palavras onde se perde terreno. Os botões têm só a província e o relatório, ao centro. Saem os prazos, a proteção e a lista das 21 províncias.
+- "Relatórios das equipas locais" mostram as províncias onde se perde terreno. Os botões têm só o nome da província; os dados dela estão no mapa. Saem os prazos, a proteção e a lista das 21 províncias.
 - As percentagens dos rivais por província saem de todo o lado. Fica a do teu partido, com o lugar em que estás.
 - A legitimidade e as margens das reclamações passam a palavras, sempre com o nome dos dois partidos.
 - Ecrã novo no início da campanha, com os partidos pelo nome completo.
@@ -129,7 +129,9 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - A Reserva só sai com um botão que o diz. Se faltar dinheiro numa visita, no Conselho ou no reforço às tropas, vês a falta, o custo e as saídas.
 - O Tesouro mostra o total em atraso e há quantos meses.
 - O pedido de explicações por passar o duodécimo está suspenso, sem castigo. O relatório do mês mostra quanto gastaste e qual era o limite.
-- Usar a Reserva deixou de renovar o prémio de Prestígio de não a usar.
+- O prémio de Prestígio por não usar a Reserva acabou. O governador do Banco Central reage ao que fizeste, sem números.
+- No primeiro mês de atraso ninguém passa do murmúrio: um ministro ou o banco perguntam em privado e o Prestígio não desce.
+- O Gabinete mostra durante 5 dias o que te disseram.
 - Dever custa mais quanto maior e mais antigo for o atraso: Prestígio, greve e desempenho nos ministérios sem salário, multa sobre a prestação da dívida, obras paradas e apoio na Assembleia. Ao fim de 3 meses, a Oposição sobe e a Assembleia não aceita pedidos novos.
 - Pagos os salários, os ministérios recuperam aos poucos o que perderam, nunca mais do que isso. Pára se os salários voltarem a atrasar.
 - Falhar um mês e pagar no seguinte deixou de render mais Prestígio do que pagar sempre.
@@ -145,7 +147,7 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Uma auditoria em vão deixa o ministro ofendido: calar-te trava o trabalho dele durante 6 meses; reconhecer o erro torna-o mais cooperante durante 4.
 - Os escândalos de corrupção ficaram muito mais raros: são uma dúvida, não uma certeza adiada.
 - Um ministro corrupto passa a desperdiçar mais verba. O relatório do mês mostra as perdas dos ministérios auditados.
-- Os avisos de desperdício já não aconselham o que fazer.
+- Os avisos de desperdício saíram. As perdas veem-se na verba do ministério e no relatório do mês.
 
 ## v18.1
 - A Marginal substitui a savana na campanha e na faixa fina do Painel. Regras, textos e calibração iguais.

@@ -1265,24 +1265,23 @@ function legPosse(){if(LGT==null)return;LGX=EL.trava?1:0;(EL.cargos||[]).forEach
 if(!EL.trava&&(EL.crise||LGT<35))mv={t:OPM[0][0],fx:OPM[0][1],hid:false};EL.reg="🗳️ Legitimidade eleitoral "+elLegT(LGT).toLowerCase()+". "+(LGT>=60?"O país aceita a tua vitória e a oposição tem pouco por onde atacar.":LGT>=45?"O país aceita o resultado, sem entusiasmo.":"Parte do país duvida da tua vitória e a oposição aproveita.")+((EL.cargos||[]).length?" Aliados no governo: "+EL.cargos.map(k=>advK(k).nome).join(", ")+".":"")}
 /* ecrã do dia: 4 sugestões + grelha compacta */
 const RFC=v=>{if(!v||!v.n)return 1;const x=cd-v.d;return x<3?.45:x<6?.75:1};
-function cago(q,m){const v=(m?cvm:cvis)[q];if(!v||!v.n)return"";const x=cd-v.d;return x>10?"":x<=1?"visitada agora":x<=5?"visitada há pouco":"visitada há algum tempo"}
 function chist(){const H=cflag.hist||(cflag.hist={}),o={};P.forEach(p=>{const q=p[0],a=SKS.reduce((x,k)=>x+SU[k][q],0),b=SKS.reduce((x,k)=>x+SM[k][q],0);o[q]={s:SKS.map(k=>100*SU[k][q]/a),m:SKS.map(k=>100*SM[k][q]/b)}});H[cd]=o}
 function csug(){const U=new Set(),out=[];
 const row=P.map(p=>{const q=p[0],L=p5(q),me=L.find(x=>x.k=="me").v,o=L.filter(x=>x.k!="me"),top=o[0].v;return{q,p,L,me,top,ord:L.findIndex(x=>x.k=="me"),w:wt(p)}});
-const take=(list,why)=>{for(const c of list){if(U.has(c.q))continue;U.add(c.q);out.push({q:c.q,m:c.m||0,why:why(c)});return}};
-take(row.filter(r=>r.me<r.top).sort((a,b)=>b.w*(b.top-b.me)-a.w*(a.top-a.me)).concat(row.slice().sort((a,b)=>b.w-a.w)),r=>r.me<r.top?"Muitos eleitores e estás atrás.":"Muitos eleitores para defender.");
+const take=list=>{for(const c of list){if(U.has(c.q))continue;U.add(c.q);out.push({q:c.q,m:c.m||0});return}};
+take(row.filter(r=>r.me<r.top).sort((a,b)=>b.w*(b.top-b.me)-a.w*(a.top-a.me)).concat(row.slice().sort((a,b)=>b.w-a.w)));
 const H=cflag.hist,d0=Math.max(1,cd-6),old=H[d0]||H[1],gr=[];
 P.forEach(p=>{const q=p[0],f=FSD(p);[["s",f],["m",1-f]].forEach(([l,lw])=>{const now=l=="s"?SKS.map(k=>100*SU[k][q]/SKS.reduce((x,y)=>x+SU[y][q],0)):SKS.map(k=>100*SM[k][q]/SKS.reduce((x,y)=>x+SM[y][q],0));for(let j=1;j<5;j++){if(!ACT.includes(SKS[j]))continue;const g=now[j]-old[q][l][j];gr.push({q,m:l=="m"?1:0,k:SKS[j],g,sc:g*wt(p)*lw})}})});
-take(gr.sort((a,b)=>b.sc-a.sc),c=>OP(c.k)+(c.g>.3?" está a crescer aqui.":" tem força aqui."));
-take(row.filter(r=>r.ord>0).map(r=>({...r,gap:r.L[r.ord-1].v-r.me})).sort((a,b)=>a.gap-b.gap||b.w-a.w).concat(row.slice().sort((a,b)=>(a.me-a.top)-(b.me-b.top))),r=>r.ord>0?"Estás quase a passar "+oP(r.L[r.ord-1].k)+".":"A tua liderança aqui é curta.");
+take(gr.sort((a,b)=>b.sc-a.sc));
+take(row.filter(r=>r.ord>0).map(r=>({...r,gap:r.L[r.ord-1].v-r.me})).sort((a,b)=>a.gap-b.gap||b.w-a.w).concat(row.slice().sort((a,b)=>(a.me-a.top)-(b.me-b.top))));
 const act=p=>(cvis[p[0]]?cvis[p[0]].n:0)+(cvm[p[0]]?cvm[p[0]].n:0)+(cflag.rcnt[p[0]]||0),last=p=>Math.max(cvis[p[0]]?cvis[p[0]].d:0,cvm[p[0]]?cvm[p[0]].d:0,cflag.rlast[p[0]]||0);
-take(P.slice().sort((a,b)=>act(a)-act(b)||last(a)-last(b)||wt(b)-wt(a)).map(p=>({q:p[0],m:(cvm[p[0]]?cvm[p[0]].n:0)<(cvis[p[0]]?cvis[p[0]].n:0)?1:0,a:act(p)})),c=>c.a?"Ninguém aparece por lá há dias.":"Ninguém lá foi ainda.");
+take(P.slice().sort((a,b)=>act(a)-act(b)||last(a)-last(b)||wt(b)-wt(a)).map(p=>({q:p[0],m:(cvm[p[0]]?cvm[p[0]].n:0)<(cvis[p[0]]?cvis[p[0]].n:0)?1:0,a:act(p)})));
 return out}
 function cday(){vis=false;hud();const note=clog||cflag.cn||"";cflag.cn=note;clog="";let b;
 const mk=(q,m)=>q&&0;
-if(!cflag.grid){const A=avisos(),fi=firmes(),bt=(q,m,w)=>'<button class="sg" data-'+(m?"m":"n")+'="'+q+'"><span><b>'+(m?"Municípios "+deQ(q):q)+"</b><small>"+w+'</small></span></button>';
-b="<h2>Onde vais hoje?</h2>"+(A.length?'<div class="avt">Relatórios das equipas locais</div>'+A.map(o=>bt(o.q,o.m,equipa(o.q))).join(""):"")+(fi?'<div class="avf">'+fi+"</div>":"")+'<div class="avt">'+(A.length?"Outras sugestões":"Sugestões")+"</div>"+sh(csug().filter(s=>!A.some(o=>o.q==s.q))).map(s=>{const ag=cago(s.q,s.m);return bt(s.q,s.m,s.why+(ag?" · "+ag.charAt(0).toUpperCase()+ag.slice(1)+".":""))}).join("")+'<button class="gh" id="va">Ver todas as províncias</button>'}
-else{const gm=cflag.gm;b='<h2>Todas as províncias</h2><div class="lv"><button data-gm="0" class="'+(gm?"":"on")+'">Capitais</button><button data-gm="1" class="'+(gm?"on":"")+'">Municípios</button></div><div class="g3c">'+P.map(p=>{const ag=cago(p[0],gm);return'<button data-'+(gm?"m":"n")+'="'+p[0]+'">'+p[0]+(ag?"<small>"+ag+"</small>":"")+"</button>"}).join("")+'</div><button class="gh" id="vb2">Voltar às sugestões</button>'}
+if(!cflag.grid){const A=avisos(),fi=firmes(),bt=(q,m)=>'<button class="sg" data-'+(m?"m":"n")+'="'+q+'"><span><b>'+(m?"Municípios "+deQ(q):q)+"</b></span></button>";
+b="<h2>Onde vais hoje?</h2>"+(A.length?'<div class="avt">Relatórios das equipas locais</div>'+A.map(o=>bt(o.q,o.m)).join(""):"")+(fi?'<div class="avf">'+fi+"</div>":"")+'<div class="avt">'+(A.length?"Outras sugestões":"Sugestões")+"</div>"+sh(csug().filter(s=>!A.some(o=>o.q==s.q))).map(s=>bt(s.q,s.m)).join("")+'<button class="gh" id="va">Ver todas as províncias</button>'}
+else{const gm=cflag.gm;b='<h2>Todas as províncias</h2><div class="lv"><button data-gm="0" class="'+(gm?"":"on")+'">Capitais</button><button data-gm="1" class="'+(gm?"on":"")+'">Municípios</button></div><div class="g3c">'+P.map(p=>'<button data-'+(gm?"m":"n")+'="'+p[0]+'">'+p[0]+"</button>").join("")+'</div><button class="gh" id="vb2">Voltar às sugestões</button>'}
 box.innerHTML=cHdr()+note+b;
 const go=t=>{cflag.grid=0;cflag.cn="";clog=cnote(t+cmicro());cnext()};
 box.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>go(cvisitDo(x.dataset.n)));box.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>go(cvisitM(x.dataset.m)));
@@ -1386,10 +1385,26 @@ box.innerHTML='<div class="rvw" style="animation:none"><div class="tag">Aviso da
 const faz=(b,md)=>{const q=snp();let t;if(b.dataset.w=="s"&&!md){pedeCx({t:"Reforço às tropas",v:rfCusto(),el:box,ok:m=>faz(b,m),volta:()=>showMil(e)});return}if(b.dataset.w=="s"){pagaG(rfCusto(),"Reforço às tropas",md);RFL.push(i);RFL=RFL.filter(m=>i-m<12);att[3]=1;["de","in","ju"].forEach(k=>s[k]=cl(s[k]+ML_REF));t="Reforço urgente às tropas"+fxT(q)+". Militares em "+hum(G[3])+"."}else t="Deixaste os militares sem resposta. "+(f>1?"Faltam "+f+" meses":"Falta 1 mês")+" para um golpe, se continuarem abaixo de "+ML_LIM+".";evFim(e,"🪖 "+t,"Aviso dos militares",t)};box.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>faz(b))}
 /* A RESERVA NUNCA SAI SOZINHA. pagaG paga do Disponível; só toca na Reserva com md "r", que vem de um botão que o diz.
    pedeCx: antes de gastar, se faltar dinheiro mostra a falta e as saídas. {t título, v custo, ok(md), volta, el: onde se mostra; sem el abre por cima} */
-function usaRsv(u){rsv-=u;tes+=u;rsvU=1;RB&&(RB.u=(RB.u||0)+u);logM(dy,"Reserva −"+fm(u),"Reserva −"+fm(u),"Reserva")}
+/* O GOVERNADOR DO BANCO CENTRAL reage depois da escolha, nunca antes e sem números. É só voz: não mexe em nada.
+   BCR: u meses seguidos a usar a Reserva · n meses seguidos sem lhe tocar · r recusou-a este mês · f já falou este mês · q fala no início do mês seguinte */
+let BCR={u:0,n:0,r:0,f:0,q:""};
+const BCU=["pediu para falar a sós: «A Reserva foi feita para dias piores do que este. Espero que este seja um deles.»","foi à rádio, onde quase nunca vai: «A Reserva não é um ordenado.»","faltou à cerimónia do Banco. Mandou dizer que estava a fazer contas."],
+BCN={r:"ligou-te à noite: «Fez falta e não lhe tocou. Eu reparei. Quem ficou à espera também.»",v:"passou pelo teu gabinete: «Este mês o cofre ficou fechado. Dorme-se melhor.»",t:"falou aos jornais: «Há meses que ninguém me pede a chave da Reserva. É assim que se faz um país sério.»"};
+const bcV=q=>"🏦 O governador do Banco Central "+(q=="u"?rsv<5&&BCR.u>0?"entrou sem bater: «Já se vê o fundo do cofre, senhor Presidente.»":BCU[Math.min(BCU.length-1,Math.max(0,BCR.u-1))]:BCN[q]);
+/* O QUE TE DISSERAM: as vozes ficam à vista no Gabinete cinco dias, porque a faixa passa depressa. VZ: [mês, dia, texto] */
+let VZ=[];
+const diz=(m,d,x)=>{VZ=VZ.filter(v=>v[0]==m&&v[1]>d-5);if(!VZ.some(v=>v[2]==x))VZ.push([m,d,x])},
+vozG=()=>{const L=VZ.filter(v=>v[0]==i&&dy>=v[1]&&dy<v[1]+5);return L.length?'<div class="gt">Disseram-te</div>'+L.map(v=>'<div class="gi">'+v[2]+"</div>").join(""):""};
+function bcFala(d,q){diz(i,d,bcV(q));logE(d,bcV(q),"O governador do Banco Central reagiu")}
+/* usou: fala no dia seguinte; se for o último dia do mês, fala no mês seguinte. Uma vez por mês */
+function bcUsou(){if(rsvU)return;BCR.u++;BCR.n=0;if(dy<diasM(i)){BCR.f=1;SCH.push({k:"bc",y:"u",d:dy+1,hid:1})}}
+/* no fecho do mês */
+function bcFecho(){BCR.q="";if(rsvU){if(!BCR.f)BCR.q="u"}else{BCR.n++;BCR.q=BCR.r?"r":BCR.u?"v":BCR.n%12==3?"t":"";BCR.u=0}BCR.r=0;BCR.f=0}
+function bcMes(){if(BCR.q)SCH.push({k:"bc",y:BCR.q,d:2,hid:1});BCR.q=""}
+function usaRsv(u){bcUsou();rsv-=u;tes+=u;rsvU=1;RB&&(RB.u=(RB.u||0)+u);logM(dy,"Reserva −"+fm(u),"Reserva −"+fm(u),"Reserva")}
 function pedeCx(o){if(tes>=o.v-1e-9)return o.ok("t");const f=o.v-tes,h='<div class="tag">'+o.t+"</div><h2>Faltam "+fm(f)+"</h2><p>Custa "+fm(o.v)+" e o Disponível tem "+fm(tes)+".</p>"+(rsv>=f-1e-9?"<p>Reserva: <b>"+fm(rsv)+" → "+fm(rsv-f)+"</b></p>"+'<button class="pri" data-cx="r">Usar a Reserva</button>':"")+'<button data-cx="d">Deixar por pagar</button>'+(o.volta?'<button class="gh" data-cx="n">Voltar atrás</button>':"");
 let el=o.el;if(el)el.innerHTML=h;else{fechaFolha();el=document.createElement("div");el.id="avf";el.innerHTML='<div class="avb"></div><div class="avs sbs" role="dialog" aria-label="Falta de dinheiro">'+h+"</div>";document.body.appendChild(el);el.querySelector(".avb").onclick=fechaFolha}
-el.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{const m=b.dataset.cx;if(!o.el)fechaFolha();m=="n"?o.volta():o.ok(m)})}
+el.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{const m=b.dataset.cx;if(!o.el)fechaFolha();if(m=="d"&&rsv>=f-1e-9)BCR.r=1;m=="n"?o.volta():o.ok(m)})}
 function pagaG(v,n,md){if(md=="r"&&v>tes+1e-9)usaRsv(Math.min(rsv,v-tes));const q=Math.min(tes,v);tes-=q;v-=q;PAIDM+=q;if(v>1e-9)PXP.push({n:n||"Despesas do governo",a:v,m:i,f:0})}
 /* o Conselho gasta dinheiro, não o desempenho das Finanças */
 const cmPg=(o,md)=>{if(!(o.fi<0))return o;const r={...o};pagaG(-r.fi*FI_PONTO,"Decisões do Conselho",md);delete r.fi;return r};
@@ -1432,7 +1447,7 @@ const auDia=n=>{let m=i,d=dy+n;while(d>diasM(m)){d-=diasM(m);m++}return{m,d:Math
 /* põe na agenda deste mês o que lhe cabe; as datas não aparecem ao jogador */
 function auAg(){if(AUD)AUD.ev.forEach(x=>{if(x.m!=i||x.p)return;x.p=1;SCH.push(x.y=="f"?{k:"dec",t:"au",d:x.d,st:0,hid:1}:{k:"aud",y:x.y,d:x.d,hid:1})})}
 /* no início de cada mês: casos abafados que podem vazar; ministros ofendidos que travam o trabalho (meses 1, 3 e 5) ou saem; ministros gratos que o aceleram (meses 1 e 3) */
-function auMes(){auAg();const dm=diasM(i),d=()=>rnd(3,dm-3);
+function auMes(){bcMes();auAg();const dm=diasM(i),d=()=>rnd(3,dm-3);
 ABF.forEach((x,j)=>{if(Math.random()<(x.f?AUV.vazF:AUV.vaz))SCH.push({k:"aud",y:"v",j:x.id,d:d(),hid:1})});
 Object.keys(OFN).forEach(k=>{const n=i-OFN[k];if(n>=AUV.ofM){delete OFN[k];return}if(n%2)SCH.push({k:"aud",y:"l",r:k,d:d(),hid:1});if(Math.random()<AUV.dem)SCH.push({k:"aud",y:"d",r:k,d:d(),hid:1})});
 Object.keys(GRT).forEach(k=>{const n=i-GRT[k];if(n>=AUV.grM)delete GRT[k];else if(n%2)SCH.push({k:"aud",y:"g",r:k,d:d(),hid:1})});
@@ -1723,7 +1738,7 @@ t="Delegaste o Conselho de Ministros no Vice-Presidente. "+(dv.length?"Decidiu c
 XC="";CMA=Math.max(0,T-n);CMN=0;cmEnd(e,t)}
 
 function appoint(){
-TB=[];TBH=[];QT=0;TBL=null;snapS=null;snapG=null;mc=0;att={};LA={};EX={};ig={};po={};popSel=null;mode="gov";gs="appoint";pres=50;wm=-9;cq=[];tab="pnl";fund={};tes=3.2-(EL.custo||0);rsv=15.15;OGE=36.4;OGN=null;OGP=null;OAP=65;OGB=0;OGM=0;OGL=-1;ODL=[];ASR=[];OGS=[];OGH=null;ADR=-9;GAT=0;GUL=null;GRV={};SBR="t";OGC=[35,27.5,20.5,17];FS=4.714;fsU=0;fsB=4.714;dex=0;fsel=null;fmsg="";SAT=58;dstr=0;rsvU=0;MOV={};PM=.9355;RQ={};PXP=[];FA=0;DGSF=0;DLV={};DONE={};GHS=[];GHN=[];gsel=null;rsel=0;ENT=[["Petróleo",1.62],["Impostos + Outros",1.41]];wmod={t:"Janeiro de 2027: contas fixas, sem surpresas."};WHYL=[wmod.t];lg="";REL=null;DXT=null;DSO=-1;pend=[];op=cl((dif?30:20)+legOp(),0,100);cap=dif?2:3;PHIST=[];PH=[];SH=[];prOpen=0;mv=null;MN={};DG={};GBA={};cand={};dipl=null;pat={};prm=null;dsc=0;dpz=0;dpx=0;ivm=-1;fq=0;sp=-9;
+TB=[];TBH=[];QT=0;TBL=null;snapS=null;snapG=null;mc=0;att={};LA={};EX={};ig={};po={};popSel=null;mode="gov";gs="appoint";pres=50;wm=-9;cq=[];tab="pnl";fund={};tes=3.2-(EL.custo||0);rsv=15.15;OGE=36.4;OGN=null;OGP=null;OAP=65;OGB=0;OGM=0;OGL=-1;ODL=[];ASR=[];OGS=[];OGH=null;ADR=-9;GAT=0;GUL=null;GRV={};BCR={u:0,n:0,r:0,f:0,q:""};VZ=[];SBR="t";OGC=[35,27.5,20.5,17];FS=4.714;fsU=0;fsB=4.714;dex=0;fsel=null;fmsg="";SAT=58;dstr=0;rsvU=0;MOV={};PM=.9355;RQ={};PXP=[];FA=0;DGSF=0;DLV={};DONE={};GHS=[];GHN=[];gsel=null;rsel=0;ENT=[["Petróleo",1.62],["Impostos + Outros",1.41]];wmod={t:"Janeiro de 2027: contas fixas, sem surpresas."};WHYL=[wmod.t];lg="";REL=null;DXT=null;DSO=-1;pend=[];op=cl((dif?30:20)+legOp(),0,100);cap=dif?2:3;PHIST=[];PH=[];SH=[];prOpen=0;mv=null;MN={};DG={};GBA={};cand={};dipl=null;pat={};prm=null;dsc=0;dpz=0;dpx=0;ivm=-1;fq=0;sp=-9;
 M.forEach(m=>{fund[m[0]]=1;cand[m[0]]=[0,1,2].map(()=>({n:ocT(m[0]),c:rnd(35,90),l:rnd(25,90),g:rnd(25,90)}));MN[m[0]]=cand[m[0]][0]});OCX={};OKX={};CMA=0;CMN=0;TRVD=0;OCUP="";CMS=null;OCF="";ALC={};RVP={};RVF={};RM={};RVL=-1;RVD=null;RQL={};VIS=[];AUL={};AUD=null;AUR={};AUP={};OFN={};GRT={};AUM={};ABF=[];EXL={};RFL=[];IVL=[];ORL=[];AD={};TRC=[];SAI=[];ESC={};VPV=null;DSX={...DSI};DSN={};DSQ=[];ocInit();
 legPosse();initDays();newMonth();if(EL.reg){regRes(EL.reg);EL.reg=""}plan()}
 const PIC={Estudantes:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',Camponeses:'<path d="M12 21V8M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4z"/>',Trabalhadores:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',Militares:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',Empresários:'<path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/>'};
@@ -1752,8 +1767,8 @@ const g=mode=="gov",t=g&&gs=="tabs",fl2=g&&gs=="flow",c=mode=="camp",sh=(id,b)=>
 sh("top",t||fl2);sh("nav",t||fl2);sh("pnl",t&&tab=="pnl");sh("dt",t&&tab=="det");sh("sm",(c&&!elQuiet())||(t&&tab=="prov"));sh("mn",t&&tab=="min");sh("mw",t&&tab=="mw");
 sh("box",!t||tab=="dec");sh("vb",t&&tab=="dec");sh("ocd",t&&tab=="dec");if(t&&tab=="mi")requestAnimationFrame(bandRun);if(!VBg)renderVB();sh("opp",g&&((t&&tab=="dec")||fl2));sh("asd",t&&tab=="dec");sh("mi",t&&tab=="mi");sh("bn",c||mode=="party"||(t&&tab=="pnl"));$("bn").classList.toggle("thin",g);document.body.classList.toggle("pty",mode=="party");$("top").style.marginBottom=(t&&tab=="pnl")?"0":"";sh("gen",false);sh("sub",c||(t&&tab=="pnl"));{const cu=t?tab:"";if(cu=="pnl"&&vTab!="pnl"){vDone=null;typeV()}vTab=cu}
 document.querySelectorAll("#nav div").forEach(d=>{d.classList.toggle("al",d.dataset.t=="dec"&&pend.length>0);d.classList.toggle("pu",d.dataset.t=="dec"&&op>=60);d.classList.toggle("on",d.dataset.t==(fl2?"dec":tab=="det"?(det=="pop"?"pop":"pnl"):tab))})}
-function save(){syncDec();try{localStorage.setItem("rp_save",JSON.stringify({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,ODL,ASR,OGS,OGH,ADR,GAT,GUL,GRV,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,LD,NS,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ,AUD,AUR,AUP,OFN,GRT,AUM,ABF}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem("rp_save"));if(!d||d.rsv==null)return false;({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,ODL,ASR,OGS,OGH,ADR,GAT,GUL,GRV,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ,AUD,AUR,AUP,OFN,GRT,AUM,ABF}=d);GAT=GAT||0;GUL=GUL||null;GRV=GRV||{};AUD=AUD||null;AUR=AUR||{};AUP=AUP||{};OFN=OFN||{};GRT=GRT||{};AUM=AUM||{};ABF=ABF||[];DSX=DSX||{...DSI};DSN=DSN||{};DSQ=DSQ||[];AD=AD||{};TRC=TRC||[];SAI=SAI||[];ESC=ESC||{};VPV=VPV||null;ORL=ORL||[];RQL=RQL||{};VIS=VIS||[];AUL=AUL||{};EXL=EXL||{};RFL=RFL||[];IVL=IVL||[];att=att||{};ALC=ALC||{};RVP=RVP||{};RVF=RVF||{};RM=RM||{};RVL=RVL==null?-1:RVL;mc=mc||0;RVD=null;M.forEach(m=>fund[m[0]]=1);DG=DG||{};dyUsed=dyUsed||0;dyWhy=dyWhy||"";DXT=DXT||null;DSO=DSO==null?-1:DSO;LGT=LGT==null?null:LGT;LGX=LGX||0;REL=REL||null;RB=RB||null;OCX=OCX||{};OKX=OKX||{};CMA=CMA||0;CMN=CMN||0;TRVD=0;OCUP="";CMS=null;OCF="";ocInit();TB=TB||[];TBH=TBH||[];QT=QT||0;TBL=TBL||null;MVAN=MVAN||0;MVDX=MVDX||0;PXP=PXP||[];FA=FA||0;if(d.dy==null||!d.SCH){dy=1;SCH=buildSch();MLOG=[];RECM=0;PAIDM=0;if(i>0)tes=Math.max(0,tes-(ENT||[]).reduce((a,x)=>a+x[1],0))}else{SCH=(SCH||[]).filter(e=>e.k!="fs");MLOG=MLOG||[];RECM=RECM||0;PAIDM=PAIDM||0}PHIST=PHIST||[];PH=PH||[];SH=SH||[];fsU=fsU||0;fsB=fsB||FS;dex=dex||0;DG=DG||{};GBA=GBA||{};PO=PO==null?null:PO;EV=EV||null;OGE=OGE||36.4;OGN=OGN==null?null:OGN;OGP=OGP||null;OAP=OAP==null?65:OAP;OGB=OGB||0;OGM=OGM||0;OGL=OGL==null?-1:OGL;ODL=ODL||[];ASR=ASR||[];OGS=OGS||[];OGH=OGH||null;ADR=ADR==null?-9:ADR;FS=FS==null?4.714:FS;SAT=SAT==null?58:SAT;OGC=OGC||[35,27.5,20.5,17];if(OGC[0]==34&&OGC[1]==30)OGC=[35,27.5,20.5,17];DLV=DLV||{};DONE=DONE||{};GHS=GHS||[];GHN=GHN||[];gsel=null;dipl=dipl||null;pat=pat||{};prm=prm||null;dsc=dsc||0;dpz=dpz||0;dpx=dpx||0;ivm=ivm==null?-1:ivm;fq=fq||0;sp=sp==null?-9:sp;mode="gov";lgSeen=lg="";return true}catch(e){return false}}
+function save(){syncDec();try{localStorage.setItem("rp_save",JSON.stringify({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,ODL,ASR,OGS,OGH,ADR,GAT,GUL,GRV,BCR,VZ,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,LD,NS,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ,AUD,AUR,AUP,OFN,GRT,AUM,ABF}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("rp_save"));if(!d||d.rsv==null)return false;({s,pv,EXP,ALI,PROM,ALD,ALQ,AM,ALK,ec,i,fund,tes,MN,op,cap,mv,fl,fd,bi,ord,PA,pr,dif,pres,wm,lg,cq,rsv,ENT,wmod,WHYL,PM,RQ,dipl,pat,prm,dsc,dpz,dpx,ivm,fq,sp,DLV,DONE,GHS,GHN,PO,EV,OGE,OGN,OGP,OAP,OGB,OGM,OGL,ODL,ASR,OGS,OGH,ADR,GAT,GUL,GRV,BCR,VZ,FS,SAT,OGC,DG,GBA,fsU,fsB,dex,PHIST,PH,SH,PXP,FA,dy,SCH,MLOG,RECM,PAIDM,MVAN,MVDX,dyUsed,dyWhy,DXT,DSO,LGT,LGX,REL,RB,TB,TBH,QT,TBL,OCX,OKX,CMA,CMN,ALC,RVP,RVF,RM,RVL,mc,RQL,VIS,AUL,EXL,RFL,IVL,ORL,att,AD,TRC,SAI,ESC,VPV,DSX,DSN,DSQ,AUD,AUR,AUP,OFN,GRT,AUM,ABF}=d);GAT=GAT||0;GUL=GUL||null;GRV=GRV||{};BCR=BCR||{u:0,n:0,r:0,f:0,q:""};VZ=VZ||[];AUD=AUD||null;AUR=AUR||{};AUP=AUP||{};OFN=OFN||{};GRT=GRT||{};AUM=AUM||{};ABF=ABF||[];DSX=DSX||{...DSI};DSN=DSN||{};DSQ=DSQ||[];AD=AD||{};TRC=TRC||[];SAI=SAI||[];ESC=ESC||{};VPV=VPV||null;ORL=ORL||[];RQL=RQL||{};VIS=VIS||[];AUL=AUL||{};EXL=EXL||{};RFL=RFL||[];IVL=IVL||[];att=att||{};ALC=ALC||{};RVP=RVP||{};RVF=RVF||{};RM=RM||{};RVL=RVL==null?-1:RVL;mc=mc||0;RVD=null;M.forEach(m=>fund[m[0]]=1);DG=DG||{};dyUsed=dyUsed||0;dyWhy=dyWhy||"";DXT=DXT||null;DSO=DSO==null?-1:DSO;LGT=LGT==null?null:LGT;LGX=LGX||0;REL=REL||null;RB=RB||null;OCX=OCX||{};OKX=OKX||{};CMA=CMA||0;CMN=CMN||0;TRVD=0;OCUP="";CMS=null;OCF="";ocInit();TB=TB||[];TBH=TBH||[];QT=QT||0;TBL=TBL||null;MVAN=MVAN||0;MVDX=MVDX||0;PXP=PXP||[];FA=FA||0;if(d.dy==null||!d.SCH){dy=1;SCH=buildSch();MLOG=[];RECM=0;PAIDM=0;if(i>0)tes=Math.max(0,tes-(ENT||[]).reduce((a,x)=>a+x[1],0))}else{SCH=(SCH||[]).filter(e=>e.k!="fs");MLOG=MLOG||[];RECM=RECM||0;PAIDM=PAIDM||0}PHIST=PHIST||[];PH=PH||[];SH=SH||[];fsU=fsU||0;fsB=fsB||FS;dex=dex||0;DG=DG||{};GBA=GBA||{};PO=PO==null?null:PO;EV=EV||null;OGE=OGE||36.4;OGN=OGN==null?null:OGN;OGP=OGP||null;OAP=OAP==null?65:OAP;OGB=OGB||0;OGM=OGM||0;OGL=OGL==null?-1:OGL;ODL=ODL||[];ASR=ASR||[];OGS=OGS||[];OGH=OGH||null;ADR=ADR==null?-9:ADR;FS=FS==null?4.714:FS;SAT=SAT==null?58:SAT;OGC=OGC||[35,27.5,20.5,17];if(OGC[0]==34&&OGC[1]==30)OGC=[35,27.5,20.5,17];DLV=DLV||{};DONE=DONE||{};GHS=GHS||[];GHN=GHN||[];gsel=null;dipl=dipl||null;pat=pat||{};prm=prm||null;dsc=dsc||0;dpz=dpz||0;dpx=dpx||0;ivm=ivm==null?-1:ivm;fq=fq||0;sp=sp==null?-9:sp;mode="gov";lgSeen=lg="";return true}catch(e){return false}}
 const PL=[["srv","Social e Capital Humano",["ed","sa","es","ap","as","jd","cu"],"o social preocupa","o social"],["seg","Soberania, Defesa e Justiça",["de","in","at","ju","re","tc"],"a soberania preocupa","a soberania"],["inf","Infraestrutura, Obras e Energia",["ob","en","tr"],"as infraestruturas preocupam","as infraestruturas"],["eco","Economia, Finanças e Setor Produtivo",["ag","fi","pg","ic","pe","pl","am","tu"],"a economia preocupa","a economia"]];
 const NMX={es:"Ensino Superior, Ciência e Tecnologia",ap:"Administração Pública, Trabalho e Segurança Social",jd:"Juventude e Desportos",at:"Administração do Território",tc:"Telecomunicações, TI e Comunicação Social",tr:"Transportes",ic:"Indústria e Comércio",pl:"Planeamento",am:"Ambiente",pe:"Pescas e Recursos Marinhos"};
 const PCT={ed:12,sa:11.5,es:4,ap:3,as:2.5,jd:1,cu:1,de:10,in:8.5,at:3,ju:2.5,re:2,tc:1.5,ob:8,en:7.5,tr:5,ag:4.5,fi:3.5,pg:3.5,ic:2,pe:1.5,pl:1,am:.5,tu:.5},CARD0=[35,27.5,20.5,17],MBASE=()=>OGE/12-1.35,pct1=x=>(Math.round(x*10)/10).toFixed(1).replace(".",",")+"%";
@@ -1963,7 +1978,7 @@ const inc=INC(),b4={...s};apply(fx);
 const d=M.map(m=>[m,s[m[0]]-b4[m[0]]]).sort((a,c)=>c[1]-a[1]);
 L+="📋 Relatório: "+d[0][0][1]+(d[0][1]>0?" avança "+sgx(d[0][1])+"; ":" sem avanço; ")+d[M.length-1][0][1]+(d[M.length-1][1]<0?" recua "+sgx(d[M.length-1][1]):" sem queda")+".";
 
-const bad=M.some(m=>MN[m[0]].c<35&&s[m[0]]<35);fq=bad?fq+1:0;if(fq>=2){PCZ="ministérios a falhar sem consequência";const _p=pres;pg(-.3);L+="<br>🧑‍💼 Há ministérios a falhar sem mudança de liderança: Prestígio "+pdn(_p)+"."}L+=dgMonth();L+=auRel();L+=dsMes();OCFG=0;L+=ocMonth();L+=rvMonth();L+=esMes();levaSobra();const f3=fluxo(),pgo=closeMoney();GUL={m:i,g:gasM(),l:gasL()};if(dpz==1)dpz=2;else if(dpz>=2)dpz=0;PH.push(pres);SH.push(SAT);if(SH.length>12)SH.shift();if(PH.length>12)PH.shift();{const bad=M.filter(m=>s[m[0]]<50).length;if(bad>=4)PT(-3,"vários ministérios em dificuldade ao mesmo tempo")}dsc=0;{ec.d=Math.max(0,ec.d-.5*72/80.5)}const ngp=PXPtot()>1e-9;PCZ=!ngp?"as contas pagas em dia":"as contas por pagar";if(!ngp){dstr++;pg(.4);if(dstr%3==0){PCZ="o país estável há 3 meses";pg(.6);PCZ="as contas pagas em dia"}if(!rsvU){PCZ="não ter usado a reserva";pg(.3)}}else{dstr=0;atrPr()}rsvU=0;if(i>=1&&hum(G[2])<40){PCZ="a greve dos trabalhadores";cg(-.4)}L+=pgo+"<br>💰 Entrou "+fm(RECM)+", pagaste "+fm(lastPaid)+". "+(ngp?"Ficou por pagar "+fm(PXPtot())+".":"Saldo final: "+fm(tes)+".");
+const bad=M.some(m=>MN[m[0]].c<35&&s[m[0]]<35);fq=bad?fq+1:0;if(fq>=2){PCZ="ministérios a falhar sem consequência";const _p=pres;pg(-.3);L+="<br>🧑‍💼 Há ministérios a falhar sem mudança de liderança: Prestígio "+pdn(_p)+"."}L+=dgMonth();L+=auRel();L+=dsMes();OCFG=0;L+=ocMonth();L+=rvMonth();L+=esMes();levaSobra();const f3=fluxo(),pgo=closeMoney();GUL={m:i,g:gasM(),l:gasL()};if(dpz==1)dpz=2;else if(dpz>=2)dpz=0;PH.push(pres);SH.push(SAT);if(SH.length>12)SH.shift();if(PH.length>12)PH.shift();{const bad=M.filter(m=>s[m[0]]<50).length;if(bad>=4)PT(-3,"vários ministérios em dificuldade ao mesmo tempo")}dsc=0;{ec.d=Math.max(0,ec.d-.5*72/80.5)}const ngp=PXPtot()>1e-9;PCZ=!ngp?"as contas pagas em dia":"as contas por pagar";if(!ngp){dstr++;pg(.4);if(dstr%3==0){PCZ="o país estável há 3 meses";pg(.6);PCZ="as contas pagas em dia"}}else{dstr=0;atrPr()}bcFecho();rsvU=0;if(i>=1&&hum(G[2])<40){PCZ="a greve dos trabalhadores";cg(-.4)}L+=pgo+"<br>💰 Entrou "+fm(RECM)+", pagaste "+fm(lastPaid)+". "+(ngp?"Ficou por pagar "+fm(PXPtot())+".":"Saldo final: "+fm(tes)+".");
 if(wm<i-3)pres=Math.max(0,pres-1);if(s.tu>=60&&i%2==0)pres=cl(pres+1);if(s.cu>=60&&i%3==0)pres=cl(pres+1);
 L+=atrasoFx();
 PO=ec.o;ec.o=cl(ec.o+rnd(-5,5),30,130);wmod=WEV[rnd(0,WEV.length-1)];ec.o=cl(ec.o+(wmod.oil||0),30,130);PM=Math.max(.7,Math.min(1.3,PM+(wmod.pp||0)));{const rd=FS*.004;FS+=rd;L+="<br>📈 O Fundo Soberano rendeu "+fm(rd)+" (0,4% ao mês)."}if(i%12==11){if(OGN!=null){OGE=OGN;OGN=null}OGB=0;OGM=0;fsU=0;fsB=FS}ENT=proxEnt();L+="<br>🌍 "+wmod.t+(wmod.cost&&dsLv("am")?" Com Ambiente em "+eT(DSX.am)+", custa "+fm(wmod.cost*(1+dsV("am",DSF.am)))+".":"");
@@ -2040,7 +2055,7 @@ box.innerHTML='<div class="tag">Assembleia Nacional</div><h2>O Disponível não 
 box.querySelector('[data-o="0"]').onclick=ogeOb;box.querySelector('[data-o="1"]').onclick=()=>{ogeDec(1);ogeV()}}}
 const AsD="Apoio na Assembleia, depois do voto";
 function ogeDec(pago){const P=OGP,R=P.r,a=P.a,L=[],q=oga(a),ap=(d,c,t)=>{const v=asb(d,c);L.push([t,asN(v)])},rej=R.g>=ASV.rej,x=pago||rej?0:Math.min(ASV.corM,Math.max(0,R.g)*ASV.cor);P.v=1;
-if(pago){const z=Math.min(tes,R.cp),w=R.cp-z;tes-=z;PAIDM+=R.cp;if(w>1e-9){rsv-=w;rsvU=1;RB&&(RB.u=(RB.u||0)+w);logM(dy,"Reserva −"+fm(w),"Reserva −"+fm(w),"Reserva")}L.push(["Obras que os deputados pediram","−"+fm(R.cp)]);if(R.f&&R.cf>=.01)L.push(["↳ Por já teres pedido mais em "+OGS.join(", "),fm(R.cf)])}
+if(pago){const z=Math.min(tes,R.cp),w=R.cp-z;tes-=z;PAIDM+=R.cp;if(w>1e-9){bcUsou();rsv-=w;rsvU=1;RB&&(RB.u=(RB.u||0)+w);logM(dy,"Reserva −"+fm(w),"Reserva −"+fm(w),"Reserva")}L.push(["Obras que os deputados pediram","−"+fm(R.cp)]);if(R.f&&R.cf>=.01)L.push(["↳ Por já teres pedido mais em "+OGS.join(", "),fm(R.cf)])}
 else if(R.cp>=.01)ap(-ASV.recA,"Recusaste as obras que os deputados pediram","Apoio na Assembleia, por recusares as obras");
 OGN=Math.max(24,OGE*(rej?1-ASV.rejC:(1+a/100)*(1-x)));R.t=rej?"Rejeitado":x>.0005?"Aprovado com corte":"Aprovado";
 if(rej){L.push(["Orçamento provisório, sem acordo","−"+Math.round(ASV.rejC*100)+"%"]);ap(-ASV.rejA,"A Assembleia rejeitou o teu Orçamento","Apoio na Assembleia, pela derrota")}
@@ -2090,7 +2105,7 @@ let lgSeen="",ntTm=0,dy=1,SCH=[],MLOG=[],RECM=0,PAIDM=0,ADV=null,BUSY=0,CLOSED=0
 function nota(t){const e=$("nota");if(!e||!t)return;notify(t);e.textContent=t;e.classList.add("on");clearTimeout(ntTm);ntTm=setTimeout(()=>e.classList.remove("on"),4000);e.onclick=()=>{e.classList.remove("on");clearTimeout(ntTm)}}
 function chkNota(){if(lg===lgSeen)return;lgSeen=lg;if(!lg||BUSY||mode!="gov")return;const t=String(lg).replace(/<br>/g," ").replace(/<[^>]+>/g,"").trim();lgSeen=lg="";if(t){regRes(t);resLin()}}
 {const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{chkNota()}catch(_){}return r}}
-const KO={dis:.5,inf:8.7,reag:8.6,sec:8.65,aud:8.62,asb:8.63,rec:0,desv:1,div:2,tb:2.5,fix:3,fol:4,prm:6,oppx:7,opp:8,oppw:8.5,rqx:7.5,dec:9},SH4=["Social","Soberania","Infraestrutura","Economia"],WD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const KO={dis:.5,inf:8.7,reag:8.6,sec:8.65,aud:8.62,bc:8.61,asb:8.63,rec:0,desv:1,div:2,tb:2.5,fix:3,fol:4,prm:6,oppx:7,opp:8,oppw:8.5,rqx:7.5,dec:9},SH4=["Social","Soberania","Infraestrutura","Economia"],WD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
 const recPend=()=>SCH.reduce((a,e)=>a+(e.k=="rec"&&!e.done?e.a:0),0);
 function estEv(e,f){f=f||fluxo();const W=OGC.reduce((a,x)=>a+x,0);return e.k=="rec"||e.k=="tb"?e.a:e.k=="div"?f.sai[1][1]:e.k=="fix"?f.sai.slice(2).reduce((a,x)=>a+x[1],0):e.k=="fol"?f.sai[0][1]*OGC[e.g]/W:0}
 function pendS(){const f=fluxo();return SCH.reduce((a,e)=>a+(!e.done&&(e.k=="div"||e.k=="fix"||e.k=="fol"||e.k=="tb")?estEv(e,f):0),0)}
@@ -2149,7 +2164,7 @@ if(prm&&prm.at-1==i)SCH.push({k:"prm",d:dm-1});if(i==0&&(PROM||[]).some(p=>p.id=
 function payOld(d){}
 function* payG(n,a,d,fl){if(a<=1e-9)return 0;let q=Math.min(tes,a),sh=a-q;
 /* sai só o que falta, ao milhão certo; se a Reserva não chegar, sai o que houver e o resto fica por pagar */
-if(sh>1e-9&&rsv>1e-9){const u=Math.min(rsv,sh);if((yield{pausa:1,n:n,sh:sh,dia:d,u:u,mes:MS[i%12]})==="r"){usaRsv(u);q=Math.min(tes,a);sh=a-q}}
+if(sh>1e-9&&rsv>1e-9){const u=Math.min(rsv,sh);if((yield{pausa:1,n:n,sh:sh,dia:d,u:u,mes:MS[i%12]})==="r"){usaRsv(u);q=Math.min(tes,a);sh=a-q}else BCR.r=1}
 tes-=q;PAIDM+=q;if(q>=.3)sfx("ex");if(sh>1e-9)PXP.push({n:n,a:sh,m:i,f:fl});
 {const z=q<1e-4,t=z?n+": sem caixa":n+" −"+fm(q);logM(d,t+(sh>1e-9?" · por pagar "+fm(sh):""),t+(sh>1e-9?" (faltam "+fm(sh)+")":""),n)}
 const nm2=n=>n.startsWith("Bilhetes")?"o vencimento dos Bilhetes do Tesouro":n.startsWith("Dívida do Orç")?"a dívida do Orçamento":n==DVN?"o pagamento da dívida":n.startsWith("Despesas")?"as despesas fixas":"a folha salarial";
@@ -2167,6 +2182,7 @@ else if(e.k=="oppw"){if(mv&&MVAN)logE(d,"⏳ Último dia para responder à oposi
 else if(e.k=="oppx"){if(mv)oppExec(d)}
 else if(e.k=="inf"){ocInf(d)}
 else if(e.k=="aud"){auEv(e,d)}
+else if(e.k=="bc"){bcFala(d,e.y)}
 else if(e.k=="asb"){asEv(e,d)}
 else if(e.k=="reag"){reaFaz(d,e.x)}
 else if(e.k=="sec"){dsReg(d,e.q)}
@@ -2231,7 +2247,7 @@ const rows=R.length?R.map(r=>'<div class="ag agv"><span>'+d3(r.d)+": "+r.l+"</sp
 let btn;if(dy>=dm)btn='<button class="pri" id="fm">Avançar mês</button>';
 else btn='<button class="pri" id="ad">Avançar</button>';
 const dE=dsEst(),dsb='<button class="gh" id="ds"'+(dE.ok?"":" disabled")+'>🎙️ Fazer discurso à nação<small>'+dE.why+"</small></button>";
-return'<div class="card" id="gab"><div class="tag">Gabinete · '+WD[dt.getDay()]+", "+fmtD(dy)+"</div>"+(A.length?'<div class="gt">Atenção</div>'+A.slice(0,4).map(x=>'<div class="gi">'+x+"</div>").join(""):"")+'<div class="gt">Hoje</div><div class="gi">'+hoje+'</div><div class="gt">Próximos dias</div>'+rows+dsb+btn+"</div>"}
+return'<div class="card" id="gab"><div class="tag">Gabinete · '+WD[dt.getDay()]+", "+fmtD(dy)+"</div>"+(A.length?'<div class="gt">Atenção</div>'+A.slice(0,4).map(x=>'<div class="gi">'+x+"</div>").join(""):"")+vozG()+'<div class="gt">Hoje</div><div class="gi">'+hoje+'</div><div class="gt">Próximos dias</div>'+rows+dsb+btn+"</div>"}
 function bindGab(){const fm_=$("fm");if(fm_)fm_.onclick=()=>{if(pend.length){nota("Há uma decisão pendente.");return}avisar()};fechaFolha();const ad=$("ad");if(ad)ad.onclick=avancarTecla}
 /* ---- Uma só tecla de avançar: a folha só aparece se as duas opções forem diferentes ---- */
 function fechaFolha(){const o=$("avf");if(o)o.remove()}
@@ -2245,14 +2261,15 @@ document.body.appendChild(o);o.querySelector(".avb").onclick=fechaFolha;
 o.querySelectorAll(".avo").forEach(b=>b.onclick=()=>{const t=+b.dataset.t;fechaFolha();goTo(t)})}
 document.addEventListener("keydown",e=>{if(e.key=="Escape")fechaFolha()})
 /* ESCADA DO ATRASO, aprovada pelo dono. Corre em cada fecho com contas por pagar. n: meses de atraso (1 no primeiro fecho); g: total em atraso ÷ obrigações de um mês
-   pb+pg·g+(n−1) Prestígio, até pm · dv Prestígio a mais por dívida vencida · mt multa sobre a prestação em atraso (nunca sobre a dívida total nem sobre multas)
+   pb+pg·g+(n−1) Prestígio, até pm, só a partir do 2.º mês · dv Prestígio a mais por dívida vencida · mt multa sobre a prestação em atraso (nunca sobre a dívida total nem sobre multas)
    sal desempenho dos ministérios do setor sem salário, greve a partir de gr; sem nenhum salário em atraso recuperam rc por mês até voltar o que perderam, nunca acima; as províncias voltam na mesma proporção (GRV: o que falta devolver, "p_" nas províncias) · fo obras paradas · op, og, oM Oposição a partir de fe meses; os salários só somam oS
    as apoio na Assembleia, até as por mês; a partir de fe meses não recebe o Presidente nem aceita pedidos de mais Orçamento */
 let GRV={};const ATV={pb:1,pg:3,pm:15,dv:2,mt:[.02,.03,.04,.05,.06],sal:[2,2,3],rc:2,gr:2,fo:[1,2,3],fe:3,oM:8,oS:1,as:5};
 const atN=L=>L.length?i-Math.min(...L.map(x=>x.m)):0,atV=(a,n)=>a[Math.min(n,a.length)-1],atMes=n=>n+(n>1?" meses":" mês"),
 atSet=()=>PL.map(q=>[q,pxS("fol").filter(x=>x.n=="Folha · "+q[1])]).filter(x=>x[1].length),atFech=()=>atN(PXP)>=ATV.fe;
 const atTira=(d,c)=>{const b=pres;pres=Math.round(Math.max(0,pres-d)*10)/10;if(pres!=b){MOV.pre=-1;PHIST.push({m:i,d:pres-b,c});if(PHIST.length>40)PHIST.shift()}return pdn(b)};
-function atrPr(){atTira(Math.min(ATV.pm,ATV.pb+ATV.pg*PXPtot()/HER+atN(PXP)),"as contas por pagar")}
+/* no primeiro mês ninguém passa do murmúrio: o Prestígio só mexe a partir do segundo. O mês fica marcado a zero, para os prémios de contas em dia não se renovarem por falhar */
+function atrPr(){if(!atN(PXP)){PHIST.push({m:i,d:0,c:PRA});if(PHIST.length>40)PHIST.shift();return}atTira(Math.min(ATV.pm,ATV.pb+ATV.pg*PXPtot()/HER+atN(PXP)),"as contas por pagar")}
 /* ALK a 0: o aliado não cobra Oposição à parte pelos salários em atraso; o custo é só o da escada */
 function atrasoFx(){let o="";const xc=XC,ak=ALK;XC="";ALK=0;PGR=null;
 atSet().forEach(([q,L])=>{const n=atN(L)+1,v=atV(ATV.sal,n),f={},b={...s},bp={...pv};q[2].forEach(k=>{if(s[k]!=null)f[k]=-v});apply(f);const g=(k,d)=>{if(d>0)GRV[k]=Math.round(((GRV[k]||0)+d)*10)/10};Object.keys(f).forEach(k=>g(k,b[k]-s[k]));P.forEach(p=>g("p_"+p[0],bp[p[0]]-pv[p[0]]));if(n>=ATV.gr)SAT=cl(SAT-2,0,100);o+="<br>🔴 Salários por pagar em "+q[1]+" há "+atMes(n)+(n>=ATV.gr?": greve":"")+". Desempenho dos ministérios deste setor −"+v+"."});
@@ -2260,9 +2277,12 @@ if(!pxS("fol").length&&Object.keys(GRV).length){const K=Object.keys(GRV),mi=K.fi
 K.forEach(k=>{const p=k.slice(0,2)=="p_",v=p?(D>=T?GRV[k]:Math.min(GRV[k],Math.floor(GRV[k]*D/T))):Math.min(ATV.rc,GRV[k]);if(p)pv[k.slice(2)]=cl(pv[k.slice(2)]+v);else{s[k]=cl(s[k]+v);mx=Math.max(mx,v)}if((GRV[k]-=v)<.05)delete GRV[k]});if(mx)o+="<br>🟢 Salários em dia: os ministérios que pararam recuperam +"+mx+"."}
 if(DGSF){SAT=cl(SAT-2,0,100);o+="<br>📉 Satisfação do país −2 por atraso de salários."}
 {const L=pxS("for");if(L.length){const v=atV(ATV.fo,atN(L)+1),ks=Object.keys(DLV),kk=ks.length?ks:[M[rnd(0,M.length-1)][0]];o+="<br>🏗️ Fornecedores por pagar: as obras param ("+kk.map(k=>mn1(k).split(",")[0]+" −"+v).join(" · ")+").";kk.forEach(k=>apply({[k]:-v}))}}
-{const L=pxS("div");if(L.length){const p=atTira(ATV.dv,"dívida vencida"),t=L.reduce((a,x)=>a+(x.mt?0:x.a*atV(ATV.mt,i-x.m+1)),0);if(t>1e-9)PXP.push({n:MULTA,a:t,m:i,f:0,mt:1});o+="<br>📉 Dívida vencida: "+(t>1e-9?"multa por atraso de "+fm(t)+" e ":"")+"Prestígio "+p+"."}}
+{const L=pxS("div");if(L.length){const p=atN(L)?atTira(ATV.dv,"dívida vencida"):"",t=L.reduce((a,x)=>a+(x.mt?0:x.a*atV(ATV.mt,i-x.m+1)),0);if(t>1e-9)PXP.push({n:MULTA,a:t,m:i,f:0,mt:1});o+="<br>📉 Dívida vencida: "+(t>1e-9?"multa por atraso de "+fm(t):"")+(p?(t>1e-9?" e ":"")+"Prestígio "+p:"")+"."}}
 {const n=atN(PXP)+1;if(PXP.length&&n>=ATV.fe){const O=PXP.filter(x=>!x.f),m=O.length?atN(O)+1:0,b=op;op=cl(op+Math.max(pxS("fol").length?ATV.oS:0,m>=ATV.fe?Math.min(ATV.oM,m-1+Math.round(2*O.reduce((a,x)=>a+x.a,0)/HER)):0),0,100);o+=(op>b?"<br>📣 O atraso prolongado dá força à Oposição: +"+Math.round(op-b)+".":"")+"<br>🏛️ Com contas em atraso há "+atMes(n)+", a Assembleia não aceita pedidos novos."}}
-DGSF=0;XC=xc;ALK=ak;return o}
+DGSF=0;XC=xc;ALK=ak;return atMur()+o}
+/* o primeiro sinal: quem espera pergunta, em privado, por quem o representa */
+const atMur=()=>{const diga=x=>{diz(i+1,1,x);o+="<br>"+x};const n=L=>L.length&&!atN(L),me=MS[i%12];let o="";atSet().forEach(([q,L])=>{if(n(L))diga("💬 "+AMQ[q[0]].replace("%",me))});if(n(pxS("for")))diga("💬 O ministro das Finanças, em privado: «Os fornecedores perguntam-me quando recebem a conta de "+me+".»");if(n(pxS("div").filter(x=>!x.mt)))diga("💬 O banco telefonou às Finanças a perguntar pela prestação de "+me+".");return o},
+AMQ={srv:"O ministro da Saúde, em privado: «Nos hospitais e nas escolas perguntam-me pelo salário de %.»",seg:"O ministro da Defesa ficou para trás no fim da reunião: «Os homens não dizem nada. Mas o salário de % não chegou.»",inf:"O ministro das Obras Públicas, em privado: «O meu pessoal já pergunta pelo salário de %.»",eco:"O ministro da Economia, em privado: «Os funcionários perguntam pelo salário de %.»"};
 /* a multa e os Bilhetes lado a lado, no momento de escolher */
 const MULTA="Multa por atraso",pcV=v=>String(Math.round(v*1000)/10).replace(".",",")+"%",mtTx=()=>"Multa por atraso: "+pcV(ATV.mt[0])+" da prestação no primeiro mês, "+pcV(ATV.mt[0]+ATV.mt[1]+ATV.mt[2])+" ao fim de 3. Bilhetes do Tesouro a 3 meses: "+pcV(tbRate()*.25)+".";
 /* o que o atraso está a causar agora, em palavras */
@@ -2352,7 +2372,7 @@ const DGS={sa:"Stock de medicamentos a acabar",ed:"Livros e material escolar a a
 const dgStk=k=>DGS[k]||(DGD[k][1]+" a faltar"),dgAli=k=>DGD[k][3].replace(/ \(.*\)/,"")+" em falta";
 /* ===== GABINETE PRESIDENCIAL: a voz informa, a ficha age ===== */
 const GBN={sa:["a Saúde"],ed:["a Educação"],es:["o Ensino Superior"],ap:["a Administração Pública"],as:["a Ação Social"],jd:["a Juventude e Desportos"],cu:["a Cultura"],de:["a Defesa"],in:["o Interior"],at:["a Administração do Território"],ju:["a Justiça"],re:["as Relações Exteriores",1],tc:["as Telecomunicações",1],ob:["as Obras Públicas",1],en:["a Energia e Águas"],tr:["os Transportes",1],ag:["a Agricultura"],fi:["as Finanças",1],pg:["o Petróleo e Gás"],ic:["a Indústria e Comércio"],pe:["as Pescas",1],pl:["o Planeamento"],am:["o Ambiente"],tu:["o Turismo"]};
-const GBO=["sal","ali","fun","inf","des"],GBL=["","A apertar","Problema","Crítico"],GBC=["","#ee7a1c","#d03a31","#a3201a"],GSL=["Bom","A apertar","Problema"],GSC=["#178a52","#ee7a1c","#d03a31"];
+const GBO=["sal","ali","fun","inf"],GBL=["","A apertar","Problema","Crítico"],GBC=["","#ee7a1c","#d03a31","#a3201a"],GSL=["Bom","A apertar","Problema"],GSC=["#178a52","#ee7a1c","#d03a31"];
 const gbNm=k=>(GBN[k]||[dgN(k)])[0].replace(/^(as|os|a|o) /,""),gbArt=k=>(GBN[k]||[dgN(k)])[0],gbMes=n=>n+(n>1?" meses":" mês");
 /* Alertas de um ministério, uma entrada por gaveta. l: 1 amarelo (A apertar), 2 vermelho (Problema), 3 crítico.
    c = frase curta (Gabinete), t = texto com números (Gabinete e faixa), q = texto da ficha (sem números repetidos). */
@@ -2368,15 +2388,11 @@ if(c.st<60){const l=c.st<20?3:c.st<40?2:1,v=Math.round(c.st);add("fun",l,sh+" a 
 {const ip=d.ip||0,ia=d.ia||0;
 if(c.ci<.25){const l=ip>=3?3:2;add("inf",l,ip>=1?"obra parada há "+gbMes(ip):"obra parada por falta de verba","Obra parada por falta de verba em "+wh+(ip>=1?" há "+gbMes(ip):""),"🏗️ <b>Obra parada por falta de verba</b>"+(l==3?" · há vários meses.":"."))}
 else if(ia>=2&&c.ci<.85)add("inf",1,"obra atrasada há "+gbMes(ia),"Obra atrasada há "+gbMes(ia)+" em "+wh+" · a verba de infraestrutura chega a "+Math.round(c.ci*100)+"% do necessário","🏗️ <b>Obra atrasada</b> · a verba de infraestrutura não chega.")}
-{const W=c.W,wu=d.wu||0,pc=Math.round(W*100);
-if(W>.25||(wu>=3&&W>=.1))add("des",3,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":""),"🕳️ <b>Perdas muito elevadas</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho.");
-else if(W>.15)add("des",2,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":""),"🕳️ <b>Perdas elevadas</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho.");
-else if(W>=.1)add("des",1,"desperdício a "+pc+"%"+(wu>0?" e a subir":""),"Desperdício a "+pc+"% da verba"+(wu>0?" e a subir":"")+" em "+dgN(k),"🕳️ <b>Perdas a vigiar</b> · cerca de "+money(c.lost)+" por mês perdem-se pelo caminho.")}
 return a}
 /* ordem: Alimentação sempre ao topo; depois gravidade; em empate Salários primeiro */
 const gabCmp=(a,b)=>(b.d=="ali")-(a.d=="ali")||b.l-a.l||(b.d=="sal")-(a.d=="sal")||GBO.indexOf(a.d)-GBO.indexOf(b.d);
 const gabTop=k=>gabAl(k).sort(gabCmp)[0]||null;
-function dgAlerts(k){return gabAl(k).filter(a=>!(a.d=="des"&&a.l==1)).sort(gabCmp).map(a=>'<div class="news">'+a.q+"</div>").join("")}
+function dgAlerts(k){return gabAl(k).sort(gabCmp).map(a=>'<div class="news">'+a.q+"</div>").join("")}
 /* ---- registo de ações da ficha ---- */
 function gabAct(k,t){(GBA[k]=GBA[k]||[]).push(t)}
 function dgNew(k){if(!DGD[k])return;const d=dg(k);d.tr=3;d.wr=0;d.au=0;d.cz=0;d.wu=0;d.wl=null;if(MN[k]){d.mc=MN[k].c;d.ml=MN[k].l}else{d.mc=rnd(35,80);d.ml=rnd(35,80)}}
@@ -2552,8 +2568,8 @@ let dstr=0,rsvU=0,MOV={},ICN=0;
 let PHIST=[],PH=[],SH=[],PCZ="",prOpen=0;
 /* os prémios mensais valem metade por cada repetição nos últimos 3 meses. Um mês com contas em atraso conta como repetição: falhar não os devolve ao valor inteiro.
    O da Reserva desce só com o tempo de mandato (metade por mês, até 3): nem usá-la nem atrasar o renova */
-const PRB=["as contas pagas em dia","o país estável há 3 meses"],PRA="as contas por pagar",PRR="não ter usado a reserva";
-const prN=c=>c==PRR?Math.min(3,i):PRB.includes(c)?new Set(PHIST.filter(x=>i-x.m<=3&&(x.c==c&&x.d>0||x.c==PRA&&x.d<0)).map(x=>x.m)).size:PHIST.filter(x=>x.c==c&&x.d>0&&i-x.m<=3).length;
+const PRB=["as contas pagas em dia","o país estável há 3 meses"],PRA="as contas por pagar";
+const prN=c=>PRB.includes(c)?new Set(PHIST.filter(x=>i-x.m<=3&&(x.c==c&&x.d>0||x.c==PRA&&x.d<=0)).map(x=>x.m)).size:PHIST.filter(x=>x.c==c&&x.d>0&&i-x.m<=3).length;
 const PT=(pts,c)=>{c=c||PCZ||"a gestão do governo";const m=1+(cap-3)*.12;let d=pts>0?pts*m:pts*(2-m)*1.25;if(pts>0){const n=prN(c);d*=Math.pow(.5,n)}d=Math.round(d*10)/10;const b=pres;pres=Math.round(Math.max(0,Math.min(100,pres+d))*10)/10;if(pres!=b){MOV.pre=pres>b?1:-1;PHIST.push({m:i,d:pres-b,c});if(PHIST.length>40)PHIST.shift()}};
 const cg=d=>{const b=cap;cap=Math.round(Math.max(0,Math.min(5,cap+d))*10)/10;if(cap!=b&&d)PT(d*10)};
 const pg=d=>PT(d*20);
