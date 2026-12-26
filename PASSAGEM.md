@@ -201,6 +201,8 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Notas (decidido e feito):** grupos sempre na mesma ordem, «Muito fraco» em vez de «Crítico». Palavra, número e seta ficam: são estado, e o presidente conhece o estado. O aviso «Em nível fraco» do Gabinete **sai no passo 7**, quando houver pessoas a avisar no lugar dele.
 - **Cores (DECIDIDO, executa-se no passo 7, não reabrir):** uma cor neutra nos grupos e ministérios, com os sinais já prontos. O mapa das províncias mantém as cores.
 - **Só depois de decidir o mapa ação a ação:** botões com custo ou ganho, tabela da exoneração e «Se falhares: −N» na promessa. Porquê: tirar números antes de haver sinais deixava o jogador cego.
+- **Aba «Recados» (sugestão do dono para o passo 7, registada, não implementada):** aba em baixo com ligações, mensagens e conversas em privado, o «Disseram-te» incluído. Cada entrada diz quem e como chegou («ligação do governador», «comunicado do sindicato», «recado do ministro»). Ordem cronológica, nunca por urgência, sem contadores nem cores de alarme. Responde-se dentro de cada conversa, àquela pessoa. Por resolver: já há cinco abas; sem contador, como se nota que chegou um recado com data.
+- **«Falar com o povo» (`ct`) só responde à oposição:** anula a jogada (Oposição −3) e não mexe em nenhum grupo. Protesto ou greve: Prestígio +2, ou 0 no estilo Reformista. Assembleia ou imprensa: Prestígio −3. O nome engana. No passo 7 dá lugar às respostas próprias na conversa do porta-voz.
 - **Decisão tomada não espera** pelo passo 7: as frases de desperdício e das províncias saíram logo.
 - **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. **Foi acrescento do Claude, não pedido pelo dono, e está em teste.** Se os sinais precisam de um sítio, esse sítio decide-se com o dono, como os outros ecrãs. Até lá, não pôr lá vozes novas.
 
@@ -449,7 +451,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
 6. Ler o mapa em conjunto e decidir cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
-7. Depois do teste, decidir se o «Disseram-te» fica no Gabinete ou se os sinais têm outro sítio.
+7. No passo 7, fechar o desenho da aba «Recados» (secção 4), para onde vai o «Disseram-te».
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
