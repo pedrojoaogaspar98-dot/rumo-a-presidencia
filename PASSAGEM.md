@@ -199,7 +199,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Por decidir com o dono, com o mapa à frente:** quem diz os prazos; notas, cores e «Crítico».
 - **Só depois de decidir o mapa ação a ação:** botões com custo ou ganho, tabela da exoneração e «Se falhares: −N» na promessa. Porquê: tirar números antes de haver sinais deixava o jogador cego.
 - **Decisão tomada não espera** pelo passo 7: as frases de desperdício e das províncias saíram logo.
-- **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. As vozes dos próximos passos entram por aqui.
+- **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. **Foi acrescento do Claude, não pedido pelo dono, e está em teste.** Se os sinais precisam de um sítio, esse sítio decide-se com o dono, como os outros ecrãs. Até lá, não pôr lá vozes novas.
 
 ### Fecho do mês, Reserva e atraso (passo 1)
 - **Sobra (`SBR`, `levaSobra`):** no fecho, `pagaAtr` paga primeiro os atrasos, do mais antigo para o mais recente. O resto fica no Tesouro, salvo escolha no "Resumo do mês". A escolha não passa para o mês seguinte: nada vai para o Fundo sozinho. Amortizar baixa a prestação 0,5% do valor por mês, a mesma regra do Fundo.
@@ -228,7 +228,8 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
   | `d83624b`, Reserva exata | 71,5% | 60,6% |
   | Hoje | 72,8% | 61,3% |
 
-  **O salto vem da Reserva exata**, e escapou na altura porque não se voltou a medir: repondo só os lotes de US$ 500 milhões, volta a 63% e 49%. O troco de cada lote era dinheiro no bolso. As decisões de hoje mexem cerca de 1 ponto. Está fora do alvo (60 ± 5), à espera do dono. Não se afinou nada.
+  **O salto vem da Reserva exata**, e escapou na altura porque não se voltou a medir: repondo só os lotes de US$ 500 milhões, volta a 63% e 49%. O troco de cada lote era dinheiro no bolso. As decisões de hoje mexem cerca de 1 ponto. 
+- **BASE NOVA, decidida pelo dono a 26 de dezembro: 73% (deve 3 meses) e 61% (paga sempre).** A de 60/50 morreu. A causa foi a Reserva exata tirar o troco dos lotes. A Reserva exata fica e não se afina nada agora, porque o passo 2 volta a mexer no dinheiro. **O passo 2 compara-se com 73/61, nunca com 60/50.**
 - **Aliados:** o atraso não aciona a cobrança do aliado (`ALK`), para não haver Oposição escondida por cima.
 
 **Folga herdada (`folga`, `herd`), TEMPORÁRIA por decisão do dono:** salários, dívida herdada e despesas fixas não contam contra o duodécimo até ao passo 2. **Morre no passo 2**, quando o Orçamento e o Tesouro forem um só dinheiro; nesse passo, mostrar outra vez os meses acima do limite. **Atenção:** ela só cobre as contas fixas. Sem viagens, decisões pagas nem greve, 1% dos meses passa o limite; com qualquer uma delas, 95 a 99%, porque o Orçamento não deixa margem.
@@ -445,7 +446,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
 6. Ler o mapa em conjunto: prazos, notas e cores, e cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
-7. Dizer o que fazer à dificuldade, que subiu com a Reserva exata (secção 4, escada do atraso).
+7. Depois do teste, decidir se o «Disseram-te» fica no Gabinete ou se os sinais têm outro sítio.
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
