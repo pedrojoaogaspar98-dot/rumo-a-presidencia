@@ -36,10 +36,11 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
 | Inventário da base (31 defeitos) e 8 passos | **Ordem aprovada pelo dono** (26 de dezembro). Para no fim de cada passo para ele ver |
-| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. **Testado e aprovado pelo dono no telemóvel** (26 de dezembro). Terceira ronda feita: primeiro mês de atraso só com murmúrio, reação do Banco Central em vez do prémio, frases retiradas. À espera do teste dele à Reserva. **Se passar:** etiqueta `passo-1-aprovado` no commit, confirmar que branch e etiqueta estão no GitHub, e só então abre o passo 2 |
+| Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. **A etiqueta `passo-1-aprovado` NÃO está no GitHub:** o ambiente só aceita enviar branches (erro 403, «only branch updates»). Tem de ser o dono a criá-la no site |
 | O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
-| Passos 2 a 8 | **Não iniciados.** 2 um só dinheiro · 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
+| Passo 2: um só dinheiro | **Desenho feito e medido fora do jogo, À ESPERA DE APROVAÇÃO.** Nada implementado. Secção 4, «Um só dinheiro» |
+| Passos 3 a 8 | **Não iniciados.** 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
 O que foi feito até aqui:
@@ -61,7 +62,7 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
+| `6fa1e67` | **Passo 1 aprovado.** Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
 | `8a2a093` | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
 | `d83624b` | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
 | `f75c62f` | Só na branch: passo 1, pedido de explicações suspenso, prémio da Reserva corrigido, gasto e limite no relatório |
@@ -202,8 +203,13 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Cores (DECIDIDO, executa-se no passo 7, não reabrir):** uma cor neutra nos grupos e ministérios, com os sinais já prontos. O mapa das províncias mantém as cores.
 - **Só depois de decidir o mapa ação a ação:** botões com custo ou ganho, tabela da exoneração e «Se falhares: −N» na promessa. Porquê: tirar números antes de haver sinais deixava o jogador cego.
 - **Aba «Recados» (sugestão do dono para o passo 7, registada, não implementada):** aba em baixo com ligações, mensagens e conversas em privado, o «Disseram-te» incluído. Cada entrada diz quem e como chegou («ligação do governador», «comunicado do sindicato», «recado do ministro»). Ordem cronológica, nunca por urgência, sem contadores nem cores de alarme. Responde-se dentro de cada conversa, àquela pessoa. Por resolver: já há cinco abas; sem contador, como se nota que chegou um recado com data.
-- **«Falar com o povo» (`ct`) só responde à oposição:** anula a jogada (Oposição −3) e não mexe em nenhum grupo. Protesto ou greve: Prestígio +2, ou 0 no estilo Reformista. Assembleia ou imprensa: Prestígio −3. O nome engana. No passo 7 dá lugar às respostas próprias na conversa do porta-voz.
+- **Decide-se no passo 7:** o espaço nas abas e a linha neutra no Gabinete. A linha, se existir, mostra o recado **mais recente, nunca o mais urgente** (decidido).
+- **«Falar com o povo» (`ct`) MORRE no passo 7, dentro dos Recados (decidido).** Confirmado: é resposta à oposição com nome de outra coisa, e grátis. Só responde à oposição: anula a jogada (Oposição −3) e não mexe em nenhum grupo. Protesto ou greve: Prestígio +2, ou 0 no estilo Reformista. Assembleia ou imprensa: Prestígio −3. O nome engana. No passo 7 dá lugar às respostas próprias na conversa do porta-voz.
 - **Decisão tomada não espera** pelo passo 7: as frases de desperdício e das províncias saíram logo.
+- **Notas do teste do passo 1, a cumprir nos passos seguintes:**
+  - **Dinheiro é facto e mostra-se antes.** O subsídio aos combustíveis só dizia os 60 milhões depois de aceite. Vale para todas as crises (passo 4).
+  - **«O governador do Banco Central reagiu»** aparece em «Hoje» logo abaixo da fala dele. É repetição: sai com os Recados, ou antes se o dono quiser.
+  - **Finanças:** o «faltam» não batia com o Disponível e o «a pagar», porque a receita prevista não aparece. O cartão «Por pagar» mostrava a falta. Resolve-se no passo 2.
 - **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. **Foi acrescento do Claude, não pedido pelo dono, e está em teste.** Se os sinais precisam de um sítio, esse sítio decide-se com o dono, como os outros ecrãs. Até lá, não pôr lá vozes novas.
 
 ### Fecho do mês, Reserva e atraso (passo 1)
@@ -299,6 +305,34 @@ O dono parou a afinação até a Assembleia pesar. A Assembleia já pesa na bran
 - **Passos:** proposta em outubro (−10%, o mesmo, +5% ou +10%, ou não propor), votação em novembro, promulgação em dezembro. A receita mensal muda em janeiro.
 - **Só se recebe o que se pediu, ou menos.** Petróleo, prioridades, dívida e execução deixaram de mexer na autorização. O preço do petróleo continua a mexer na receita mensal (`proxEnt`), mas não na dívida.
 - **Votação:** decide-se uma vez e fica em `OGP.r` (`g` pontos em falta, `f` cansaço, `cp` preço das obras, `cf` parte do preço que vem do cansaço, `t` resultado, `L` linhas com a causa). Só vai para o registo ao carregar em "Continuar".
+
+### Um só dinheiro (passo 2): DESENHO POR APROVAR, nada implementado
+Medido num protótipo fora do repositório. Valores por mês, em mil milhões de dólares.
+
+- **As verbas substituem «Salários + Pensões» (1,05) e «Despesas fixas» (0,80).** O total pago fica igual, 3,20: dívida 1,35 · salários dos ministérios 0,69 · pensões 0,17 · funcionamento e obras 0,99. O 0,17 é o que sobra de 1,85 depois das verbas (1,68); chamar-lhe pensões é proposta.
+- **Desperdício:** faz parte da verba. Sai do Tesouro e não chega ao serviço (cerca de 0,20). Auditar não devolve dinheiro: faz chegar mais.
+- **Não pagar tem efeito real:** o que ficar por pagar em funcionamento e obras não chega ao ministério nesse mês.
+- **As necessidades dos ministérios deixam de crescer com o Orçamento.** Hoje verba e necessidade sobem juntas, e por isso pedir mais não muda nenhum ministério.
+- **O Orçamento deixa de multiplicar a receita.** Pedir mais aumenta o que se paga; a diferença é o jogador que a tapa (Bilhetes, Reserva, Fundo ou atraso). A dívida automática do pedido (`ODL`) sai, para não se pagar duas vezes; o alívio por cortar também.
+- **Orçamento de abertura:** de 36,40 para 40,32 por ano (3,36 por mês): os 3,20 que já se pagam mais 0,16 (5%) para imprevistos. Sem os imprevistos o limite rebenta em 95% dos meses.
+- **Explicações:** por trimestre, com a conta somada desde janeiro, pelo presidente do Tribunal de Contas, em quatro sinais. A consequência é no voto de novembro.
+- **Os 41%** são o peso da prestação no que se paga no mês, não a dívida face ao PIB. A dívida em % do PIB usa um PIB fixo e passa a usar o do ecrã.
+- **Jogos guardados:** Orçamento +3,92; dívida de pedidos antigos sai; mês a meio continua com o mesmo total.
+
+| Medida (cai até ao mês 20; 567 mandatos) | Hoje | Protótipo |
+| --- | --- | --- |
+| Deve 3 meses | 73% | 71% |
+| Paga sempre | 61% | 59% |
+
+| Pedido (chega ao fim do mandato; 400 mandatos por valor) | Hoje, comum | Protótipo, comum | Hoje, bom governo | Protótipo, bom governo |
+| --- | --- | --- | --- | --- |
+| −10% | 4,5% | 0% | 7,5% | 0% |
+| O mesmo | 5,5% | 6,0% | 10,5% | 10,5% |
+| +5% | 5,2% | 9,5% | 11,2% | 21,8% |
+| +10% | 5,0% | 6,8% | 12,8% | 16,2% |
+
+- **Dois problemas à vista, não afinados:** cortar condena o mandato (−5% também dá 0%), porque dívida, salários e pensões não descem e o corte cai todo no funcionamento e nas obras; e +5% é a melhor escolha, porque a dívida só pesa no passo 3.
+- **Por medir:** explicações, revisão semestral com dinheiro a sério e jogador humano.
 
 ### Criação do partido
 - **Só apresentação.** Os valores dos estilos (`ID`) não mudaram.
@@ -451,7 +485,8 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
 6. Ler o mapa em conjunto e decidir cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
-7. No passo 7, fechar o desenho da aba «Recados» (secção 4), para onde vai o «Disseram-te».
+7. **Aprovar ou corrigir o desenho do passo 2** (secção 4, «Um só dinheiro»), e criar a etiqueta `passo-1-aprovado` no site do GitHub.
+8. No passo 7, fechar o desenho da aba «Recados» (secção 4), para onde vai o «Disseram-te».
 
 **Sugestões, ainda não pedidas**
 - Decidir se a aprovação no mandato passa a pesar pela população.
