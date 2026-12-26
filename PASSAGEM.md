@@ -36,10 +36,10 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
 | Inventário da base (31 defeitos) e 8 passos | **Ordem aprovada pelo dono** (26 de dezembro). Para no fim de cada passo para ele ver |
-| Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. **A etiqueta `passo-1-aprovado` NÃO está no GitHub:** o ambiente só aceita enviar branches (erro 403, «only branch updates»). Tem de ser o dono a criá-la no site |
+| Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. Guardado no GitHub na branch **`passo-1-aprovado`**, que não se mexe (o ambiente recusa etiquetas) |
 | O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
-| Passo 2: um só dinheiro | **Desenho feito e medido fora do jogo, À ESPERA DE APROVAÇÃO.** Nada implementado. Secção 4, «Um só dinheiro» |
+| Passo 2: um só dinheiro | **Desenho aprovado com condições** (26 de dezembro). O corte foi medido outra vez e **espera o sim do dono**. Nada implementado. Secção 4, «Um só dinheiro» |
 | Passos 3 a 8 | **Não iniciados.** 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -306,7 +306,7 @@ O dono parou a afinação até a Assembleia pesar. A Assembleia já pesa na bran
 - **Só se recebe o que se pediu, ou menos.** Petróleo, prioridades, dívida e execução deixaram de mexer na autorização. O preço do petróleo continua a mexer na receita mensal (`proxEnt`), mas não na dívida.
 - **Votação:** decide-se uma vez e fica em `OGP.r` (`g` pontos em falta, `f` cansaço, `cp` preço das obras, `cf` parte do preço que vem do cansaço, `t` resultado, `L` linhas com a causa). Só vai para o registo ao carregar em "Continuar".
 
-### Um só dinheiro (passo 2): DESENHO POR APROVAR, nada implementado
+### Um só dinheiro (passo 2): aprovado com condições, nada implementado
 Medido num protótipo fora do repositório. Valores por mês, em mil milhões de dólares.
 
 - **As verbas substituem «Salários + Pensões» (1,05) e «Despesas fixas» (0,80).** O total pago fica igual, 3,20: dívida 1,35 · salários dos ministérios 0,69 · pensões 0,17 · funcionamento e obras 0,99. O 0,17 é o que sobra de 1,85 depois das verbas (1,68); chamar-lhe pensões é proposta.
@@ -332,6 +332,24 @@ Medido num protótipo fora do repositório. Valores por mês, em mil milhões de
 | +10% | 5,0% | 6,8% | 12,8% | 16,2% |
 
 - **Dois problemas à vista, não afinados:** cortar condena o mandato (−5% também dá 0%), porque dívida, salários e pensões não descem e o corte cai todo no funcionamento e nas obras; e +5% é a melhor escolha, porque a dívida só pesa no passo 3.
+- **Condições do dono (26 de dezembro):**
+  - Sim aos 5%, com nome próprio no Orçamento: «Verba para imprevistos».
+  - As explicações entram já neste passo, trimestrais, pelo presidente do Tribunal de Contas. **Medem-se antes de fechar o passo.**
+  - O corte cai primeiro no desperdício e só depois no funcionamento e nas obras. Têm de existir pelo menos dois caminhos viáveis, um de poupança e um de gasto.
+  - **DÍVIDA DE DESENHO:** +5% ser a melhor escolha aceita-se só até ao passo 3. Se depois dele continuar a ganhar sempre, volta-se a isto.
+  - Pensões: nome e valor próprios só se forem mesmo pensões. **Não são:** os 0,17 são a diferença entre os 3,20 que o Tesouro pagava e os 3,03 que o Orçamento de 36,4 autorizava. Proposta: entram nas verbas, que passam de 1,68 para 1,85, com as necessidades a subir na mesma proporção.
+- **Corte pelo desperdício, medido (já sem o resto de 0,17).** Os problemas acima são de antes desta regra. Chega ao fim do mandato, 800 mandatos nas linhas com *, 400 nas outras:
+
+  | Caminho | Comum | Bom governo |
+  | --- | --- | --- |
+  | −10% uma vez, depois o mesmo | 0% | 0% |
+  | −5% uma vez, depois o mesmo * | 9% | 16% |
+  | −5% todos os anos | 1% | 3% |
+  | O mesmo * | 5% | 11% |
+  | +5% todos os anos * | 10% | 22% |
+  | +10% todos os anos | 7% | 20% |
+
+  O desperdício é cerca de 0,18 por mês; −5% tira 0,17, −10% tira 0,34. Por isso o primeiro −5% quase não toca no serviço e −10% tira-lhe 19%. A regra vale para o corte do Orçamento anual, não para a revisão semestral. Dificuldade com isto: deve 3 meses 69%, paga sempre 57%.
 - **Por medir:** explicações, revisão semestral com dinheiro a sério e jogador humano.
 
 ### Criação do partido
@@ -485,7 +503,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
 6. Ler o mapa em conjunto e decidir cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
-7. **Aprovar ou corrigir o desenho do passo 2** (secção 4, «Um só dinheiro»), e criar a etiqueta `passo-1-aprovado` no site do GitHub.
+7. **Aprovar ou corrigir o desenho do passo 2** (secção 4, «Um só dinheiro»).
 8. No passo 7, fechar o desenho da aba «Recados» (secção 4), para onde vai o «Disseram-te».
 
 **Sugestões, ainda não pedidas**
