@@ -4,7 +4,7 @@ const abre=async()=>{const{p,errs}=await L.pagina(b,{viewport:{width:360,height:
 // 1. o ano inteiro, com um pedido e uma resposta aos deputados
 const corre=async(nome,apoio,pede,obras)=>{const{p,errs}=await abre();
 await p.evaluate(()=>{i=9;OGL=-1;OGP=null;OGN=null;OGS=[];ODL=[];SCH=[];MLOG=[];pend=[];initDays();newMonth();OGH={y:0,h:0};plan();window.REG=[]});const V=[];const t0=Date.now();let guardou=0;
-while(Date.now()-t0<80000){const st=await p.evaluate(a=>{M.forEach(m=>s[m[0]]=60);P.forEach(q=>pv[q[0]]=60);op=20;mc=0;OCUP='';ESC={};if(i<11&&!(OGP&&OGP.v))OAP=a;tes=Math.max(tes,4);const e=SCH.find(x=>x.st==1&&x.fn===pend[0]);
+while(Date.now()-t0<80000){const st=await p.evaluate(a=>{M.forEach(m=>s[m[0]]=60);P.forEach(q=>pv[q[0]]=60);op=20;mc=0;OCUP='';ESC={};Object.values(OCX).forEach(x=>x.l=95);MN.de.l=95;if(i<11&&!(OGP&&OGP.v))OAP=a;tes=Math.max(tes,4);const e=SCH.find(x=>x.st==1&&x.fn===pend[0]);
 MLOG.forEach(x=>{const z=i+'|'+x.t;if(!REG.includes(z))REG.push(z)});
 if(gs!='tabs'||i>=16)return{fim:1};if($('pzu')){$('pzu').click();return{}}if(BUSY)return{};
 if(pend.length){if(e&&e.q){tab='dec';vw();scrollTo(0,0);pend[0]();return{q:e.q,m:i,t:box.innerText,larg:document.documentElement.scrollWidth}}
@@ -20,10 +20,10 @@ const [a,rec,z,c,rj,n]=await Promise.all([corre('mais',70,10,1),corre('recusa',5
 for(const[x,q]of[[a,'p9,v10,v10,i11'],[rec,'p9,v10,v10,i11'],[z,'p9,v10,i11'],[c,'p9,v10,i11'],[rj,'p9,v10,i11'],[n,'p9,i11']]){L.ok(x.q==q,'passos: '+x.q+' em vez de '+q);L.ok(x.i==16,'não chegou a maio: '+x.i)}
 const D=x=>x.R.L.map(q=>q.join(' ')).join(' | ');
 L.ok(a.R.t=='Aprovado'&&Math.abs(a.OGE-40.04)<.01&&/Obras que os deputados pediram −US\$/.test(D(a))&&/pelo aumento −12/.test(D(a))&&/Dívida, por mês a partir de abril \+US\$\s91/.test(D(a)),'+10% aceite: '+a.OGE+' '+D(a));
-L.ok(/Pediste \+10%:.*obras.*pelo aumento −12.*dívida/i.test(a.reg)&&/15\|.*Começa a pagar-se a dívida do Orçamento de 2028: pediste \+10%/.test(a.reg)&&/15\|.*Dívida do Orçamento de 2028 \(pediste \+10%\) −US\$/.test(a.reg)&&!/14\|.*Dívida do Orçamento/.test(a.reg),'os custos não aparecem no registo com a causa');
+L.ok(/Pediste \+10%:.*obras.*dívida/i.test(a.reg)&&!/Apoio na Assembleia/.test(a.reg)&&/15\|.*Começa a pagar-se a dívida do Orçamento de 2028: pediste \+10%/.test(a.reg)&&/15\|.*Dívida do Orçamento de 2028 \(pediste \+10%\) −US\$/.test(a.reg)&&!/14\|.*Dívida do Orçamento/.test(a.reg),'os custos não aparecem no registo com a causa');
 L.ok(a.ASR.some(x=>/Pediste \+10%/.test(x.c))&&a.OGS.join()=='2027','causa ou memória em falta');
 L.ok(rec.R.t=='Aprovado com corte'&&rec.OGE<40&&/por recusares as obras −4/.test(D(rec))&&/Corte dos deputados/.test(D(rec)),'recusa: '+D(rec));
-L.ok(z.R.t=='Aprovado'&&z.OGE==36.4&&D(z)=='Apoio na Assembleia, por não pedires mais +3'&&!z.ODL.length,'mesmo valor: '+D(z)+z.OGE);
+L.ok(z.R.t=='Aprovado'&&z.OGE==36.4&&/^Apoio na Assembleia, por não pedires mais \+3 \| Apoio na Assembleia, depois do voto \d+%$/.test(D(z))&&!z.ODL.length,'mesmo valor: '+D(z)+z.OGE);
 L.ok(Math.abs(c.OGE-32.76)<.01&&/pelo exemplo \+10/.test(D(c))&&/Alívio na dívida.*−US\$\s152/.test(D(c))&&c.ODL[0].v<0&&/15\|.*alivia a dívida: pediste −10%/.test(c.reg),'−10%: '+D(c)+c.OGE);
 L.ok(rj.R.t=='Rejeitado'&&Math.abs(rj.OGE-34.58)<.01&&!rj.ODL.length,'rejeitado: '+D(rj)+rj.OGE);L.ok(n.OGE==36.4&&n.ASR.some(x=>/Não levaste/.test(x.c)),'sem proposta: '+n.OGE);
 // 2. regras isoladas

@@ -124,6 +124,14 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - Cartão novo "Apoio na Assembleia", com sinais, as últimas causas e o botão "Receber os deputados", que gasta o dia.
 - Com pouco apoio, os deputados podem bloquear leis e prejudicar Finanças e Justiça.
 
+## Mandato: fecho do mês e Reserva
+- No fecho pagam-se primeiro as contas em atraso. A sobra fica no Tesouro, ou vai para o Fundo Soberano ou para a dívida, se o escolheres.
+- A Reserva só sai com um botão que o diz. Se faltar dinheiro numa visita, no Conselho ou no reforço às tropas, vês a falta, o custo e as saídas.
+- O Tesouro mostra o total em atraso e há quantos meses.
+- O pedido de explicações só aparece quando os gastos passam mesmo o duodécimo. As contas herdadas não contam contra ti.
+- O apoio da Assembleia lê-se em palavras. O número só aparece no resultado da votação.
+- A posse diz as causas reais da queda do governo.
+
 ## Mandato: auditoria
 - O botão diz só "Mandar auditar". Custa dinheiro e o dia, sem Prestígio no clique. O resultado chega cerca de 3 meses depois.
 - O ministro reage conforme é, e há sinais a meio, nem sempre certos.

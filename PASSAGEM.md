@@ -1,6 +1,6 @@
 # Passagem de trabalho: Rumo à Presidência
 
-Atualizado a 25 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
+Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
 
 ## 1. Estado atual
 
@@ -35,6 +35,9 @@ Atualizado a 25 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Médicos, professores e polícia como forças com memória | **Lógica aprovada, não implementada.** Só depois de o dono jogar a auditoria |
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
+| Inventário da base (31 defeitos) e 8 passos | **Ordem aprovada pelo dono** (26 de dezembro). Para no fim de cada passo para ele ver |
+| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E11, E12, R1, R3 e R9 fechados. E10 aberto: os valores da escada do atraso esperam aprovação (secção 4) |
+| Passos 2 a 8 | **Não iniciados.** 2 um só dinheiro · 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
 O que foi feito até aqui:
@@ -56,7 +59,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: auditoria com resultado e teste `auditoria` |
+| o mais recente da branch | Só na branch: passo 1, fecho do mês, Reserva e textos falsos; teste `fecho` |
+| `f999cb9` | Só na branch: Assembleia a pesar mais, à experiência |
 | `846dc8f` | Só na branch: texto do mandato outra vez à esquerda |
 | `2add615` | Só na branch: unidades, relatório, promessa e textos do mandato; teste `apresentacao` |
 | `79442b2` | Só na branch: leituras fáceis sem explicação; botões ao centro |
@@ -173,7 +177,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Dinheiro: só `money()` o escreve.** "US$ 3,20 mil milhões", "US$ 157,9 mil milhões", "US$ 202 milhões/mês". Duas casas até 100 mil milhões, uma daí para cima. Nunca "M" nem "mil M". Petróleo: `barril()`, "US$ 78,4/barril".
 - **Indicadores:** valor e unidade na mesma linha; se não couber, o cartão alarga.
 - **Faixa dos ministérios:** texto inteiro, em várias linhas se for preciso. Já não desliza.
-- **Relatório do mês:** do saldo inicial ao saldo final, com todas as parcelas (`RB.t`, `RB.u` reserva, `RB.f` Fundo). Em janeiro não entra receita: é regra do jogo (`buildSch`), não erro.
+- **Relatório do mês:** do saldo inicial ao saldo final, com todas as parcelas (`RB.t`, `RB.u` Reserva, `RB.f` Fundo, `RB.z` dívida amortizada). Em janeiro não entra receita: é regra do jogo (`buildSch`), não erro.
 - **Promessa** (`prmTx`): texto, meta, ponto atual, prazo e custo. Falhar custa **Prestígio**, não aprovação. `prmCt` repete a conta de `prmChk`: se uma mudar, muda a outra.
 
 ### Molde das ações (decidido pelo dono)
@@ -181,6 +185,22 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **O jogo mostra o estado, não dá a receita.** Sinais e consequências, nunca conselhos.
 - **O Prestígio não é taxa no clique.** Mexe no fim, conforme o resultado. No clique paga-se dinheiro, dia e tempo.
 - **Alguém se ressente** e reage à sua maneira. Não fazer nada também tem preço. Não pode haver botão grátis.
+
+### Fecho do mês, Reserva e atraso (passo 1)
+- **Sobra (`SBR`, `levaSobra`):** no fecho, `pagaAtr` paga primeiro os atrasos, do mais antigo para o mais recente. O resto fica no Tesouro, salvo escolha no "Resumo do mês". A escolha não passa para o mês seguinte: nada vai para o Fundo sozinho. Amortizar baixa a prestação 0,5% do valor por mês, a mesma regra do Fundo.
+- **Reserva (`pedeCx`):** ordem do dono, "nunca ir à Reserva sem eu saber". Antes de gastar mostra a falta, a Reserva antes e depois, o custo em Prestígio, "Usar a Reserva", "Deixar por pagar" e "Voltar atrás". No Conselho delegado não há volta: o Vice-Presidente já decidiu. É a exceção pedida pelo dono à regra do botão calado.
+- **Duodécimo:** compara o que saiu no mês (`gasM`, sem atrasos antigos) com Orçamento ÷ 12 mais a parte herdada (`HEX`, US$ 167 milhões: as obrigações do primeiro dia são 3,20 e a autorização 3,03). Só acima disso, com 10 milhões de folga, pode sair o pedido de explicações, com os valores. Investimento, viagens e pedidos dos ministérios ainda não entram em "Pagaste": é do passo 2.
+- **Apoio da Assembleia:** fora do resultado do voto, só `asPal()`, "subiu" e "desceu". Sem barra, porque a largura entregava o valor.
+- **Posse (`POSC`):** está ao lado de `causas()`. **Só se promete na posse o que o motor faz.** Quando o passo 4 mudar a derrota por Finanças, muda-se a posse na mesma tarefa.
+- **Dificuldade, mesmos mandatos de antes:** Normal, de 20,9 para 22,5 meses e de 2,9 para 4,4% de reeleições; outro jogador automático, de 19,6 para 21,6 e de 2,4 para 3,5%; Difícil, de 17,8 para 18,7 e de 2,1 para 2,0%. Um pouco mais fácil. Não se afinou nada.
+
+**Escada do atraso (E10): proposta, não está no jogo.** `n` = meses de atraso, `g` = total em atraso ÷ US$ 3,20 mil milhões.
+- Prestígio por mês: −(1 + 3g + n − 1), até −15. Hoje são cerca de −15 logo no primeiro mês, deva-se 100 milhões ou tudo.
+- Salários: cada ministério do setor afetado −2, −3 com greve no 2.º mês, −4 a partir do 3.º.
+- Dívida: juros de 2, 3, 4, 5 e 6% ao mês sobre o que falta, e Prestígio −2.
+- Fornecedores: obras paradas e −1, −2, −3.
+- A partir do 3.º mês: Oposição + (n − 1 + 2g), até +8 por mês, e a Assembleia não aceita pedidos de mais Orçamento nem recebe o Presidente. Apoio na Assembleia −n por mês, até −5.
+- Medido com 379 mandatos por caso, do mês 8 ao 20. Não pagar deixa de compensar a partir do 2.º mês: os juros já passam os dos Bilhetes do Tesouro.
 
 ### Auditoria (valores em `AUV`)
 - **Arranque:** dia e um quinto da verba mensal (US$ 10 a 40 milhões), só do Disponível. Uma de cada vez no governo, uma por ano em cada ministério. Resultado em 80 a 100 dias.
@@ -423,8 +443,11 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **O dia 1 nunca é executado:** o tempo corre a partir do dia 2. Um acontecimento marcado para o dia 1 perde-se sem erro.
 - **Passos do Orçamento anual na agenda:** `schedDecs` guarda só a letra `q` (`p` proposta, `v` votação, `i` promulgação) e `armDec` vai buscar o ecrã a `OGF`. Uma decisão nova sem marca cai em `ogeEv` ("pedido de explicações"): foi este o defeito que escondeu a votação desde o início.
 - **`AU` é o som.** A auditoria usa `AUV`.
-- **`pagaG` vai à Reserva sem perguntar.** Usa-se nas visitas, no Conselho e no reforço às tropas. O dono decidiu que nas crises o dinheiro sai na escolha e que o jogo pergunta antes de ir à Reserva: não usar `pagaG` tal como está.
-- **A sobra do Disponível vai para o Fundo Soberano** no último dia do mês.
+- **`pagaG` só toca na Reserva com o modo `"r"`.** Um gasto novo do jogador, crises incluídas, chama primeiro `pedeCx` e passa-lhe o modo escolhido. Só `usaRsv`, `payG`, `ogeDec` e o botão manual mexem em `rsv`.
+- **A janela de `pedeCx` é o `avf`, que `hud()` fecha.** Quem a abrir não pode chamar `hud()` a seguir.
+- **`livre0` arredonda à 9.ª casa.** Sem isso, 3,20 − 3,20 dava negativo e o primeiro dia dizia "Por pagar US$ 0".
+- **Nos simuladores, substituir `pedeCx`.** Sem resposta, o gasto não acontece.
+- **Conspirações nos testes do mandato:** cerca de 1 em 200 mandatos acaba à sorte por chefia desleal. `orcamento.js` fixa a lealdade por isso.
 
 **Calibração**
 - Qualquer mudança em visitas, respostas, rejeição ou transferência de votos mexe nas taxas de vitória. Voltar a medir por estilo, não só a média.

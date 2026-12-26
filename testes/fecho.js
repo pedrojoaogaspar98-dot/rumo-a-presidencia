@@ -1,0 +1,61 @@
+// Fecho do mês, Reserva, atraso, duodécimo, apoio da Assembleia em palavras e causas da posse.
+const L=require('./lib');(async()=>{const b=await L.navegador();const{p,errs}=await L.pagina(b,{viewport:{width:360,height:640}});
+await L.partido(p);let posse='';await p.click('#go');
+// apanha o texto da posse a caminho do mandato
+await p.evaluate(()=>{const f=posse;posse=function(){const r=f.apply(this,arguments);window.PST=box.innerText;return r}});
+L.ok(await L.ateMandato(p),'não chegou ao mandato');posse=await p.evaluate(()=>window.PST||'');
+L.ok(/1 de janeiro de 2027/i.test(posse)&&/25 ministérios/.test(posse)&&!/Segurança|15 de/.test(posse),'posse: '+posse);
+for(const x of['Oposição','golpe','25%','Finanças, Defesa ou Interior'])L.ok(posse.includes(x),'a posse não nomeia '+x);
+const r=await p.evaluate(()=>{const o={},bt=(e,s)=>{const x=e.querySelector(s);if(!x)throw Error('sem '+s+': '+e.innerText);x.click()};
+o.min=M.length+Object.keys(NMX).length;
+// janeiro: receita a zero, nada gasto, sem acusação
+tab='mi';openMi('fi','gab');o.jan=$('mi').textContent;o.janBarra=!!$('mi').querySelector('.fb .bar i.o');
+const limpa=m=>{pend=[];PXP=[];TB=[];ESC={};AUD=null;ABF=[];OCFG=0;mv=null;prm=null;OCUP='';mc=0;i=m;M.forEach(x=>{s[x[0]]=60;MN[x[0]]={n:'x',c:60,l:80,g:90}});P.forEach(x=>pv[x[0]]=60);op=20;pres=60;cap=3;ODL=[];tes=2;rsv=15;FS=4;ec.d=70;dex=0;dyUsed=0;PHIST=[];VIS=[];initDays();SCH=[{k:'mk',d:1,hid:1,done:1}];tab='pnl';BUSY=0;ADV=null;ocScn=()=>'';gs='tabs';dy=diasM(i)};
+const S=()=>({tes:+tes.toFixed(4),rsv:+rsv.toFixed(4),FS:+FS.toFixed(4),d:+dbt().toFixed(4),px:+PXPtot().toFixed(4)});
+const fecha=q=>{avisar();const y=$('pn').querySelector('.sel');if(y)o.marca=[y.dataset.sb,getComputedStyle(y).boxShadow];const t=$('pn').innerText;if(q){bt($('pn'),'[data-sb="'+q+'"]')}bt($('pn'),'#go');return t};
+// sobra: sem escolha, Fundo e dívida
+for(const q of['','t','f','d']){limpa(4);const a=S(),t=fecha(q);o['s'+q]={a,t,d:S(),i,rel:relCard().replace(/<[^>]+>/g,'')}}
+o.volta=SBR;
+// atraso primeiro, e só o resto se escolhe
+limpa(4);PXP=[{n:'Despesas fixas e verbas',a:.5,m:2,f:0},{n:DVN,a:.3,m:3,f:0}];tab='mi';openMi('fi','gab');o.tes=$('tes').innerText;tab='pnl';o.at={t:fecha('f'),d:S()};
+limpa(4);tes=.4;PXP=[{n:'nova',a:.3,m:4,f:0},{n:'velha',a:.3,m:2,f:0}];o.at2={t:(avisar(),$('pn').innerText)};bt($('pn'),'#go');o.at2.p=PXP.map(x=>x.n+x.a.toFixed(2)).join();o.at2.d=S();
+// Reserva: cada gasto pergunta; só o botão da Reserva lhe mexe
+const el=()=>$('avf');
+limpa(4);tes=.01;visitaP('Bié');o.v={t:el().innerText,a:S(),n:visN()};bt(el(),'[data-cx=n]');o.vn=[S(),visN(),!!el()];visitaP('Bié');bt(el(),'[data-cx=d]');o.vd=[S(),visN()];
+limpa(4);tes=.01;visitaP('Bié');bt(el(),'[data-cx=r]');o.vr=[S(),visN(),rsvU,+RB.u.toFixed(4),MLOG.some(x=>/Reserva −/.test(x.t))];
+limpa(4);tes=.01;rsv=0;visitaP('Bié');o.v0=!el().querySelector('[data-cx=r]');bt(el(),'[data-cx=n]');limpa(4);tes=1;visitaP('Bié');o.v1=[S(),visN(),!!el()];
+const cons=(md,cx)=>{limpa(4);tes=.01;const e={k:'dec',t:'a',st:1,ag:{y:'cm',ti:'Conselho de Ministros'}};e.fn=()=>showCM(e);pend=[e.fn];const it=CMP.map((q,j)=>j).filter(j=>q2(j)).slice(0,2);CMS={e,mode:md,it,k:2,sel:[0,0],b:snp()};const vp=OCX.vp;OCX.vp={...vp,l:100,c:60,g:90};const R=Math.random;Math.random=()=>.5;cmFin();const x={t:box.innerText,a:S()};bt(box,'[data-cx='+cx+']');Math.random=R;OCX.vp=vp;x.d=S();x.p=pend.length;x.q=box.innerText;return x},q2=j=>CMP[j][1][1].fi<0;
+o.cr=cons('y','r');o.cn=cons('y','n');o.cd=cons('d','d');
+const mil=cx=>{limpa(4);tes=.01;s.de=s.in=s.ju=30;mc=1;const e={k:'dec',t:'mil',st:1,vis:1};e.fn=()=>showMil(e);pend=[e.fn];showMil(e);bt(box,'[data-w=s]');const x={t:box.innerText,a:S(),de:s.de};bt(box,'[data-cx='+cx+']');x.d=S();x.de2=s.de;x.p=pend.length;return x};
+o.mr=mil('r');o.mn=mil('n');
+const ag=cx=>{limpa(4);tes=.01;const e={k:'dec',t:'a',d:dy,st:1,ag:{y:'pv',nm:'Bié',ti:'Deslocação a Bié',tx:'x'}};e.fn=()=>showAg(e);pend=[e.fn];showAg(e);bt(box,'[data-a=y]');const x={t:box.innerText,a:S(),v:pv['Bié']};bt(box,'[data-cx='+cx+']');x.d=S();x.v2=pv['Bié'];x.u=dyUsed;x.p=pend.length;return x};
+o.gr=ag('r');o.gn=ag('n');
+// duodécimo: 300 meses cumpridos sem pedido; um mês acima pode dar pedido e diz os valores
+const ped=(g,at)=>{let n=0;for(let k=0;k<300;k++){limpa(5);OAP=65;GUL={m:4,g,l:gasL()};pend=[];OGL=-1;oge();n+=pend.includes(ogeEv)}return n};
+o.p0=ped(3.2);o.p1=ped(3.6);GUL={m:4,g:3.6,l:gasL()};ogeEv();o.pt=box.innerText;
+limpa(5);PAIDM=3.2;PXP=[{n:'velha',a:.9,m:3,f:0}];fecha('');o.gul=GUL;
+// o apoio da Assembleia nunca aparece em número fora da votação
+limpa(5);OAP=61.4;ASR=[{m:5,d:-6,c:'Causa A'},{m:5,d:3,c:'Causa B'}];o.as=asCard();ADR=-9;asRec();o.asr=MLOG.map(x=>x.t).join(' ');OAP=61.4;o.fi=(tab='mi',openMi('fi','gab'),$('mi').textContent);fsel='em';o.fd=fundoCard();fsel=null;OGP=null;ogeP(0);o.prop=box.innerText;bt(box,'#ogn');o.lg=lg+MLOG.map(x=>x.t).join(' ');
+limpa(10);OGP={y:0,a:0};OGH={y:0,h:0};OAP=61.4;ogeV();o.voto=box.innerText;
+// pedido que caduca: o texto diz o que o motor tira
+limpa(4);tes=5;RQ={sa:{t:'x',c:.2,n:2,av:1}};const s0=s.sa;reqDo0('sa','l');o.cad=[s.sa-s0,MLOG.map(x=>x.t).join(' ')+lg];
+// gravações: as novas e as antigas, que ainda trazem a transferência automática
+limpa(4);GAT=.4;GUL={m:3,g:1,l:2};SCH.push({d:30,k:'fs'});save();GAT=0;GUL=null;load();o.gv=[GAT,GUL&&GUL.g,SCH.some(e=>e.k=='fs')];const j=JSON.parse(localStorage.rp_save);delete j.GAT;delete j.GUL;localStorage.rp_save=JSON.stringify(j);load();o.gv2=[GAT,GUL];o.larg=document.documentElement.scrollWidth;return o});
+errs.forEach(x=>L.ok(0,x));await b.close();const q=(x,y)=>Math.abs(x-y)<1e-3,J=JSON.stringify;
+L.ok(r.min==25,'ministérios: '+r.min);L.ok(/Começa em fevereiro/.test(r.jan)&&/Gastaste US\$\s0 de/.test(r.jan)&&/contas herdadas/.test(r.jan)&&!r.janBarra&&!/POR PAGAR|faltam/.test(r.jan),'janeiro: '+r.jan);
+for(const k of['s','st'])L.ok(q(r[k].d.tes,2)&&r[k].d.rsv==15&&q(r[k].d.FS,4.016),'sem escolha não ficou no Tesouro: '+J(r[k].d));
+L.ok(/Sobram US\$\s2,00/.test(r.s.t)&&/Ficar no Tesouro/.test(r.s.t),'Resumo sem a escolha: '+r.s.t);
+L.ok(r.sf.d.tes==0&&q(r.sf.d.FS,6.024)&&/Fundo Soberano−US\$\s2,00/.test(r.sf.rel),'Fundo: '+J(r.sf));L.ok(r.sd.d.tes==0&&q(r.sd.a.d-r.sd.d.d,r.st.a.d-r.st.d.d+2)&&/Dívida amortizada−US\$\s2,00/.test(r.sd.rel),'dívida: '+J(r.sd));
+for(const k of['s','sf','sd'])L.ok(!/Outros movimentos/.test(r[k].rel),'o relatório não fecha: '+r[k].rel);L.ok(r.marca[0]=='t'&&/201, 162, 74/.test(r.marca[1]),'a escolha não se vê marcada: '+r.marca);L.ok(r.volta=='t','a escolha passou para o mês seguinte');
+L.ok(/Em atraso: US\$\s800\smilhões há 2 meses/.test(r.tes),'atraso num sítio só: '+r.tes);L.ok(r.at.d.px==0&&/US\$\s800\smilhões/.test(r.at.t)&&/Sobram US\$\s1,20/.test(r.at.t)&&q(r.at.d.FS,5.2*1.004),'atraso primeiro: '+J(r.at));
+L.ok(r.at2.p=='nova0.20'&&!/Sobram/.test(r.at2.t)&&r.at2.d.rsv==15,'ordem do atraso: '+J(r.at2));
+L.ok(/Faltam US\$/.test(r.v.t)&&/Reserva: /.test(r.v.t)&&/Prestígio/.test(r.v.t)&&r.v.a.rsv==15&&r.v.n==0,'visita: '+J(r.v));L.ok(r.vn[0].rsv==15&&r.vn[0].tes==.01&&!r.vn[1]&&!r.vn[2],'voltar atrás: '+J(r.vn));
+L.ok(r.vd[0].rsv==15&&q(r.vd[0].px,.05)&&r.vd[1]==1,'por pagar: '+J(r.vd));L.ok(q(r.vr[0].rsv,14.95)&&r.vr[0].px==0&&r.vr[1]==1&&r.vr[2]==1&&q(r.vr[3],.05)&&r.vr[4],'com Reserva: '+J(r.vr));
+L.ok(r.v0&&r.v1[0].rsv==15&&q(r.v1[0].tes,.94)&&!r.v1[2],'sem Reserva ou com dinheiro: '+J([r.v0,r.v1]));
+L.ok(r.cr.a.rsv==15&&r.cr.d.rsv<15&&r.cr.d.px==0&&!r.cr.p,'Conselho com Reserva: '+J(r.cr));L.ok(r.cn.d.rsv==15&&r.cn.p==1&&/assunto 1/i.test(r.cn.q),'Conselho, voltar atrás: '+J(r.cn));L.ok(r.cd.d.rsv==15&&r.cd.d.px>0&&!/Voltar atrás/.test(r.cd.t)&&!r.cd.p,'Conselho delegado: '+J(r.cd));
+L.ok(r.mr.a.rsv==15&&r.mr.de==30&&q(r.mr.d.rsv,14.86)&&r.mr.de2==35&&!r.mr.p,'tropas: '+J(r.mr));L.ok(r.mn.d.rsv==15&&r.mn.de2==30&&r.mn.p==1,'tropas, voltar atrás: '+J(r.mn));
+L.ok(r.gr.a.rsv==15&&q(r.gr.d.rsv,14.95)&&r.gr.v2==70&&r.gr.u&&!r.gr.p,'compromisso: '+J(r.gr));L.ok(r.gn.d.rsv==15&&r.gn.v2==60&&!r.gn.u&&r.gn.p==1,'compromisso, voltar atrás: '+J(r.gn));
+L.ok(r.p0==0&&r.p1>30,'pedidos de explicações: '+r.p0+' cumprido, '+r.p1+' acima');L.ok(/maio gastaste US\$\s3,60/.test(r.pt),'pedido sem valores: '+r.pt);L.ok(q(r.gul.g,3.2)&&q(r.gul.l,3.2),'gasto do mês com atraso antigo: '+J(r.gul));
+L.ok(/Firme/.test(r.as)&&/subiu/.test(r.as)&&/desceu/.test(r.as)&&!/61|width|−6|\+3/.test(r.as),'cartão da Assembleia: '+r.as);L.ok(!/Assembleia[^·<]*[+−]\d|\+5/.test(r.asr),'receber deputados: '+r.asr);L.ok(/Apoio na AssembleiaFirme/.test(r.fi)&&!/61%/.test(r.fi),'Finanças mostra o apoio');L.ok(!/Assembleia −/.test(r.fd),'Fundo: '+r.fd);L.ok(!/61/.test(r.prop)&&!/−6/.test(r.lg),'proposta: '+r.prop+r.lg);
+L.ok(/Apoio na Assembleia, depois do voto\s*64%/.test(r.voto),'resultado da votação: '+r.voto);L.ok(r.cad[0]==-6&&/−6\)/.test(r.cad[1]),'pedido caducado: '+J(r.cad));L.ok(J(r.gv)=='[0.4,1,false]'&&J(r.gv2)=='[0,null]','gravação: '+J([r.gv,r.gv2]));L.ok(r.larg<=360,'mais largo que o telemóvel: '+r.larg);
+L.fim('fecho','sobra, Reserva, atraso, duodécimo, Assembleia e posse')})()
