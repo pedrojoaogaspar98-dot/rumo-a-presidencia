@@ -128,7 +128,9 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - No fecho pagam-se primeiro as contas em atraso. A sobra fica no Tesouro, ou vai para o Fundo Soberano ou para a dívida, se o escolheres.
 - A Reserva só sai com um botão que o diz. Se faltar dinheiro numa visita, no Conselho ou no reforço às tropas, vês a falta, o custo e as saídas.
 - O Tesouro mostra o total em atraso e há quantos meses.
-- O pedido de explicações só aparece quando os gastos passam mesmo o duodécimo. As contas herdadas não contam contra ti.
+- O pedido de explicações só aparece quando os gastos passam mesmo o duodécimo. As contas herdadas não contam contra ti até entrar em vigor o primeiro Orçamento que aprovares.
+- Dever custa mais quanto maior e mais antigo for o atraso: Prestígio, greve e desempenho nos ministérios sem salário, multa sobre a prestação da dívida, obras paradas e apoio na Assembleia. Ao fim de 3 meses, a Oposição sobe e a Assembleia não aceita pedidos novos.
+- Pagos os salários, os ministérios recuperam aos poucos o que a greve tirou.
 - O apoio da Assembleia lê-se em palavras. O número só aparece no resultado da votação.
 - A posse diz as causas reais da queda do governo.
 

@@ -36,7 +36,7 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Crises pagas em dinheiro e 12 botões grátis | **Decidido, não implementado.** Recalibração do mandato só depois do molde: ficou mais fácil, porque o risco mensal de escândalo desceu de 20% para 1,5% |
 | Votação do Orçamento anual | **Corrigida na branch** (25 de dezembro). Nunca acontecia. Regras na secção 4, Orçamento anual |
 | Inventário da base (31 defeitos) e 8 passos | **Ordem aprovada pelo dono** (26 de dezembro). Para no fim de cada passo para ele ver |
-| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E11, E12, R1, R3 e R9 fechados. E10 aberto: os valores da escada do atraso esperam aprovação (secção 4) |
+| Passo 1: fecho do mês, Reserva e textos falsos | **Implementado na branch**: E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. À espera do teste do dono no telemóvel; o passo 2 só abre depois |
 | Passos 2 a 8 | **Não iniciados.** 2 um só dinheiro · 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -59,7 +59,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: passo 1, fecho do mês, Reserva e textos falsos; teste `fecho` |
+| o mais recente da branch | Só na branch: passo 1, escada do atraso e fim da folga herdada |
+| `8f9eea6` | Só na branch: passo 1, fecho do mês, Reserva e textos falsos; teste `fecho` |
 | `f999cb9` | Só na branch: Assembleia a pesar mais, à experiência |
 | `846dc8f` | Só na branch: texto do mandato outra vez à esquerda |
 | `2add615` | Só na branch: unidades, relatório, promessa e textos do mandato; teste `apresentacao` |
@@ -189,18 +190,22 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 ### Fecho do mês, Reserva e atraso (passo 1)
 - **Sobra (`SBR`, `levaSobra`):** no fecho, `pagaAtr` paga primeiro os atrasos, do mais antigo para o mais recente. O resto fica no Tesouro, salvo escolha no "Resumo do mês". A escolha não passa para o mês seguinte: nada vai para o Fundo sozinho. Amortizar baixa a prestação 0,5% do valor por mês, a mesma regra do Fundo.
 - **Reserva (`pedeCx`):** ordem do dono, "nunca ir à Reserva sem eu saber". Antes de gastar mostra a falta, a Reserva antes e depois, o custo em Prestígio, "Usar a Reserva", "Deixar por pagar" e "Voltar atrás". No Conselho delegado não há volta: o Vice-Presidente já decidiu. É a exceção pedida pelo dono à regra do botão calado.
-- **Duodécimo:** compara o que saiu no mês (`gasM`, sem atrasos antigos) com Orçamento ÷ 12 mais a parte herdada (`HEX`, US$ 167 milhões: as obrigações do primeiro dia são 3,20 e a autorização 3,03). Só acima disso, com 10 milhões de folga, pode sair o pedido de explicações, com os valores. Investimento, viagens e pedidos dos ministérios ainda não entram em "Pagaste": é do passo 2.
+- **Duodécimo:** compara o que saiu no mês (`gasM`, sem atrasos antigos) com Orçamento ÷ 12 mais a folga herdada. Só acima disso, com 10 milhões de folga, pode sair o pedido de explicações, com os valores. Investimento, viagens e pedidos dos ministérios ainda não entram em "Pagaste": é do passo 2.
 - **Apoio da Assembleia:** fora do resultado do voto, só `asPal()`, "subiu" e "desceu". Sem barra, porque a largura entregava o valor.
 - **Posse (`POSC`):** está ao lado de `causas()`. **Só se promete na posse o que o motor faz.** Quando o passo 4 mudar a derrota por Finanças, muda-se a posse na mesma tarefa.
-- **Dificuldade, mesmos mandatos de antes:** Normal, de 20,9 para 22,5 meses e de 2,9 para 4,4% de reeleições; outro jogador automático, de 19,6 para 21,6 e de 2,4 para 3,5%; Difícil, de 17,8 para 18,7 e de 2,1 para 2,0%. Um pouco mais fácil. Não se afinou nada.
+- **Dificuldade, mesmos mandatos de antes, com a escada:** Normal, de 20,9 para 22,1 meses e de 2,9 para 3,5% de reeleições; outro jogador automático, de 19,6 para 21,2 e de 2,4 para 3,5%; Difícil, de 17,8 para 18,4 e 2,1% nos dois. Um pouco mais fácil. Não se afinou nada.
 
-**Escada do atraso (E10): proposta, não está no jogo.** `n` = meses de atraso, `g` = total em atraso ÷ US$ 3,20 mil milhões.
-- Prestígio por mês: −(1 + 3g + n − 1), até −15. Hoje são cerca de −15 logo no primeiro mês, deva-se 100 milhões ou tudo.
-- Salários: cada ministério do setor afetado −2, −3 com greve no 2.º mês, −4 a partir do 3.º.
-- Dívida: juros de 2, 3, 4, 5 e 6% ao mês sobre o que falta, e Prestígio −2.
-- Fornecedores: obras paradas e −1, −2, −3.
-- A partir do 3.º mês: Oposição + (n − 1 + 2g), até +8 por mês, e a Assembleia não aceita pedidos de mais Orçamento nem recebe o Presidente. Apoio na Assembleia −n por mês, até −5.
-- Medido com 379 mandatos por caso, do mês 8 ao 20. Não pagar deixa de compensar a partir do 2.º mês: os juros já passam os dos Bilhetes do Tesouro.
+**Escada do atraso (E10), implementada. Valores em `ATV`, conta em `atrPr` e `atrasoFx`.** `n` = meses de atraso, `g` = total em atraso ÷ US$ 3,20 mil milhões. Tudo soma, por ordem do dono de ver o total:
+- **Prestígio:** −(1 + 3g + n − 1), até −15. Com dívida vencida, mais −2. Perde-se também o ganho de contas em dia.
+- **Salários:** ministérios do setor −2, −2, −3 por mês; greve a partir do 2.º mês (Satisfação −2 por setor). Com os salários em dia, recuperam 2 por mês até voltar tudo (`GRV`).
+- **Multa por atraso:** 2, 3, 4, 5, 6% ao mês, só sobre a prestação vencida, nunca sobre a dívida total nem sobre multas. O ecrã compara-a com os Bilhetes.
+- **Fornecedores:** obras paradas e −1, −2, −3.
+- **Assembleia:** −1 por mês de atraso, até −5. A partir do 3.º mês não recebe o Presidente nem aceita pedidos de aumento.
+- **Oposição**, a partir do 3.º mês: n − 1 + 2g, até +8, contando só o que não é salário. Os salários somam só +1.
+- **Porquê a recuperação:** o dono queria 3 meses de salários recuperáveis (eram 77% de quedas até ao mês 20, contra 49% de quem paga). Tirar só a Oposição deixava 76%: o que condenava era a queda dos ministérios nunca voltar. Alvo proposto: 60%, mais ou menos 5. Medido: 60%, contra 50% de quem paga.
+- **Aliados:** o atraso não aciona a cobrança do aliado (`ALK`), para não haver Oposição escondida por cima.
+
+**Folga herdada (`folga`, `herd`, `HXF`):** até entrar em vigor (janeiro) o primeiro Orçamento aprovado, salários, dívida herdada e despesas fixas não contam contra o duodécimo, pelo valor do mês. Rejeitado ou sem proposta não a acaba. **Por resolver no passo 2:** as contas fixas são 3,20 e o Orçamento de 36,4 dá 3,03. Sem a folga, 95% dos meses de quem pede o mesmo passam o limite.
 
 ### Auditoria (valores em `AUV`)
 - **Arranque:** dia e um quinto da verba mensal (US$ 10 a 40 milhões), só do Disponível. Uma de cada vez no governo, uma por ano em cada ministério. Resultado em 80 a 100 dias.
