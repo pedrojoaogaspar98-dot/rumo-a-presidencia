@@ -7,7 +7,8 @@ await p.evaluate(()=>{i=9;OGL=-1;OGP=null;OGN=null;OGS=[];SCH=[];MLOG=[];pend=[]
 while(Date.now()-t0<80000){const st=await p.evaluate(a=>{M.forEach(m=>s[m[0]]=60);P.forEach(q=>pv[q[0]]=60);op=20;mc=0;OCUP='';ESC={};Object.values(OCX).forEach(x=>x.l=95);MN.de.l=95;if(i<11&&!(OGP&&OGP.v))OAP=a;tes=Math.max(tes,4);const e=SCH.find(x=>x.st==1&&x.fn===pend[0]);
 MLOG.forEach(x=>{const z=i+'|'+x.t;if(!REG.includes(z))REG.push(z)});
 if(gs!='tabs'||i>=16)return{fim:1};if($('pzu')){$('pzu').click();return{}}if(BUSY)return{};
-if(pend.length){if(e&&e.q){tab='dec';vw();scrollTo(0,0);pend[0]();return{q:e.q,m:i,t:box.innerText,larg:document.documentElement.scrollWidth}}
+if(pend.length){if(e&&/^c\d/.test(e.q)){/* o aviso do ministro das Finanças depende do petróleo e não é um passo do Orçamento */pend[0]();const x=box.querySelector('[data-r="2"]');if(!/ministro das Finanças/.test(box.innerText)||!x)return{q:e.q,m:i,t:box.innerText,larg:0};x.click();return{}}
+if(e&&e.q){tab='dec';vw();scrollTo(0,0);pend[0]();return{q:e.q,m:i,t:box.innerText,larg:document.documentElement.scrollWidth}}
 pend.shift();syncDec();return{}}
 const d=diasM(i);dy<d?goTo(d):fechar();return{}},apoio);
 if(st.fim)break;if(!st.q){await p.waitForTimeout(8);continue}

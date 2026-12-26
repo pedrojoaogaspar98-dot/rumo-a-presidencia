@@ -39,7 +39,7 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. Guardado no GitHub na branch **`passo-1-aprovado`**, que não se mexe (o ambiente recusa etiquetas) |
 | O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
-| Passo 2: um só dinheiro | **Aberto.** O dono testou janeiro no telemóvel e pediu quatro correções, já feitas na branch; **falta ele testar outubro**. E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
+| Passo 2: um só dinheiro | **Aberto.** O dono testou janeiro no telemóvel e pediu quatro correções, já feitas na branch, e depois o aviso das contas; **falta ele testar outubro**. E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
 | Passos 3 a 8 | **Não iniciados.** 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -62,7 +62,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| «Passo 2: quatro correções do teste de janeiro» | Só na branch, a seguir a `aff5ceb`: zero em âmbar, dinheiro para imprevistos, receita esperada, faixa que se recolhe |
+| «Passo 2: o ministro das Finanças diz quando a receita cobre as contas» | Só na branch, a seguir a `f1370bc`: aviso ao fechar e ao reabrir o buraco; teste `contas` |
+| `f1370bc` | Só na branch, a seguir a `aff5ceb`: zero em âmbar, dinheiro para imprevistos, receita esperada, faixa que se recolhe |
 | `aff5ceb` | Só na branch: Orçamento que só autoriza, corte pelo desperdício, verba para imprevistos, Tribunal de Contas, conta inteira nas Finanças; teste `dinheiro` |
 | `6fa1e67` | **Passo 1 aprovado.** Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
 | `8a2a093` | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
@@ -327,6 +328,28 @@ Valores por mês, em mil milhões de dólares.
   - **Receita esperada em janeiro:** é a conta que o motor usa no fecho (`proxEnt`, por `recPrev`), cerca de 3,14 por mês. Muda com o petróleo e com os acontecimentos.
   - **Faixa do ministério (`BND`, `bndV`):** recolhe-se ao fim de 5 segundos ou com um toque; fica uma seta que a volta a abrir. Reaparece ao abrir um ministério ou quando o texto muda.
 
+**O buraco entre receita e obrigações fica como está** (decisão do dono, 26 de dezembro). É ele que cria a tensão de governar, com a condição de governar bem o conseguir fechar. Não se mexe nos valores.
+
+Medido com jogadores automáticos, 200 mandatos por linha, sem mexer no jogo. «Fecha» é a receita cobrir as contas três meses seguidos; o mês é o primeiro dos três, contado em meses depois de janeiro da posse (7 é agosto):
+
+| Caminho | Fecha | Mês típico (8 em cada 10) |
+| --- | --- | --- |
+| Jogador comum | 38% | 6 (2 a 17) |
+| Bom jogador, aposta na receita | 86% | 7 (2 a 13) |
+| Bom jogador, −5% uma vez | 72% | 6 (1 a 16) |
+| Bom jogador, receita e um corte | 90% | 7 (2 a 12) |
+
+- Em 44% dos jogos bem jogados que fecham, volta a abrir três meses seguidos. O bom jogador que nunca fecha perde quase sempre por causa do petróleo barato.
+- Cortar desperdício não baixa a conta: os ministérios trabalham melhor com a mesma verba. Só o corte do Orçamento a baixa.
+- Quem aposta na receita junta um mês inteiro de contas em caixa, em 72% dos jogos, a partir do mês 13 (fevereiro do 2.º ano): a tensão acaba aí.
+
+**Aviso das contas (`COB`, `cobFecho`, `cobQ`, `cobEv`):** o ministro das Finanças pede para falar, num ecrã de decisão, como o Tribunal de Contas.
+- «Pela primeira vez, a receita cobre as contas», no mês a seguir ao terceiro mês seguido. «A receita deixou de cobrir as contas», ao fim de três meses seguidos sem cobrir, e só depois do primeiro aviso.
+- **Uma vez cada por mandato.** Mostra os dois totais dos três meses. Não dá conselho e não mexe em nada.
+- Conta petróleo e impostos contra as contas do mês nas Finanças, cheias e greves incluídas. Fundo, investimento, Bilhetes e a entrada única de um acontecimento não contam. Uma prestação adiada conta como paga.
+- É mais exigente do que a medição de cima, que deixava de fora os custos de cheias e secas. No jogo sai em 40% dos mandatos do jogador comum e em 86% dos do bom jogador, em regra em outubro ou novembro do 1.º ano.
+- Um jogo guardado antigo começa a contar do zero.
+
 **Tribunal de Contas (`TCO`, `tcFecho`, `tcEv`, `tcVoto`):** soma gasto e autorizado desde janeiro. No fim de cada trimestre acima, sobe um sinal; dentro do limite, volta ao zero.
 - 1.º em privado · 2.º pedido público (explicar gasta o dia, ou não responder) · 3.º anuncia o relatório para o voto de novembro · 4.º a consequência.
 - **Consequência:** só depois do 3.º sinal e se em novembro ainda estiver acima. Apoio na Assembleia −4 a quem explicou, −8 a quem não respondeu (`ASV.tcR`, `ASV.tcI`). Valores do Claude, por aprovar.
@@ -366,6 +389,10 @@ Tribunal de Contas, por cada 100 anos completos (400 mandatos por linha, pedindo
 
 - No jogo implementado, −5% uma vez deu 10 e 16%, o mesmo 5 e 11%, +5% 10 e 24%, +10% 8 e 22% (400 mandatos por valor).
 - **DÍVIDA DE DESENHO, ordem do dono:** +5% ser a melhor escolha aceita-se só até ao passo 3. Rever depois dele; se continuar a ganhar sempre, volta-se a isto.
+- **PARA O PASSO 3, ordem do dono (por desenhar; só abre depois de ele fechar o passo 2 com o teste de outubro):**
+  - a dívida como destino do dinheiro a mais, a partir do mês 13;
+  - guardar nos meses bons como defesa contra o petróleo a 30 dólares.
+- **BURACO DE DESENHO, a tratar no passo 3:** o acordo com os EUA pode repetir-se todos os meses quase de graça. Custa 30 milhões e, quando corre bem, melhora a economia e traz investimento. Não corrigir antes.
 - **Jogos guardados (`umDin`, marca `UMD`):** Orçamento +3,92, nunca abaixo do chão; pedido de −10% a meio passa a −5%; a dívida dos pedidos antigos sai.
 - **Por medir:** revisão semestral com dinheiro a sério e jogador humano.
 
