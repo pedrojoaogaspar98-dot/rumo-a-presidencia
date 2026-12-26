@@ -59,7 +59,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: passo 1, escada do atraso e fim da folga herdada |
+| o mais recente da branch | Só na branch: passo 1, limite da recuperação, prémios que não se renovam por falhar, folga herdada temporária |
+| `4026503` | Só na branch: passo 1, escada do atraso |
 | `8f9eea6` | Só na branch: passo 1, fecho do mês, Reserva e textos falsos; teste `fecho` |
 | `f999cb9` | Só na branch: Assembleia a pesar mais, à experiência |
 | `846dc8f` | Só na branch: texto do mandato outra vez à esquerda |
@@ -196,16 +197,21 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **Dificuldade, mesmos mandatos de antes, com a escada:** Normal, de 20,9 para 22,1 meses e de 2,9 para 3,5% de reeleições; outro jogador automático, de 19,6 para 21,2 e de 2,4 para 3,5%; Difícil, de 17,8 para 18,4 e 2,1% nos dois. Um pouco mais fácil. Não se afinou nada.
 
 **Escada do atraso (E10), implementada. Valores em `ATV`, conta em `atrPr` e `atrasoFx`.** `n` = meses de atraso, `g` = total em atraso ÷ US$ 3,20 mil milhões. Tudo soma, por ordem do dono de ver o total:
-- **Prestígio:** −(1 + 3g + n − 1), até −15. Com dívida vencida, mais −2. Perde-se também o ganho de contas em dia.
-- **Salários:** ministérios do setor −2, −2, −3 por mês; greve a partir do 2.º mês (Satisfação −2 por setor). Com os salários em dia, recuperam 2 por mês até voltar tudo (`GRV`).
+- **Prestígio:** −(1 + 3g + n − 1), até −15. Com dívida vencida, mais −2, **fora do teto** (máximo 17). Perdem-se também os prémios de contas em dia: cerca de 1,5 num mês normal e mais 6 no mês em que saía o de estabilidade.
+- **Prémios (`PRB` em `PT`):** valem metade por cada repetição em 3 meses. Falhar devolvia-os ao valor inteiro e falhar um mês em quatro rendia mais do que pagar sempre (5,1 contra 3,8 por mês). Agora um mês com atraso conta como repetição, e nenhum padrão testado rende mais.
+- **Salários:** ministérios do setor −2, −2, −3 por mês; greve a partir do 2.º mês (Satisfação −2 por setor). Sem nenhum salário em atraso, recuperam 2 por mês até voltar o que perderam, nunca acima; as províncias voltam na mesma proporção (`GRV`). Pára se algum setor voltar a atrasar.
 - **Multa por atraso:** 2, 3, 4, 5, 6% ao mês, só sobre a prestação vencida, nunca sobre a dívida total nem sobre multas. O ecrã compara-a com os Bilhetes.
 - **Fornecedores:** obras paradas e −1, −2, −3.
 - **Assembleia:** −1 por mês de atraso, até −5. A partir do 3.º mês não recebe o Presidente nem aceita pedidos de aumento.
 - **Oposição**, a partir do 3.º mês: n − 1 + 2g, até +8, contando só o que não é salário. Os salários somam só +1.
-- **Porquê a recuperação:** o dono queria 3 meses de salários recuperáveis (eram 77% de quedas até ao mês 20, contra 49% de quem paga). Tirar só a Oposição deixava 76%: o que condenava era a queda dos ministérios nunca voltar. Alvo proposto: 60%, mais ou menos 5. Medido: 60%, contra 50% de quem paga.
+- **Porquê a recuperação:** o dono queria 3 meses de salários recuperáveis (eram 77% de quedas até ao mês 20, contra 49% de quem paga). Tirar só a Oposição deixava 76%: o que condenava era a queda dos ministérios nunca voltar. Alvo aprovado: 60%, mais ou menos 5. Medido: 61%, contra 50% de quem paga.
 - **Aliados:** o atraso não aciona a cobrança do aliado (`ALK`), para não haver Oposição escondida por cima.
 
-**Folga herdada (`folga`, `herd`, `HXF`):** até entrar em vigor (janeiro) o primeiro Orçamento aprovado, salários, dívida herdada e despesas fixas não contam contra o duodécimo, pelo valor do mês. Rejeitado ou sem proposta não a acaba. **Por resolver no passo 2:** as contas fixas são 3,20 e o Orçamento de 36,4 dá 3,03. Sem a folga, 95% dos meses de quem pede o mesmo passam o limite.
+**Folga herdada (`folga`, `herd`), TEMPORÁRIA por decisão do dono:** salários, dívida herdada e despesas fixas não contam contra o duodécimo, em todo o mandato. **Morre no passo 2**, quando o Orçamento e o Tesouro forem um só dinheiro; nesse passo, mostrar outra vez os meses acima do limite. **Atenção:** ela só cobre as contas fixas. Sem viagens, decisões pagas nem greve, 1% dos meses passa o limite; com qualquer uma delas, 95 a 99%, porque o Orçamento não deixa margem. O pedido de explicações continua a poder sair (20% desses meses).
+
+**Para o passo 5 (decisão do dono, não mexer antes):** a greve tira Satisfação, que é decorativa (E7). Ou a Satisfação passa a contar, ou a greve tira Aprovação.
+
+**Visto e não mexido:** o prémio «não ter usado a reserva» tem o mesmo defeito que os outros tinham: usá-la num mês devolve-o ao valor inteiro no seguinte.
 
 ### Auditoria (valores em `AUV`)
 - **Arranque:** dia e um quinto da verba mensal (US$ 10 a 40 milhões), só do Disponível. Uma de cada vez no governo, uma por ano em cada ministério. Resultado em 80 a 100 dias.
