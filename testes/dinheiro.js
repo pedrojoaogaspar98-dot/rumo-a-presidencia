@@ -1,7 +1,7 @@
 // Um só dinheiro: a conta das Finanças fecha, o Orçamento autoriza sem criar receita, o corte cai primeiro no desperdício, os quatro sinais do Tribunal de Contas, nada fica em «Outros movimentos» e os jogos antigos.
 const L=require('./lib');(async()=>{const b=await L.navegador();const{p,errs}=await L.pagina(b,{viewport:{width:360,height:640}});
 await L.partido(p);await p.click('#go');L.ok(await L.ateMandato(p),'não chegou ao mandato');
-const r=await p.evaluate(()=>{const o={},soma=x=>Object.keys(DGD).reduce((a,k)=>a+dgCalc(k)[x],0),txt=h=>h.replace(/<[^>]+>/g,'|');
+const r=await p.evaluate(()=>{const o={abre:tes,custo:EL.custo||0},soma=x=>Object.keys(DGD).reduce((a,k)=>a+dgCalc(k)[x],0),txt=h=>h.replace(/<[^>]+>/g,'|');
 const limpa=m=>{pend=[];PXP=[];TB=[];GRV={};wmod={t:''};ESC={};mv=null;prm=null;mc=0;i=m;M.forEach(x=>{s[x[0]]=60});P.forEach(x=>pv[x[0]]=60);op=20;pres=60;OGE=OG0;OGN=null;OGP=null;TCO=null;tes=3;rsv=15;ec.i=8;dex=0;dyUsed=0;MLOG=[];ASR=[];OAP=65;initDays();gs='tabs';BUSY=0};
 // 1. composição: dívida + ministérios + imprevistos dão o Orçamento, e as contas certas não passam das duas primeiras
 limpa(4);const f=fluxo();o.comp=[Math.abs(DVB+MBASE()+IMP-OGE/12),f.s,f.sai.slice(0,3).map(x=>x[0]).join('|'),Math.abs([0,1,2,3].reduce((a,g)=>a+folG(g),0)-f.sai[0][1])];
@@ -14,8 +14,12 @@ o.ch=[chega()];PXP=[{n:FUN,a:.5,m:i,f:0}];o.ch.push(chega(),soma('fu')+soma('inf
 // 5. a conta das Finanças fecha em vários dias e meses: há + entra − paga = falta ou sobra
 o.conta=[];const num=x=>{const n=parseFloat(x.replace(/[^\d,]/g,'').replace(',','.'));return/mil\smilhões/.test(x)?n:/milhões/.test(x)?n/1000:n/1e6};
 for(const[m,t,d,px]of[[0,3.14,1,0],[4,.6,1,0],[4,2,20,.3],[7,.1,29,0],[9,5,12,.8]]){limpa(m);tes=t;if(px)PXP=[{n:'x',a:px,m:m-1,f:0}];SCH.forEach(e=>{if(e.d<d)e.done=1});dy=d;tab='mi';openMi('fi','gab');const C=$('mi').querySelector('.fic'),B=[...C.querySelectorAll('.fil')].map(x=>[x.querySelector('span').innerText,x.querySelector('b').innerText]);let S=0,F=null;
-for(const[a,v]of B){if(/^(Falta|Sobra)/.test(a)){F=/^Falta/.test(a)?-num(v):num(v);break}if(/Começa/.test(v))continue;S+=/^−/.test(v)?-num(v):num(v)}o.conta.push([S,F,livre(),B.length])}
+for(const[a,v]of B){if(/^(Falta|Sobra|No fim)/.test(a)){F=/^Falta/.test(a)?-num(v):/^No fim/.test(a)?0:num(v);break}if(!v)continue;S+=/^−/.test(v)?-num(v):num(v)}o.conta.push([S,F,livre(),B.length])}
 o.fin=$('mi').innerText;o.larg=document.documentElement.scrollWidth;
+// 5b. imprevistos com dinheiro: gastar baixa a linha, o livre só se mexe quando ela acaba; cores e textos de zero, sobra e falta
+const fim=(m,t,g)=>{limpa(m);RB={p:pres,o:op,a:appr(),t:tes};tes=0;tes=t-livre();g.forEach(v=>pagaG(v,'x'));tab='mi';openMi('fi','gab');const R={};[...$('mi').querySelector('.fic').querySelectorAll('.fil')].forEach(x=>{const e=x.querySelector('b');R[x.querySelector('span').innerText.split('\n')[0]]=[e.innerText.replace(/\u00a0/g,' '),e.style.color]});return[R['Sobra no fim do mês']||R['No fim do mês']||R['Falta para fechar o mês'],R['Fica para imprevistos'],R['Livre']].map(x=>x?x.join(' '):'')};
+o.im=[fim(0,.16,[]),fim(0,.16,[.05]),fim(0,.16,[.16]),fim(0,.16,[.2]),fim(4,1,[]),fim(4,1,[.05]),fim(4,1,[.05,.2])];
+limpa(0);{const w=WHYL;tab='mi';openMi('fi','gab');o.fev=[$('mi').innerText.replace(/\u00a0/g,' '),fm(proxEnt().reduce((a,x)=>a+x[1],0)).replace(/\u00a0/g,' ')];WHYL=w}
 // 6. ecrãs do Orçamento: cada opção mostra o dinheiro antes; não há −10%
 limpa(9);ogeP(0);o.op=[...box.querySelectorAll('[data-v]')].map(x=>x.dataset.v).join();o.pt=box.innerText;OGN=OG0*1.05;i=11;OGP={y:0,a:5,v:1,r:{t:'Aprovado',L:[]}};ogeI();o.pi=box.innerText;
 // 7. os quatro sinais, trimestre a trimestre
@@ -31,6 +35,9 @@ const velho=(oge,ogn,ogp,sch)=>{limpa(6);save();const j=JSON.parse(localStorage.
 o.v1=velho(36.4,null,null);o.v2=velho(32.76,32.76,{y:0,a:-10});o.v3=velho(40.04,null,null,[{k:'asb',y:'d',d:2,hid:1,x:{v:.1}}]);
 o.semNovo=typeof ODL;return o});
 errs.forEach(x=>L.ok(0,x));const J=JSON.stringify,q=(a,b,e)=>Math.abs(a-b)<(e||1e-6);
+L.ok(r.abre>=3.36-.2&&r.abre<=3.36+1e-9&&q(r.abre+r.custo,3.36),'Disponível inicial: '+r.abre+' '+r.custo);
+{const Z='rgb(176, 122, 18)',V='rgb(23, 138, 82)',M='rgb(208, 58, 49)',U=x=>'US$ '+x+' milhões';const E=[[U(160)+' '+V,U(160)+' ','US$ 0 '+Z],[U(110)+' '+V,U(110)+' ','US$ 0 '+Z],['Não sobra nada '+Z,'US$ 0 ','US$ 0 '+Z],[U(40)+' '+M,'',''],[null,U(160)+' ',U(840)+' '+V],[U(950)+' '+V,U(110)+' ',U(840)+' '+V],[U(750)+' '+V,'US$ 0 ',U(750)+' '+V]];E.forEach((e,k)=>e.forEach((x,j)=>L.ok(x==null||r.im[k][j]==x,'imprevistos, caso '+k+': '+J(r.im[k]))))}
+L.ok(r.fev[0].includes('Cerca de '+r.fev[1]+' por mês a partir de fevereiro, varia com o petróleo'),'receita esperada: '+r.fev);
 L.ok(q(r.comp[0],0)&&q(r.comp[1],3.2)&&/^Salários\|Pagamento da dívida.*\|Funcionamento e obras$/.test(r.comp[2])&&q(r.comp[3],0),'composição: '+J(r.comp));
 L.ok(q(r.rec[0],0)&&q(r.rec[2],0)&&r.rec[1]>.3&&r.rec[3]<-.1,'o Orçamento mexe na receita: '+J(r.rec));
 L.ok(r.c0[0]-r.c5[0]>.16&&r.c0[1]-r.c5[1]>(r.c0[2]-r.c5[2])*2&&r.c0[2]-r.c10[2]>(r.c0[2]-r.c5[2])*2&&r.m5[2]>r.c0[2],'o corte não cai primeiro no desperdício: '+J([r.c0,r.c5,r.c10]));

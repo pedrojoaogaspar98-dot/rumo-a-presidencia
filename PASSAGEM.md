@@ -39,7 +39,7 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. Guardado no GitHub na branch **`passo-1-aprovado`**, que não se mexe (o ambiente recusa etiquetas) |
 | O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
-| Passo 2: um só dinheiro | **Implementado só na branch, à espera do teste do dono no telemóvel** (26 de dezembro). E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
+| Passo 2: um só dinheiro | **Aberto.** O dono testou janeiro no telemóvel e pediu quatro correções, já feitas na branch; **falta ele testar outubro**. E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
 | Passos 3 a 8 | **Não iniciados.** 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -62,7 +62,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| «Passo 2: um só dinheiro» | Só na branch, a seguir a `5cca708`: Orçamento que só autoriza, corte pelo desperdício, verba para imprevistos, Tribunal de Contas, conta inteira nas Finanças; teste `dinheiro` |
+| «Passo 2: quatro correções do teste de janeiro» | Só na branch, a seguir a `aff5ceb`: zero em âmbar, dinheiro para imprevistos, receita esperada, faixa que se recolhe |
+| `aff5ceb` | Só na branch: Orçamento que só autoriza, corte pelo desperdício, verba para imprevistos, Tribunal de Contas, conta inteira nas Finanças; teste `dinheiro` |
 | `6fa1e67` | **Passo 1 aprovado.** Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
 | `8a2a093` | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
 | `d83624b` | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
@@ -319,6 +320,13 @@ Valores por mês, em mil milhões de dólares.
 - **Toda a despesa passa por uma porta** (`pagaG`) e conta para o Orçamento. `RB.mx` guarda o nome de cada gasto e o relatório mostra viagens, pedidos dos ministérios, desvios, investimento. «Outros movimentos» deve ficar vazio.
 - **Finanças (`fiCards`):** três cartões. A conta do mês (há + entra − paga = falta ou sobra), o Orçamento do ano e a dívida. A dívida em % do PIB usa agora o PIB verdadeiro. O peso da prestação nos pagamentos do mês é outra percentagem, com nome próprio.
 
+- **Correções do teste de janeiro (pedidas pelo dono):**
+  - **Zero é âmbar:** «Não sobra nada». Verde só acima de zero, vermelho quando falta (`sobL`, `livL`, cores em `COR`).
+  - **Os imprevistos têm dinheiro:** o Disponível inicial passou de 3,20 para 3,36, menos o que a campanha tiver custado. Por baixo da sobra, «Fica para imprevistos» e «Livre» (`impFica`). Tudo o que sai fora das contas certas gasta primeiro essa linha; só depois baixa o «Livre». Renova-se em cada mês, até ao que houver. **Só apresenta:** os botões continuam a contar com toda a sobra (`lvr`). Vale nas Finanças e no cimo dos Ministérios.
+  - **Efeito na dificuldade, sem afinar:** quem paga sempre, de 60,4 para 60,2%; quem deve 3 meses, de 68,9 para 69,1% (os mesmos 492 mandatos, antes e depois). Dentro do acaso. A base continua 69/57.
+  - **Receita esperada em janeiro:** é a conta que o motor usa no fecho (`proxEnt`, por `recPrev`), cerca de 3,14 por mês. Muda com o petróleo e com os acontecimentos.
+  - **Faixa do ministério (`BND`, `bndV`):** recolhe-se ao fim de 5 segundos ou com um toque; fica uma seta que a volta a abrir. Reaparece ao abrir um ministério ou quando o texto muda.
+
 **Tribunal de Contas (`TCO`, `tcFecho`, `tcEv`, `tcVoto`):** soma gasto e autorizado desde janeiro. No fim de cada trimestre acima, sobe um sinal; dentro do limite, volta ao zero.
 - 1.º em privado · 2.º pedido público (explicar gasta o dia, ou não responder) · 3.º anuncia o relatório para o voto de novembro · 4.º a consequência.
 - **Consequência:** só depois do 3.º sinal e se em novembro ainda estiver acima. Apoio na Assembleia −4 a quem explicou, −8 a quem não respondeu (`ASV.tcR`, `ASV.tcI`). Valores do Claude, por aprovar.
@@ -558,6 +566,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **Dinheiro novo passa sempre por `pagaG` (sai) ou `entraD` (entra).** Mexer em `tes` à mão tira a despesa do Orçamento e do relatório. Exceções: `payG`, `pagaAtr`, `levaSobra` e as obras dos deputados.
 - **A ordem de `fluxo().sai` importa:** 0 salários, 1 dívida, do 2 em diante funcionamento. `estEv`, `chega` e as Finanças contam com ela.
 - **Um protótipo mede o que conta.** O do passo 2 não contava todas as portas de despesa e deu metade dos trimestres acima do limite. Medir outra vez no jogo implementado.
+- **`proxEnt` escreve em `WHYL`.** Para só espreitar a receita esperada, usar `recPrev`, que repõe o texto.
 - **`AU` é o som.** A auditoria usa `AUV`.
 - **`pagaG` só toca na Reserva com o modo `"r"`.** Um gasto novo do jogador, crises incluídas, chama primeiro `pedeCx` e passa-lhe o modo escolhido. Só `usaRsv`, `payG`, `ogeDec` e o botão manual mexem em `rsv`.
 - **A janela de `pedeCx` é o `avf`, que `hud()` fecha.** Quem a abrir não pode chamar `hud()` a seguir.
