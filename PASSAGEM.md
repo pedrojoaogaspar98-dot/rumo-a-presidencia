@@ -61,7 +61,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| o mais recente da branch | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
+| o mais recente da branch | Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
+| `8a2a093` | Só na branch: primeiro mês de atraso sem Prestígio, reação do Banco Central, frases de desperdício e das províncias fora |
 | `d83624b` | Só na branch: Reserva tira só o que falta, botão da Reserva calado, frase da ajuda fora das páginas, mapa das ações |
 | `f75c62f` | Só na branch: passo 1, pedido de explicações suspenso, prémio da Reserva corrigido, gasto e limite no relatório |
 | `c77bf30` | Só na branch: passo 1, limite da recuperação, prémios que não se renovam por falhar, folga herdada temporária |
@@ -196,7 +197,9 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 - **A irritação sobe em quatro sinais:** murmúrio em privado, pressão pública, ameaça com data, consequência. Só no quarto mexe o Prestígio.
 - **Cada um soa à sua maneira.** Professores fazem greve; militares calam-se, e o silêncio é o aviso. Nenhum ecrã ordena os perigos por tamanho.
 - **Alguém se ressente** sempre. Não fazer nada também tem preço. Não pode haver botão grátis.
-- **Por decidir com o dono, com o mapa à frente:** quem diz os prazos; notas, cores e «Crítico».
+- **Prazos (decidido e feito):** a data é dita por quem espera (`rqV`, `opV`). A frase traz a data e a intenção de quem fala, **nunca o castigo**: isso acontece na mesma, mas descobre-se. O dia dito é o último em que ainda se responde; antes, o sistema dizia o dia seguinte, já tarde de mais. Saiu também o aviso «se adiares mais N vezes, o pedido caduca».
+- **Notas (decidido e feito):** grupos sempre na mesma ordem, «Muito fraco» em vez de «Crítico». Palavra, número e seta ficam: são estado, e o presidente conhece o estado. O aviso «Em nível fraco» do Gabinete **sai no passo 7**, quando houver pessoas a avisar no lugar dele.
+- **Cores (DECIDIDO, executa-se no passo 7, não reabrir):** uma cor neutra nos grupos e ministérios, com os sinais já prontos. O mapa das províncias mantém as cores.
 - **Só depois de decidir o mapa ação a ação:** botões com custo ou ganho, tabela da exoneração e «Se falhares: −N» na promessa. Porquê: tirar números antes de haver sinais deixava o jogador cego.
 - **Decisão tomada não espera** pelo passo 7: as frases de desperdício e das províncias saíram logo.
 - **Onde se ouvem as pessoas:** `diz(mês, dia, texto)` mostra a frase no Gabinete, em «Disseram-te», durante 5 dias (`VZ`, `vozG`). A faixa passa depressa e o relatório está dobrado. **Foi acrescento do Claude, não pedido pelo dono, e está em teste.** Se os sinais precisam de um sítio, esse sítio decide-se com o dono, como os outros ecrãs. Até lá, não pôr lá vozes novas.
@@ -445,7 +448,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 3. Decidir o equilíbrio das províncias.
 4. Dizer se as alterações da branch vão para a `main`.
 5. Jogar a auditoria nova. Se estiver certa, seguem-se as forças, as crises pagas em dinheiro e os 12 botões grátis.
-6. Ler o mapa em conjunto: prazos, notas e cores, e cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
+6. Ler o mapa em conjunto e decidir cada botão com custo. À espera: Impor ordem, Reforço às tropas, Visitar, Fundo Soberano, tabela da exoneração, promessa.
 7. Depois do teste, decidir se o «Disseram-te» fica no Gabinete ou se os sinais têm outro sítio.
 
 **Sugestões, ainda não pedidas**

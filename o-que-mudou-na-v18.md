@@ -132,6 +132,8 @@ A v17 não foi alterada. A v18 é um ficheiro novo, feito só com substituiçõe
 - O prémio de Prestígio por não usar a Reserva acabou. O governador do Banco Central reage ao que fizeste, sem números.
 - No primeiro mês de atraso ninguém passa do murmúrio: um ministro ou o banco perguntam em privado e o Prestígio não desce.
 - O Gabinete mostra durante 5 dias o que te disseram.
+- Os prazos são ditos por quem espera: o ministro ou o porta-voz da oposição dizem a data, sem anunciar o castigo.
+- Os grupos da População aparecem sempre na mesma ordem. «Crítico» passou a «Muito fraco».
 - Dever custa mais quanto maior e mais antigo for o atraso: Prestígio, greve e desempenho nos ministérios sem salário, multa sobre a prestação da dívida, obras paradas e apoio na Assembleia. Ao fim de 3 meses, a Oposição sobe e a Assembleia não aceita pedidos novos.
 - Pagos os salários, os ministérios recuperam aos poucos o que perderam, nunca mais do que isso. Pára se os salários voltarem a atrasar.
 - Falhar um mês e pagar no seguinte deixou de render mais Prestígio do que pagar sempre.
