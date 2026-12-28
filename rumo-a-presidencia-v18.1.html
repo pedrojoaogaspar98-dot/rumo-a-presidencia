@@ -1327,7 +1327,7 @@ if(ch.length)L+="<br>📊 Efeito da revisão do orçamento: "+ch.join(" · ")+".
 if(!OCFG)for(const k of sh(Object.keys(RM)))if(RM[k]=="d"&&Math.random()<.06){const b=op;op=cl(op+2,0,100);OCFG=1;L+="<br>📰 Fuga de informação: o "+ocT(k)+", descontente com o corte de verba, falou com a imprensa (Oposição "+sgx(op-b)+").";break}
 return L}
 /* previsão a 6 meses, face a manter: motor do jogo (material, obras, salários) + fórmula */
-function rvMotor(k,p){const d=dg(k),a=ALC[k]||1,st=d.st,rp=RVP[k];ALC[k]=a*(1+p/100);if(rp)delete RVP[k];let t=0;for(let m=0;m<6;m++){const c=dgCalc(k,1);let dl=0;if(c.arr)dl-=3;if(c.st<40)dl-=2;else if(c.st<70)dl-=1;if(!c.aOk)dl-=2;if(c.W>.2)dl-=1;if(!dl&&c.W<.1&&c.st>=85)dl=1;t+=dl;d.st=c.st}d.st=st;ALC[k]=a;if(rp)RVP[k]=rp;return t}
+function rvMotor(k,p){const d=dg(k),a=ALC[k]||1,st=d.st,rp=RVP[k];ALC[k]=a*(1+p/100);if(rp)delete RVP[k];let t=0;for(let m=0;m<6;m++){const c=dgCalc(k,1);let dl=0;if(c.arr)dl-=3;if(c.st<40)dl-=2;else if(c.st<70)dl-=1;if(!c.aOk)dl-=2;if(c.Wn>.2)dl-=1;if(!dl&&c.Wn<.1&&c.st>=85)dl=1;t+=dl;d.st=c.st}d.st=st;ALC[k]=a;if(rp)RVP[k]=rp;return t}
 /* {principal: pontos totais, dos 10: pontos em cada principal} */
 function rvPrev(pl){const o={},ex={};Object.keys(pl).forEach(k=>{const p=pl[k];if(Math.abs(p)<.05)return;const e=6*rvPts(k,dgV(k)*p/100,0);if(s[k]==null){const ms=rvMain(gof(k));o[k]=e/ms.length;ms.forEach(q=>ex[q]=(ex[q]||0)+e/ms.length)}else o[k]=e+rvMotor(k,p)-rvMotor(k,0)});Object.keys(ex).forEach(q=>o[q]=(o[q]||0)+ex[q]);return o}
 /* aplica a revisão. pl: % total por ministério; cc: % por cartão */
@@ -1545,7 +1545,7 @@ return"inflação "+sg2(dsV(k,DSF.inf,l))+" e apoio "+sg2(v)+" por mês em 7 pro
 const dsAmp=k=>Object.keys(DSA).filter(q=>DSA[q]==k),dsAmpN=k=>dsAmp(k).map(q=>q=="ec"?"Economia":rvNm(q)).join(" e ");
 /* alvo: valor inicial, verba, competência escondida e falhas do ministério */
 function dsAlvo(k,x){const d=dg(k),c=dgCalc(k),g=gof(k),v=(x==null?(ALC[k]||1)*(OGC[g]/CARD0[g]):x)-1;
-return DSI[k]+(d.mc-57)*DSC.co+(v<0?Math.max(-DSC.cN,v*DSC.vN):Math.min(DSC.cP,v*DSC.vP))-(c.arr?10:0)-(c.st<40?6:c.st<70?3:0)-(c.W>.2?3:0)}
+return DSI[k]+(d.mc-57)*DSC.co+(v<0?Math.max(-DSC.cN,v*DSC.vN):Math.min(DSC.cP,v*DSC.vP))-(c.arr?10:0)-(c.st<40?6:c.st<70?3:0)-(c.Wn>.2?3:0)}
 const dsAdd=(k,d)=>{if(d&&DSX[k]!=null)DSX[k]=cl(DSX[k]+d)};
 const dsFx=o=>{if(o)Object.keys(o).forEach(k=>dsAdd(k,o[k]))};
 const dsFxT=o=>{const t=o?Object.keys(o).filter(k=>o[k]).map(k=>dsNm(k)+" "+sgx(o[k])):[];return t.length?" ("+t.join(" · ")+")":""};
@@ -2071,8 +2071,13 @@ const recH=(r,f)=>i<1?r("Receita por mês, a partir de fevereiro","cerca de "+fm
 /* o corte nunca passa de 5% por ano, venha do Presidente ou dos deputados: abaixo disso não há mandato que resista */
 const OGMIN=.95,ogPag=v=>v/12-IMP-DVB+Math.max(0,DVB-dex),ogRec=()=>ENT.filter(x=>x[0]!="Evento mundial").reduce((a,x)=>a+x[1],0),
 ogDif=v=>{const d=ogRec()-ogPag(v);return"A pagar por mês: "+money(ogPag(v))+"<br>"+(d<0?"Faltam ":"Sobram ")+money(Math.abs(d))+" por mês"};
+/* a verba para imprevistos está dentro do autorizado: contas + imprevistos = um mês do Orçamento */
+const ogMes=()=>{const x=Math.min(dex,DVB);return"São <b>"+money(OGE/12)+"</b> por mês: "+money(OGE/12-IMP-x)+" para as contas"+(x>=.0005?", "+money(x)+" que já não pagas de dívida":"")+" e "+money(IMP)+" de verba para imprevistos."};
+/* palavras, sem números: exceção à regra de calar o custo político, só neste ecrã. A do corte vê onde ele cai: no desperdício ou nos serviços */
+const ogCai=()=>{const v=OGE,f=o=>{OGE=o;let l=0,q=0;Object.keys(DGD).forEach(k=>{const c=dgCalc(k,1);l+=c.lost;q+=c.fu+c.inf});OGE=v;return[l,q]},a=f(v),b=f(v*.95);return a[0]-b[0]>=a[1]-b[1]},
+ogPal=a=>a<0?(ogCai()?"Corta sobretudo desperdício.":"Serviços mais fracos.")+" Os deputados aplaudem.":a==0?"Os ministérios ficam como estão.":a<10?"Mais meios para serviços e obras. Os deputados torcem o nariz.":"Muito mais meios. Os deputados podem exigir obras em troca.";
 function ogeP(y){let a=0;const T=[[-5,"Cortar 5%"],[0,"Pedir o mesmo"],[5,"Pedir mais 5%"],[10,"Pedir mais 10%"]];
-const draw=()=>{box.innerHTML='<div class="tag">Orçamento Geral do Estado</div><h2>Propor o Orçamento Geral do Estado de '+(2028+y)+"</h2><p>É a autorização para gastar no ano: "+money(OGE)+" em "+(2027+y)+'. Tu propões, a Assembleia vota em novembro.</p><p>O dinheiro vem do petróleo e dos impostos: hoje, <b>'+money(ogRec())+"</b> por mês.</p>"+(atFech()?"<p>Com contas em atraso há "+atMes(atN(PXP))+", a Assembleia não aceita pedidos de aumento.</p>":"")+'<div class="news">'+[asBan(),asAmb(),asCan()].filter(Boolean).join("<br>")+"</div>"+T.filter(x=>x[0]<=0||!atFech()).map(x=>'<button data-v="'+x[0]+'" class="'+(a==x[0]?"sel":"")+'"><b>'+x[1]+'</b><small class="ogl">'+ogDif(OGE*(1+x[0]/100))+"</small></button>").join("")+'<button class="pri" id="og">Enviar proposta</button><button class="gh" id="ogn">Não propor este ano</button>';
+const draw=()=>{box.innerHTML='<div class="tag">Orçamento Geral do Estado</div><h2>Propor o Orçamento Geral do Estado de '+(2028+y)+"</h2><p>É a autorização para gastar no ano: "+money(OGE)+" em "+(2027+y)+". "+ogMes()+'</p><p>Tu propões, a Assembleia vota em novembro. O dinheiro vem do petróleo e dos impostos: hoje, <b>'+money(ogRec())+"</b> por mês.</p>"+(atFech()?"<p>Com contas em atraso há "+atMes(atN(PXP))+", a Assembleia não aceita pedidos de aumento.</p>":"")+'<div class="news">'+[asBan(),asAmb(),asCan()].filter(Boolean).join("<br>")+"</div><p>O voto depende do apoio que tens e do ambiente deste ano.</p>"+T.filter(x=>x[0]<=0||!atFech()).map(x=>'<button data-v="'+x[0]+'" class="'+(a==x[0]?"sel":"")+'"><b>'+x[1]+'</b><small class="ogl">'+ogDif(OGE*(1+x[0]/100))+'</small><small class="ogl">'+ogPal(x[0])+"</small></button>").join("")+'<button class="pri" id="og">Enviar proposta</button><button class="gh" id="ogn">Não propor este ano<small>Fica o Orçamento atual. Os deputados levam a mal.</small></button>';
 box.querySelectorAll("[data-v]").forEach(e=>e.onclick=()=>{a=+e.dataset.v;draw()});
 $("og").onclick=()=>{OGP={y:y,a,tot:OGE*(1+a/100)};lg="📜 Propuseste um Orçamento Geral do Estado de "+money(OGP.tot)+". A votação é em novembro.";ogeFim("p")};
 $("ogn").onclick=()=>{OGP={y:y,no:1};asb(-ASV.nao,"Não levaste Orçamento à Assembleia");lg="📜 Não levaste Orçamento à Assembleia: mantém-se o atual e o apoio dos deputados desce.";ogeFim("p")}};draw()}
@@ -2376,13 +2381,14 @@ const folK=k=>NB*PCT[k]/100*DGD[k][4]/100,folM=()=>Object.keys(DGD).reduce((a,k)
 /* o que ficou por pagar em funcionamento e obras este mês não chega aos ministérios */
 const FUN="Funcionamento e obras dos ministérios",chega=()=>{const u=PXP.filter(x=>x.m==i&&x.n==FUN).reduce((a,x)=>a+x.a,0);if(u<1e-9)return 1;const t=fluxo().sai.slice(2).reduce((a,x)=>a+x[1],0);return t>0?1-Math.min(1,u/t):1};
 /* CORTE DO ORÇAMENTO ANUAL: cai primeiro no desperdício (que não passa abaixo de 1% da verba) e só o resto tira ao funcionamento e às obras. Não vale para a revisão semestral, senão dava-se verba a outro sem custo.
+   Wn: desperdício da casa, sem contar com o corte. É este que mexe na satisfação: só baixa com auditorias e melhores ministros, nunca por cortar no Orçamento.
    prev: previsão, conta com a verba inteira */
-function dgCalc(k,prev){const d=dg(k),D=DGD[k],V=Math.max(0,dgV(k)+FX[fund[k]!=null?fund[k]:1]),B=NB*PCT[k]/100,W0=dgW(k),ct=V*Math.max(0,NB/MBASE()-1),lost=Math.min(V*.9,Math.max(Math.min(.01,W0)*V,(V+ct)*W0-ct)+rvFuga(k)),W=V>0?lost/V:W0,P=d.p;
+function dgCalc(k,prev){const d=dg(k),D=DGD[k],V=Math.max(0,dgV(k)+FX[fund[k]!=null?fund[k]:1]),B=NB*PCT[k]/100,W0=dgW(k),ct=V*Math.max(0,NB/MBASE()-1),lost=Math.min(V*.9,Math.max(Math.min(.01,W0)*V,(V+ct)*W0-ct)+rvFuga(k)),W=V>0?lost/V:W0,Wn=ct>1e-9?Math.min(.9,W0+rvFuga(k)/(V+ct))-1e-12:W,P=d.p;
 let sal=V*P[0]/100-lost*P[0]/100,fu=V*P[1]/100-lost*P[1]/100,inf=V*P[2]/100-lost*P[2]/100;
 const fol=B*D[4]/100,rm=Math.max(0,B*(1-.12)-fol),f0=rm*D[5]/(D[5]+D[6]),i0=rm*D[6]/(D[5]+D[6]);
 if(sal<fol){const tk=Math.min(fol-sal,fu+inf),rf=fu+inf>0?tk/(fu+inf):0;fu-=fu*rf;inf-=inf*rf;sal+=tk}
 {const h=prev?1:chega();fu*=h;inf*=h}const aN=f0*(D[3]?D[7]:0),aG=Math.min(fu,aN),rN=f0-aN,rG=fu-aG,cA=aN?aG/aN:1,cR=rN>0?Math.min(1.3,rG/rN):1;
-return{V,lost,W,sal,fu,inf,fol,f0,i0,arr:sal<fol-1e-9&&!(d.pay>0),aN,aG,cA,cR,aOk:cA>=.999,st:cl(d.st+(cR-1)*60,0,100),ci:i0>0?inf/i0:1}}
+return{V,lost,W,Wn,sal,fu,inf,fol,f0,i0,arr:sal<fol-1e-9&&!(d.pay>0),aN,aG,cA,cR,aOk:cA>=.999,st:cl(d.st+(cR-1)*60,0,100),ci:i0>0?inf/i0:1}}
 /* ===== DADOS PRÓPRIOS (máx. 5): [rótulo, inicial, decimais, unidade, legenda, mín, máx, motor, ritmo] motor: f=Funcionamento i=Infraestrutura s=estado w=Salários/verba x=desperdício o=obra concluída ===== */
 const DAD={sa:[["Vacinação",68,0,"%","Crianças vacinadas",30,98,"f",1.5],["Hospitais provinciais",24,0,"","Em funcionamento",0,99,"o",1],["Médicos",2.1,1,"/ 10 mil hab.","Por habitante",1,9,"w",.05],["Mortalidade infantil",62,0,"/ mil","Nascimentos vivos",15,100,"f",-1.2]],
 ed:[["Escolarização",72,0,"%","Crianças na escola",40,99,"i",1],["Alunos por professor",42,0,"","Média nacional",15,80,"w",-1],["Alfabetização",66,0,"%","Adultos que sabem ler",40,99,"f",.4],["Escolas novas",0,0,"","Neste mandato",0,999,"o",1]],
@@ -2447,8 +2453,8 @@ d.arr=c.arr?d.arr+1:0;d.ia=c.ci<.85?(d.ia||0)+1:0;d.ip=c.ci<.25?(d.ip||0)+1:0;if
 d.ed=cl(d.ed+(c.ci-1)*5,0,100);if(d.tr>0)d.tr--;if(d.au>0){d.au--;d.wr=Math.min(.12,d.wr+(d.ae==null?.03:d.ae))}else if(d.cz>0){d.cz--;d.wr=Math.min(.12,d.wr+AUV.corte)}else if(d.wr>0)d.wr=Math.max(0,d.wr-LIM.audF)
 dgEvo(k,c,nb);let dl=0;if(c.arr){dl-=3;ms.push("💸 "+nm+": Salários em atraso ("+d.arr+(d.arr>1?" meses":" mês")+"). Greve e descontentamento a crescer.")}if(d.arr>=2)DGSF=1;
 if(c.st<40){dl-=2;ms.push("📉 "+nm+": "+dgStk(k)+".")}else if(c.st<70)dl-=1;
-if(!c.aOk){dl-=2;ms.push("🍽️ "+nm+": "+dgAli(k)+".")}if(c.W>.2)dl-=1;
-if(!dl&&c.W<.1&&c.st>=85)dl=1;if(dl&&s[k]!=null)apply({[k]:dl})});return ms.length?"<br>"+ms.slice(0,4).join("<br>"):""}
+if(!c.aOk){dl-=2;ms.push("🍽️ "+nm+": "+dgAli(k)+".")}if(c.Wn>.2)dl-=1;
+if(!dl&&c.Wn<.1&&c.st>=85)dl=1;if(dl&&s[k]!=null)apply({[k]:dl})});return ms.length?"<br>"+ms.slice(0,4).join("<br>"):""}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dg]");if(!b||b.disabled)return;const a=b.dataset.dg,k=b.dataset.k;if(a=="au")auAsk(k)});
 function fimMes(){ldUpd();
 let igC=0;const pt={...pat};G.forEach((q,j)=>{if(hum(q)<40&&!att[j]){const f={};q[2].forEach(k=>f[k]=-2);apply(f);if(!igC){PCZ="grupos abaixo de 40 ignorados";cg(-.5);igC=1}}});att={};ig={};po={};pat={};popSel=null;mc=hum(G[3])<ML_LIM&&!pt[3]?mc+1:0;const cz=causas(),z=cz.length?cz[0][0]:"";
@@ -2471,7 +2477,7 @@ for(const k in F)while(F[k].o.length<3)F[k].o.push(["Adiar a decisão",{as:-3,ju
 let snapS=null,snapG=null;
 const AR2=(a,b)=>b==null||i<1?"—":a>b?"↑":a<b?"↓":"—",ACOL={"↑":"#178a52","↓":"#d03a31","—":"#6b7280"};
 const LD={},NS={},arH=d=>'<span class="ar" style="color:'+(d>0?"#178a52":"#d03a31")+'">'+(d>0?"↑":"↓")+"</span>";
-const drExp=k=>{if(!DGD[k])return 0;const c=dgCalc(k,1);let dl=0;if(c.arr)dl-=3;if(c.st<40)dl-=2;else if(c.st<70)dl-=1;if(!c.aOk)dl-=2;if(c.W>.2)dl-=1;if(!dl&&c.W<.1&&c.st>=85)dl=1;return dl};
+const drExp=k=>{if(!DGD[k])return 0;const c=dgCalc(k,1);let dl=0;if(c.arr)dl-=3;if(c.st<40)dl-=2;else if(c.st<70)dl-=1;if(!c.aOk)dl-=2;if(c.Wn>.2)dl-=1;if(!dl&&c.Wn<.1&&c.st>=85)dl=1;return dl};
 const pred=k=>s[k]!=null&&MN[k]?Math.min(0,(MN[k].c-50)/10)-(i>>5)+drExp(k):DSX[k]!=null?dsAlvo(k)-DSX[k]:drExp(k);
 const predP=p=>{const a=p[2].filter(k=>s[k]!=null).map(pred);return a.length?a.reduce((x,y)=>x+y,0)/a.length:0};
 const arG=(j,v)=>i<1||!snapG||snapG[j]==null?arH(sgn(predP(G[j]))):arw(v,snapG[j]);

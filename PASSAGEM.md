@@ -1,6 +1,6 @@
 # Passagem de trabalho: Rumo à Presidência
 
-Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
+Atualizado a 28 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, continuar sem ler o histórico.
 
 ## 1. Estado atual
 
@@ -39,7 +39,7 @@ Atualizado a 26 de dezembro de 2026. Serve para outra pessoa, ou outra sessão, 
 | Passo 1: fecho do mês, Reserva e textos falsos | **Testado e APROVADO pelo dono no telemóvel** (26 de dezembro). E3, E4, E9, E10, E11, E12, R1, R3 e R9 fechados. O commit testado é o **`6fa1e67`**. Guardado no GitHub na branch **`passo-1-aprovado`**, que não se mexe (o ambiente recusa etiquetas) |
 | O jogo cala-se antes e reage depois | **Regra decidida pelo dono**, implementa-se no passo 7. Revoga «o preço da escolha fica, mostrado no botão». Mapa das 49 ações, 18 forças e 56 crises em `mapa-das-acoes.html` |
 | Auditoria da campanha (defeitos C1 a C18) | **Entregue, nada corrigido.** À espera de o dono aprovar a correção do 1.º bloco |
-| Passo 2: um só dinheiro | **Aberto.** O dono testou janeiro no telemóvel e pediu quatro correções, já feitas na branch, e depois o aviso das contas; **falta ele testar outubro**. E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
+| Passo 2: um só dinheiro | **Aberto.** O dono testou janeiro no telemóvel e pediu quatro correções, já feitas na branch, e depois o aviso das contas. Testou o dia 3 de outubro (proposta do Orçamento) e pediu consequências políticas, já feitas; **falta o resto de outubro**. E2 e R5 fechados. Base de dificuldade: **69/57**. O passo 3 só abre depois de ele dizer que passou. Secção 4, «Um só dinheiro» |
 | Passos 3 a 8 | **Não iniciados.** 3 dívida · 4 crises em dinheiro · 5 números sem dono · 6 avisos e pessoas · 7 forças, botões grátis e crises · 8 limpeza e calibração |
 | Resto da governação | Muda ação a ação, com ordem do dono |
 
@@ -62,7 +62,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| «Passo 2: o ministro das Finanças diz quando a receita cobre as contas» | Só na branch, a seguir a `f1370bc`: aviso ao fechar e ao reabrir o buraco; teste `contas` |
+| «Passo 2: a proposta do Orçamento diz a consequência em palavras» | Só na branch, a seguir a `e1a3548`: linhas políticas por opção, conta dos imprevistos à vista, corte sem prémio de satisfação |
+| `e1a3548` | Só na branch, a seguir a `f1370bc`: aviso ao fechar e ao reabrir o buraco; teste `contas` |
 | `f1370bc` | Só na branch, a seguir a `aff5ceb`: zero em âmbar, dinheiro para imprevistos, receita esperada, faixa que se recolhe |
 | `aff5ceb` | Só na branch: Orçamento que só autoriza, corte pelo desperdício, verba para imprevistos, Tribunal de Contas, conta inteira nas Finanças; teste `dinheiro` |
 | `6fa1e67` | **Passo 1 aprovado.** Só na branch: prazos ditos por quem espera, grupos em ordem fixa, «Muito fraco», teste `prazos` |
@@ -343,6 +344,27 @@ Medido com jogadores automáticos, 200 mandatos por linha, sem mexer no jogo. «
 - Cortar desperdício não baixa a conta: os ministérios trabalham melhor com a mesma verba. Só o corte do Orçamento a baixa.
 - Quem aposta na receita junta um mês inteiro de contas em caixa, em 72% dos jogos, a partir do mês 13 (fevereiro do 2.º ano): a tensão acaba aí.
 
+**Proposta do Orçamento (`ogeP`, pedido do dono, 28 de dezembro):**
+- **Uma linha de palavras por opção** (`ogPal`), por baixo do dinheiro. É uma **exceção aprovada à regra** de calar o custo político antes da escolha: só neste ecrã, e sem números.
+- A linha do corte segue a conta (`ogCai`): «Corta sobretudo desperdício» enquanto o desperdício absorver mais de metade do corte, «Serviços mais fracos» depois.
+- «O voto depende do apoio que tens e do ambiente deste ano.» Não há sorte no voto: o ambiente é sorteado em outubro.
+- **A conta fecha à vista** (`ogMes`): autorizado por mês = contas + verba para imprevistos. Com dívida abatida, aparece uma terceira parcela.
+- **O corte já não dá satisfação** (`Wn` em `dgCalc`). O jogo premeia ministérios com pouco desperdício e o corte criava esse prémio. Agora a satisfação só olha para o desperdício da casa, que baixa com auditorias e melhores ministros. O desperdício mostrado (`W`) continua a ser o verdadeiro.
+
+Dificuldade, 500 mandatos por célula, os mesmos antes e depois (`c` comum, `b` bom jogador):
+
+| Cai antes do fim do mandato | Antes | Depois |
+| --- | --- | --- |
+| Pede o mesmo | c 96% · b 45% | c 96% · b 45% |
+| Corta uma vez | c 92% · b 39% | c 94% · b 40% |
+| Corta duas vezes seguidas | c 99% · b 81% | c 100% · b 83% |
+
+- Aprovação de quem corta uma vez, contra pedir o mesmo, um ano depois do corte: de +2 para +1. **Cortar uma vez continua a compensar;** cortar duas perde o mandato.
+- A base 69/57 não muda: mede quem não corta.
+- **PARA O PASSO 7, ordem do dono:** alguém perder com o corte (ministros ou funcionários que reagem nos meses seguintes).
+- **POR DECIDIR, «Não propor este ano»:** não se encontrou cenário em que seja a melhor jogada. Só evita o corte dos deputados quando o apoio é fraco (5% dos votos do comum, 1% do bom), e mesmo aí não compensou. Recomendado tirá-la.
+- **POR DECIDIR, 4.º ano:** o Orçamento votado em 2030 só valeria em 2031, depois do mandato. Cortar aí dá apoio na Assembleia sem custo nenhum.
+
 **Aviso das contas (`COB`, `cobFecho`, `cobQ`, `cobEv`):** o ministro das Finanças pede para falar, num ecrã de decisão, como o Tribunal de Contas.
 - «Pela primeira vez, a receita cobre as contas», no mês a seguir ao terceiro mês seguido. «A receita deixou de cobrir as contas», ao fim de três meses seguidos sem cobrir, e só depois do primeiro aviso.
 - **Uma vez cada por mandato.** Mostra os dois totais dos três meses. Não dá conselho e não mexe em nada.
@@ -598,6 +620,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **`pagaG` só toca na Reserva com o modo `"r"`.** Um gasto novo do jogador, crises incluídas, chama primeiro `pedeCx` e passa-lhe o modo escolhido. Só `usaRsv`, `payG`, `ogeDec` e o botão manual mexem em `rsv`.
 - **A janela de `pedeCx` é o `avf`, que `hud()` fecha.** Quem a abrir não pode chamar `hud()` a seguir.
 - **`livre0` arredonda à 9.ª casa.** Sem isso, 3,20 − 3,20 dava negativo e o primeiro dia dizia "Por pagar US$ 0".
+- **Comparar com zero exato no desperdício engana:** 10% certos dão 0,0999… ou 0,1000… conforme a conta e mudam a satisfação. Ao medir antes e depois, confirmar que o grupo que não devia mudar fica igual.
 - **Nos simuladores, substituir `pedeCx`.** Sem resposta, o gasto não acontece.
 - **Conspirações nos testes do mandato:** cerca de 1 em 200 mandatos acaba à sorte por chefia desleal. `orcamento.js` fixa a lealdade por isso.
 
