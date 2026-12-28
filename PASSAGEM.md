@@ -62,7 +62,8 @@ Depois dessa junção há trabalho só na branch `claude/blissful-galileo-pa87jk
 
 | Commit | O que traz |
 | --- | --- |
-| «Passo 2: a proposta do Orçamento diz a consequência em palavras» | Só na branch, a seguir a `e1a3548`: linhas políticas por opção, conta dos imprevistos à vista, corte sem prémio de satisfação |
+| «Passo 2: sai o «Não propor» e o corte só dá apoio quando entra em vigor» | Só na branch, a seguir a `170af53`: proposta com quatro opções; o corte do 4.º ano não dá apoio |
+| `170af53` | Só na branch, a seguir a `e1a3548`: linhas políticas por opção, conta dos imprevistos à vista, corte sem prémio de satisfação |
 | `e1a3548` | Só na branch, a seguir a `f1370bc`: aviso ao fechar e ao reabrir o buraco; teste `contas` |
 | `f1370bc` | Só na branch, a seguir a `aff5ceb`: zero em âmbar, dinheiro para imprevistos, receita esperada, faixa que se recolhe |
 | `aff5ceb` | Só na branch: Orçamento que só autoriza, corte pelo desperdício, verba para imprevistos, Tribunal de Contas, conta inteira nas Finanças; teste `dinheiro` |
@@ -278,7 +279,7 @@ Os valores estão no objeto `CT`. Onde há dois, são [1.ª volta, 2.ª volta].
 Aprovada pelo dono a 25 de dezembro para ele jogar. **Não afinar mais em simulação** até ele dizer como correu. Valores em `ASV`.
 - **Causa à vista (condição do dono):** o ecrã da votação lista o que veio do pedido (obras, apoio, corte, cansaço, Tribunal de Contas). A dívida automática do pedido saiu no passo 2. O cartão "Apoio na Assembleia" mostra as últimas 3 causas em 6 meses (`ASR`).
 - **−5%** (o −10% saiu no passo 2): apoio +10 e limpa o cansaço, os valores que o −10% tinha. Foi assim que se mediu.
-- **Não propor:** apoio −6, para não ser saída grátis.
+- **Não propor:** retirado do ecrã a 28 de dezembro, por ordem do dono (era sempre pior do que pedir o mesmo).
 - **Recusar as obras:** apoio −4, além do corte. Este valor não estava na tabela aprovada; foi dito ao dono.
 - **Receber deputados:** +5, gasta o dia, uma vez por mês, metade em meses seguidos.
 - **Obras sem dinheiro:** pergunta antes de ir à Reserva.
@@ -306,7 +307,7 @@ O dono parou a afinação até a Assembleia pesar. A Assembleia já pesa na bran
 - **Cuidado ao simular:** duas vezes, um resultado bom nas primeiras sementes não se confirmou com mandatos novos. Validar sempre com sementes por usar.
 
 ### Orçamento anual
-- **Passos:** proposta em outubro (−5%, o mesmo, +5% ou +10%, ou não propor), votação em novembro, promulgação em dezembro. Em janeiro muda o que se pode gastar, nunca a receita. Cada opção mostra antes o que se paga por mês e o que falta ou sobra com a receita de hoje.
+- **Passos:** proposta em outubro (−5%, o mesmo, +5% ou +10%), votação em novembro, promulgação em dezembro. Em janeiro muda o que se pode gastar, nunca a receita. Cada opção mostra antes o que se paga por mês e o que falta ou sobra com a receita de hoje.
 - **Só se recebe o que se pediu, ou menos.** Petróleo, prioridades, dívida e execução deixaram de mexer na autorização. O preço do petróleo continua a mexer na receita mensal (`proxEnt`), mas não na dívida.
 - **Votação:** decide-se uma vez e fica em `OGP.r` (`g` pontos em falta, `f` cansaço, `cp` preço das obras, `cf` parte do preço que vem do cansaço, `t` resultado, `L` linhas com a causa). Só vai para o registo ao carregar em "Continuar".
 
@@ -362,8 +363,10 @@ Dificuldade, 500 mandatos por célula, os mesmos antes e depois (`c` comum, `b` 
 - Aprovação de quem corta uma vez, contra pedir o mesmo, um ano depois do corte: de +2 para +1. **Cortar uma vez continua a compensar;** cortar duas perde o mandato.
 - A base 69/57 não muda: mede quem não corta.
 - **PARA O PASSO 7, ordem do dono:** alguém perder com o corte (ministros ou funcionários que reagem nos meses seguintes).
-- **POR DECIDIR, «Não propor este ano»:** não se encontrou cenário em que seja a melhor jogada. Só evita o corte dos deputados quando o apoio é fraco (5% dos votos do comum, 1% do bom), e mesmo aí não compensou. Recomendado tirá-la.
-- **POR DECIDIR, 4.º ano:** o Orçamento votado em 2030 só valeria em 2031, depois do mandato. Cortar aí dá apoio na Assembleia sem custo nenhum.
+- **«Não propor este ano» saiu do ecrã** (ordem do dono): não havia cenário em que fosse a melhor jogada. O motor ainda entende `OGP.no`, para jogos guardados a meio.
+- **O apoio de quem corta (+10) só chega em janeiro**, quando o corte entra em vigor (`ogeEx`, marca `P.ex`). No 4.º ano nunca entra, por isso não dá nada, e a linha deixa de dizer que os deputados aplaudem (`ogUlt`). Efeito na dificuldade dentro do acaso (500 mandatos): corta uma vez, comum 94 para 93%, bom 40 para 41%.
+- **Como ler as quedas:** «cair» é perder o mandato antes dos 48 meses (fim de governo ou golpe). Chegar ao fim não é ganhar a reeleição. A base **69/57** é o jogador comum, só até ao mês 20 e só quem estava vivo em setembro; na mesma janela, estes jogos dão 55%, o mesmo que a base dentro do acaso. Até ao fim, o comum cai 96%: 19% no 1.º ano, 50% no 2.º, 18% no 3.º e 9% no 4.º.
+- **POR DECIDIR:** nunca houve alvo para o mandato inteiro. 96% e 45% são o que o jogo dá hoje, não uma calibração. O jogador comum simulado escolhe com muito ruído. Decidir no passo 8, depois de o dono jogar.
 
 **Aviso das contas (`COB`, `cobFecho`, `cobQ`, `cobEv`):** o ministro das Finanças pede para falar, num ecrã de decisão, como o Tribunal de Contas.
 - «Pela primeira vez, a receita cobre as contas», no mês a seguir ao terceiro mês seguido. «A receita deixou de cobrir as contas», ao fim de três meses seguidos sem cobrir, e só depois do primeiro aviso.
@@ -621,6 +624,7 @@ Exemplo: quadro da UDA, adversário MRA com 33% de rejeição, tu com 25% e à f
 - **A janela de `pedeCx` é o `avf`, que `hud()` fecha.** Quem a abrir não pode chamar `hud()` a seguir.
 - **`livre0` arredonda à 9.ª casa.** Sem isso, 3,20 − 3,20 dava negativo e o primeiro dia dizia "Por pagar US$ 0".
 - **Comparar com zero exato no desperdício engana:** 10% certos dão 0,0999… ou 0,1000… conforme a conta e mudam a satisfação. Ao medir antes e depois, confirmar que o grupo que não devia mudar fica igual.
+- **Procurar um número solto num ecrã falha por acaso:** o teste `fecho` procurava o apoio «61» e apanhava uma receita de «US$ 3,61». Tirar primeiro os valores em dinheiro.
 - **Nos simuladores, substituir `pedeCx`.** Sem resposta, o gasto não acontece.
 - **Conspirações nos testes do mandato:** cerca de 1 em 200 mandatos acaba à sorte por chefia desleal. `orcamento.js` fixa a lealdade por isso.
 
